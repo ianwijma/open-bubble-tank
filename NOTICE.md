@@ -1,19 +1,19 @@
 # Notice
 
-## The original game
+## Content kept from an earlier game
 
-Soap Tank started as a recreation of an older Flash game. The content below is kept from that game and credited to its original creators. It is not covered by the license of this repository (`AGPL-3.0-only`), which applies only to the code written for this project by its author and contributors.
+The content below is kept from an earlier game and credited to its original creators. It is not covered by the license of this repository (`AGPL-3.0-only`), which applies only to the code written for this project by its author and contributors.
 
-Content kept from the original game and excluded from the license:
+Content kept from that game and excluded from the license:
 
-- The built-in tank designs and their stored stats (`src/game/data/tanks.json`) and the two ally designs (`src/game/data/allies.json`). The game shows their author as "Unknown author"; the designs remain the work of the original game's creators.
+- The built-in tank designs and their stored stats (`src/game/data/tanks.json`) and the two ally designs (`src/game/data/allies.json`). The game shows their author as "Unknown author"; the designs remain the work of that game's creators.
 - The waves and enemy roster (`src/game/data/waves.json`, `src/game/data/roster.json`).
 - The part names, costs and texts, including flavor text (`src/game/data/parts.json`), and the other game texts shown on screen.
 - The menu and editor layouts.
 - The display data in `src/game/data`: timelines, layouts, geometry, colors and effect clips that the stand-in artwork and screens are drawn from.
-- The original game's rules as such. The code in `src/game/simulation` and `src/game/core` that implements them was written for this project and is covered by the license like the rest of the code; the license cannot grant rights to the rules themselves.
+- That game's rules as such. The code in `src/game/simulation` and `src/game/core` that implements them was written for this project and is covered by the license like the rest of the code; the license cannot grant rights to the rules themselves.
 
-No image, music or sound file from the original game is bundled. Soap Tank draws its own stand-in artwork from the layout, geometry and animation data listed above, synthesizes its sound effects and placeholder music, and never reads another game's files.
+No image, music or sound file from that game is bundled. Soap Tank draws its own stand-in artwork from the layout, geometry and animation data listed above, synthesizes its sound effects and placeholder music, and never reads another game's files.
 
 ## Third-party software
 
