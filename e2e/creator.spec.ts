@@ -87,7 +87,6 @@ test(`creator: additive selection, marquee, mirrored group edits and undo`, asyn
   ]);
   await page.getByRole('button', { name: 'To front', exact: true }).click();
   expect((await snapshot(page)).parts.map((p) => p.key)).toEqual(['d', 'a', 'b', 'c']);
-  await page.screenshot();
   await page.getByRole('button', { name: 'Delete selected part', exact: true }).click();
   expect((await snapshot(page)).parts.map((p) => p.key)).toEqual(['d']);
   await page.getByRole('button', { name: 'Undo', exact: true }).click();

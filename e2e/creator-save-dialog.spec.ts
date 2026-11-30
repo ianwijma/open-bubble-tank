@@ -175,7 +175,6 @@ test(`save dialog keeps its input limits, whole-chunk rejection and browser focu
     },
   );
   expect(ink).toBeGreaterThan(50);
-  writeFileSync(testInfo.outputPath('name-form.png'), pixels);
   await dialog.press('Escape');
   await expect(dialog).toHaveCount(0);
   await expect(opener).toBeFocused();
