@@ -15,7 +15,7 @@ These are the reports of five separate audits of branch `v2` at `ce9eecb`, run o
 
 - **They are snapshots.** Counts of branches, workflow runs and the like were true on 2026-11-30 and move.
 - **They state what was observed, not what is lawful.** No legal review was done. Statements about what a player would recognise, where a name came from, or whether artwork was traced are the auditor's inference.
-- **Scratch files are not included.** The reports mention working files (`comments.txt`, `strlits.txt`, `titles.json`, `audit/raw/`, `scripts/`, `SCRATCH/...`). Those were temporary and were not kept. Every finding can be re-derived from `git show ce9eecb:<path>`.
+- **Scratch files are not included.** The reports mention working files (`comments.txt`, `strlits.txt`, `titles.json`, `audit/raw/`, `scripts/`, `SCRATCH/...`). Those were temporary and were not kept. Findings about the tracked tree can be re-derived from `git show ce9eecb:<path>`. Observations of things outside it (the live site, GitHub counts, package registry licenses, the archived license text) are dated snapshots and cannot.
 
 ## Known corrections
 
@@ -34,3 +34,4 @@ Not corrected in the reports; the task list has the right version:
 - `tests-crawl.md` lists `wrappers` as unread in the text fixtures; `field-mask.json`'s `wrappers` is read by `tests/display-mask.test.ts`.
 - `tests-crawl.md`: `tools/fixtures/collapse.ts` line 248 is `galleryHash`, 249 is `ids`, 250 is `nativeErase`.
 - `sim-core-crawl.md`: `bfStartDisplay` occurs only in comments; `legacyShieldFilm` is the project's own helper name; the target-lock hook has one initialisation and three calls, and `tests/tactical-hud.test.ts:158` exercises it.
+- `docs-public-crawl.md` section A gives a keep, reword or delete verdict per line of the plan. Three of its verdicts should not be followed as written: deleting the recorded risk decision at plan line 43, deleting the reasons for what was kept at lines 177–186, and moving the contributor-agreement deadline past the first commit. Those are recorded decisions; whether and how they are worded in public is the owner's call, and the agreement text stays part of the first commit (task C7).
