@@ -178,7 +178,7 @@ The maintainer chose the lightest of three levels: the name and the documents. T
 
 | Item | Why it stays |
 | --- | --- |
-| Built-in tank designs, waves, part names and texts | The game is not playable without them. The built-in tanks stay as they are, stored stats included; converting them to the new format (workstream D) and recalculating their stats (workstream K) come later. The boss keeps hand-set stats. |
+| Built-in tank designs, waves, part names and texts | The game is not playable without them. The built-in tanks stay as they are, stored stats included, except that 72 of the 75 show "Unknown author" as their author (Tester, Tester Tiny and Rockets keep "Jason"); converting them to the new format (workstream D) and recalculating their stats (workstream K) come later. The boss keeps hand-set stats. |
 | Imported display data in `src/game/data` | The stand-in artwork and the screens are drawn from it: timelines, layouts, geometry and effect clips. Decompiled class names and source-file hashes are left out wherever no code reads them. |
 | Menu and editor layouts | Kept for now. They are replaced when those screens are rebuilt (workstreams A and E). |
 | Rules rebuilt from the original's code | They are the engine. The code modernization in section 5 restructures them. |
@@ -202,7 +202,7 @@ All rows are decided.
 ### How the tests guard the engine
 
 - **Browser tests.** Each browser test runs once, on Soap Tank's own stand-in artwork.
-- **Rule tests.** They read the data in `src/game/data`. Two test files, `tank-code.test.ts` and `roster-identity.test.ts`, each have one test that reads a catalog of the built-in tanks from outside the repository, named by `SOAPTANK_BUILTIN_TANKS_FILE`, and is skipped without it. They cover classic tank codes and the roster. How that outside data is replaced is open (section 9).
+- **Rule tests.** They read the data in `src/game/data`. None reads data from outside the repository; `tank-code.test.ts` and `roster-identity.test.ts` check the built-in tanks' codes against the designs stored beside them.
 - **Music.** No test covers own music, which does not exist yet. `e2e/feedback.spec.ts` checks that the placeholder tones play.
 - **The whole game.** The stand-in tests and the bot playthrough. Recorded runs (section 5, phase 3) do not exist yet.
 
@@ -329,7 +329,7 @@ Four phases come before any Soap Tank feature. Tests first pin what the game doe
 
 Declarations are counted from the source on 2026-11-17. The numbers of tests run come from runs of the suites; pass rates over repeated runs and run times are not recorded.
 
-- **Rule tests.** About 1,050 test declarations in 157 files under `tests/`, run by `bun run check`, which runs 1,213 tests; some declarations are repeated over several inputs. Two more are skipped unless `SOAPTANK_BUILTIN_TANKS_FILE` names a catalog of the built-in tanks from outside the repository (section 3). They exercise the engine without a browser, and none import a React component.
+- **Rule tests.** About 1,050 test declarations in 157 files under `tests/`, run by `bun run check`, which runs 1,215 tests; some declarations are repeated over several inputs. They exercise the engine without a browser, and none import a React component.
 - **Browser tests.** 146 test declarations in 111 files under `e2e/`, run by `bun run test:e2e` one at a time against a production build. The full suite runs 150 tests, all on the stand-in artwork.
 - **CI.** On pull requests: the format check, the TypeScript check, the rule tests, a production build and a quick smoke of `e2e/game.spec.ts` (`bun run test:e2e:smoke`). On pushes to `master` and on manual runs, the smoke is replaced by the full browser suite (`bun run test:e2e`), including the long bot playthrough.
 - **A full playthrough.** A bot plays a fresh game through to the boss and the win screen from a fixed random seed (`tools/playthrough/`, `e2e/playthrough.spec.ts`). It runs in a browser and checks broad outcomes such as "won" and "reached every level", not the exact course of the run.
@@ -822,7 +822,6 @@ Delivery follows the five-PR stacks in `docs/delivery.md`.
 **To settle before the repository's first commit** (section 3):
 
 - Which established template the contributor agreement uses (section 2). It is chosen first, because the agreement text is part of that commit.
-- How the catalog of built-in tanks that `tank-code.test.ts` and `roster-identity.test.ts` read from outside the repository is replaced (section 3).
 
 **Undecided, needed later:**
 

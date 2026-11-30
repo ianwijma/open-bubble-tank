@@ -6,7 +6,7 @@ Soap Tank grows out of a faithful recreation of **Bubble Tanks 3**, a Flash game
 
 Content kept from the original game and excluded from the license:
 
-- The built-in tank designs, including their authors and stored stats (`src/game/data/tanks.json`).
+- The built-in tank designs and their stored stats (`src/game/data/tanks.json`). The game shows the author of 72 of the 75 tanks as "Unknown author"; Tester, Tester Tiny and Rockets keep the author name "Jason". All the designs remain the work of the original game's creators.
 - The waves and enemy roster (`src/game/data/waves.json`, `src/game/data/roster.json`).
 - The part names, costs and texts, including flavor text (`src/game/data/parts.json`), and the other game texts shown on screen.
 - The menu and editor layouts.
