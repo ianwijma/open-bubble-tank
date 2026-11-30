@@ -39,7 +39,6 @@ import type { TankDesign } from '../../src/game/core/types';
 import { World, emptyInput } from '../../src/game/simulation/world';
 import { createTank } from '../../src/game/simulation/tank';
 import { GameRenderer } from '../../src/game/render/pixi-renderer';
-import { direction } from '../../src/game/core/math';
 import { showTacticalHudProof } from './tactical-hud';
 import { runPlaythrough } from '../playthrough/browser';
 import { showPauseFlow } from './pause-flow';
@@ -96,37 +95,8 @@ function simulate(count: number) {
   world.viewZoom = Number(zoom.value) / 100;
   for (let i = 0; i < count; i++) world.step(input);
   renderer.draw(world, { ...DEFAULT_SETTINGS, zoom: Number(zoom.value) / 100 });
-  status.dataset.playerDesign = world.player.design.id;
-  status.dataset.secondary = world.player.guns
-    .filter((gun) => gun.part.type >= 3000 && gun.part.type < 4000)
-    .map((gun) => gun.part.type)
-    .join(',');
-  status.dataset.shield = String(world.player.shield);
-  status.dataset.forcefieldReady = String(world.player.forcefieldReady);
-  status.dataset.forcefieldFrame = String(world.player.forcefieldFrame);
-  status.dataset.cameraScale = String(renderer.root.scale.x);
-  status.dataset.travel = world.mode;
-  status.dataset.field = `${world.field.col},${world.field.row}`;
-  status.dataset.connections = String(world.connections.size);
   const beams = world.bullets.filter((b) => b.kind === 'beam' || b.kind === 'healBeam');
   const turrets = world.bullets.filter((b) => b.kind === 'turret');
-  status.dataset.statusMarks = String(
-    world.field.enemies.reduce((sum, tank) => sum + (tank.statusDecoration?.marks.length ?? 0), 0),
-  );
-  status.dataset.infectedLife = String(
-    world.field.enemies.find((tank) => tank.status.infect > 0)?.life ?? '',
-  );
-  const beam = beams[0];
-  if (beam) {
-    const unit = direction(beam.angle);
-    const sample = (distance: number) =>
-      world!.hitProjectile(beam, beam.x + unit.x * distance, beam.y + unit.y * distance);
-    status.dataset.beamMidHit = String(sample((beam.beamLength ?? 0) / 2));
-    status.dataset.beamBeyondHit = String(sample((beam.beamLength ?? 0) + 30));
-  } else {
-    delete status.dataset.beamMidHit;
-    delete status.dataset.beamBeyondHit;
-  }
   status.textContent = `Ready · frame ${world.stats.frames} · ${beams.length} beam(s) · ${turrets.length} turret(s) · builds ${turrets.map((b) => b.build).join(',')} · patients ${world.field.enemies.map((t) => Math.floor(t.life)).join(',')}`;
 }
 async function reset() {

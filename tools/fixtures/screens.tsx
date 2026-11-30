@@ -36,7 +36,6 @@ export function showWinScreen(
   controls.id = 'win-flow-controls';
   const settings = { ...DEFAULT_SETTINGS, sound: false, music: false, shake: false };
   const report = () => {
-    host.dataset.worldGeneration = String(generation);
     host.dataset.sameWorld = String(world === previousWorld);
     host.dataset.worldMode = world?.mode ?? 'menu';
     host.dataset.playerAge = String(world?.player.age ?? -1);
@@ -136,7 +135,6 @@ export function showWinScreen(
     host.dataset.capturePixels = JSON.stringify({
       different,
       preCorner: [...pre.slice(0, 4)],
-      postCorner: [...post.slice(0, 4)],
       captures: win.captureCount,
     });
   });
