@@ -95,9 +95,7 @@ for (const dpr of [1, 2])
     });
   });
 
-test(`transform getters copy on a no-move release and cancel restores clips`, async ({
-  page,
-}) => {
+test(`transform getters copy on a no-move release and cancel restores clips`, async ({ page }) => {
   const imported = {
     key: '1_mc',
     type: 1001,

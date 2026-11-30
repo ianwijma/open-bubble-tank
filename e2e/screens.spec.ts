@@ -40,9 +40,7 @@ test('Info exit keeps the immediate pause key on the returned dialog', async ({ 
   await expect(page.locator('body')).toHaveAttribute('data-info-return-focus', 'Paused');
 });
 
-test(`tank information shows class attributes and returns to a frozen pause`, async ({
-  page,
-}) => {
+test(`tank information shows class attributes and returns to a frozen pause`, async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');

@@ -147,7 +147,7 @@ function hitAtTwips(
       if (![node.matrix, ...ancestors].every((m) => Object.values(m).every(Number.isFinite)))
         throw new Error('Unsupported nonfinite StaticText ancestry');
       // Tagged StaticText does not test SKIP_MASK or assigned masks. Only the
-      // assigned-mask bypass is measured; being a text mask remains unsupported.
+      // assigned-mask bypass is supported; being a text mask remains unsupported.
       if (node.isRuntimeMask || (node.clipDepth ?? 0) > 0 || skipInvisible)
         throw new Error('Unsupported StaticText mask role/options');
       return advancedStaticTextStageContains(content.bounds, node.matrix, ancestors, point);
@@ -168,7 +168,7 @@ function hitAtTwips(
         stagePoint: stage,
       });
     }
-    // The measured text wrappers require an inverse before children.
+    // Text wrappers require an inverse before children.
     // Keep this correction bounded to text-bearing containers, preserving existing
     // shape/Script products; no arbitrary container Engine AABB is substituted.
     if (containsText(node)) {

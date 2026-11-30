@@ -1,7 +1,7 @@
 import type { GlowFilter } from '../../src/game/assets/asset-pack';
 import type { ColorTransform } from '../../src/game/assets/color-transform';
 
-/** Independent byte-image oracle, never shipped in the game. */
+/** Independent byte-image oracle, not part of the game. */
 export function premultiply(data: Uint8ClampedArray) {
   const result = new Uint8ClampedArray(data);
   for (let i = 0; i < result.length; i += 4)

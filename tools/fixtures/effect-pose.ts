@@ -5,7 +5,7 @@ import { displayPixel } from '../../src/game/core/display-values';
  * Production ages are telemetry, not a currentFrame setter. No renderer constructs a pose.
  */
 export function setEffectFixturePose(effect: Effect, age: number, position?: Vec) {
-  if (!effect.playback) throw new Error('Fixture requires an explicitly constructed native effect');
+  if (!effect.playback) throw new Error('Fixture requires an explicitly constructed effect');
   if (position) {
     effect.x = displayPixel(position.x);
     effect.y = displayPixel(position.y);

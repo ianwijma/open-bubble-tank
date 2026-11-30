@@ -6,7 +6,7 @@ import { GameRenderer } from '../../src/game/render/pixi-renderer';
 import { spawnPickups } from '../../src/game/simulation/pickups';
 import { World } from '../../src/game/simulation/world';
 
-/** Artificial physical-child controls; neither ordinary gameplay nor measured native timing. */
+/** Artificial physical-child controls; neither ordinary gameplay nor real clip timing. */
 export async function showPickupOwnership(pack: AssetPack, host: HTMLElement) {
   const world = new World([], [], 151),
     renderer = new GameRenderer(pack);

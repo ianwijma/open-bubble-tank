@@ -186,7 +186,7 @@ test('weapon master is sampled on acquisition and retained while its target stay
   acquireBehaviorTarget(state, 'ally', p, random.rng);
   expect(state.master).toBe('ally');
   const target = state.target;
-  // Merely changing the owner's data does not itself call AcquireTarget.
+  // Merely changing the owner's data does not itself acquire a target.
   refreshBehaviorTarget(state, 'enemy', p, random.rng, () => true);
   expect(state.target).toBe(target);
   expect(state.master).toBe('ally');

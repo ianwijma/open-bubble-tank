@@ -73,7 +73,7 @@ export async function showDegradationProof(pack: AssetPack, host: HTMLElement) {
     const p = tank.design.parts[2];
     hits.push(pack.hitPart(tank, p, p.x, p.y));
     hidden.push([...tank.hiddenParts]);
-    // One row per snapshot, with an identical native pose and scale.
+    // One row per snapshot, with an identical pose and scale.
     sheetContext.drawImage(canvas, 100, 195, 350, 60, 100, y, 350, 60);
   };
   const sheet = document.createElement('canvas');
