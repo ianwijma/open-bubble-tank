@@ -165,14 +165,14 @@ The maintainer chose the lightest of three levels: the name and the documents. T
 
 | Item | How it is |
 | --- | --- |
-| Mentions of the original game | Only in `NOTICE.md`, the exclusion note in `README.md` and the kept content. |
+| Mentions of the original game | `NOTICE.md` and the exclusion note in `README.md` refer to it without naming it or its makers. Its name remains only in kept part texts. |
 | Identifiers | The environment variable prefix, the profile storage key and the package name use `soaptank` (table above). |
 | Code comments | Each rule is explained in plain terms. Comments do not cite the original's decompiled code. |
 | Branding images | The two icon files in `assets/branding/` and `src/app/icon.svg` are the project's own artwork. New artwork comes with the artwork overhaul. |
 | The original game file | Soap Tank has no reader for it and never reads it, music included (decided 2026-11-16). |
 | Game data | The data in `src/game/data` is hand-maintained source, edited directly and guarded by the tests. No tool imports it from the original. |
 | Test infrastructure in `tools/` | `tools/fixtures/`, `tools/visual-fixtures.ts` and `tools/playthrough/`. |
-| Credit to the original | In `NOTICE.md` and `README.md` only. The game has no credits screen or series menu. |
+| Credit to the original | In `NOTICE.md` and `README.md` only, to "its original creators", who are not named. The game has no credits screen or series menu. |
 
 ### What was kept from the original
 
@@ -183,7 +183,7 @@ The maintainer chose the lightest of three levels: the name and the documents. T
 | Menu and editor layouts | Kept for now. They are replaced when those screens are rebuilt (workstreams A and E). |
 | Rules rebuilt from the original's code | They are the engine. The code modernization in section 5 restructures them. |
 
-**A known risk.** A new name and a clean history remove the branding, but the kept rows are content and rules that come from the original game. `NOTICE.md` credits them to their creators and names them as excluded from the license. The maintainer accepts this risk for now. No legal review has been done.
+**A known risk.** A new name and a clean history remove the branding, but the kept rows are content and rules that come from the original game. `NOTICE.md` credits them to their creators, without naming those creators, and lists them as excluded from the license. The maintainer accepts this risk for now. No legal review has been done.
 
 **License scope.** `AGPL-3.0-only` covers the code the maintainer and contributors wrote. It cannot grant rights to the kept content from the original game, or to third-party material. The `LICENSE` file is the unmodified license text, which may not be changed. `NOTICE.md` and `README.md` name the excluded content and the third-party licenses. The contributor agreement covers only what a contributor has the right to license. The license does not protect the name.
 
@@ -197,7 +197,7 @@ All rows are decided.
 | Contributor agreement | The contributor license agreement is part of the repository's first commit, with a short explanation in `README.md` of why it exists. Its template is chosen before that commit (section 9). Neither the agreement nor the explanation is in yet. |
 | CLA Assistant | Collects each contributor's acceptance and is active before the repository goes public. It shows the agreement from a GitHub Gist, so the committed file and the Gist hold the same text. |
 | Default branch | Matches the CI trigger in `.github/workflows/ci.yml`. |
-| Going public | The repository goes public only when all of these hold: a case-insensitive search for the names of the original game and its makers finds them only in `NOTICE.md`, the exclusion note in `README.md` and the kept data files in `src/game/data`; format, `bun run check` and the full browser suite (`bun run test:e2e`, which includes the bot playthrough) pass on the published commit; and CLA Assistant is active. |
+| Going public | The repository goes public only when all of these hold: a case-insensitive search for the names of the original game and its makers finds them only in the kept data files in `src/game/data`; format, `bun run check` and the full browser suite (`bun run test:e2e`, which includes the bot playthrough) pass on the published commit; and CLA Assistant is active. |
 
 ### How the tests guard the engine
 
