@@ -1,4 +1,4 @@
-/** Small PCM tones for the asset-free mode; no files, network or audio library required. */
+/** Generates PCM tones for the sound effects and placeholder music; no files, network or audio library required. */
 export function synthAudio(id: number): Blob {
   const music = id === 567 || id === 568,
     rate = 22050;
