@@ -178,7 +178,7 @@ The maintainer chose the lightest of three levels: the name and the documents. T
 
 | Item | Why it stays |
 | --- | --- |
-| Built-in tank designs, waves, part names and texts | The game is not playable without them. The built-in tanks stay as they are, stored stats included, except that their author is shown as "Unknown author"; converting them to the new format (workstream D) and recalculating their stats (workstream K) come later. The boss keeps hand-set stats. |
+| Built-in tank designs, waves, part names and texts | The game is not playable without them. The built-in tanks stay as they are, stored stats included, except that 72 of the 75 show "Unknown author" as their author (Tester, Tester Tiny and Rockets keep "Jason"); converting them to the new format (workstream D) and recalculating their stats (workstream K) come later. The boss keeps hand-set stats. |
 | Imported display data in `src/game/data` | The stand-in artwork and the screens are drawn from it: timelines, layouts, geometry and effect clips. Decompiled class names and source-file hashes are left out wherever no code reads them. |
 | Menu and editor layouts | Kept for now. They are replaced when those screens are rebuilt (workstreams A and E). |
 | Rules rebuilt from the original's code | They are the engine. The code modernization in section 5 restructures them. |
