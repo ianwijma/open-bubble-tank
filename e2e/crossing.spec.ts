@@ -59,5 +59,6 @@ test(`replaced next wrapper keeps its stage pose and artwork without combat Run`
     ).toBe(true);
     expect(snapshot.bodyPixels).toBeGreaterThan(50);
   }
+  await expect(page.locator('#stage > canvas')).toBeVisible();
   expect(errors).toEqual([]);
 });

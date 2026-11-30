@@ -34,6 +34,7 @@ test(`gun and behavior silhouettes preserve catalog layouts and visible contact`
   const behaviors = proof.samples.filter((s: { id: number }) => s.id >= 6001 && s.id <= 6005);
   expect(behaviors.map((s: { bubbles: number }) => s.bubbles)).toEqual([7, 5, 2, 5, 6]);
   expect(new Set(behaviors.map((s: { hash: number }) => s.hash)).size).toBe(5);
+  await expect(page.locator('#stage canvas')).toBeVisible();
   expect(errors).toEqual([]);
 });
 
