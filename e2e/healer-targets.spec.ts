@@ -34,6 +34,5 @@ test(`failed Healer target read aborts one Run while stage frames and beam recov
     beams: 1,
     target: true,
   });
-  await page.locator('#stage').screenshot({ path: `test-results/mock-healer-targets.png` });
   expect(errors).toEqual([]);
 });

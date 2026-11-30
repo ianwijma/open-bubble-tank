@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { AudioManager } from '../src/game/services/audio';
 import { DEFAULT_SETTINGS } from '../src/game/core/constants';
-import { mockAudio } from '../src/game/services/mock-audio';
+import { synthAudio } from '../src/game/services/synth-audio';
 import { StageRuntime } from '../src/game/services/stage-runtime';
 
 test('sound slots recover after muting; music fades between tracks and restarts after unmuting', () => {
@@ -74,7 +74,7 @@ test('sound slots recover after muting; music fades between tracks and restarts 
 });
 test('synthesized audio contains playable PCM samples and a quiet looping music phrase', async () => {
   for (const id of [561, 562, 567, 568]) {
-    const blob = mockAudio(id),
+    const blob = synthAudio(id),
       bytes = new Uint8Array(await blob.arrayBuffer());
     expect(blob.type).toBe('audio/wav');
     expect(new TextDecoder().decode(bytes.slice(0, 4))).toBe('RIFF');

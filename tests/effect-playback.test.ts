@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import fixture from './fixtures/effect-clock.json';
 import { decode, rows } from './support/effect-clock-rows.mjs';
 import { effectClockChildAtPath } from './support/effect-clock-child';
@@ -67,7 +67,7 @@ for (const root of fixture.clips.roots)
             expect(actual).toEqual(expected);
             totals.currentMatrixComparisons++;
           }
-          // Native Shape wrappers can change their symbol without changing identity.
+          // Shape wrappers can change their symbol without changing identity.
           // ArtClip leaf placeholders model geometry, not that untested wrapper reuse.
           if (row.total === 0) continue;
           // Transient wrapper holes are neither synthesized nor read here.
@@ -173,11 +173,13 @@ for (const root of fixture.clips.roots)
       expect(readEffectPlayback(effect!).status).toBe('retained');
       expect(effect!.playback!.symbol).toBe(root.symbol);
       expect(effect!.playback!.totalFrames).toBe(root.frames);
-      if (differences.length && process.env.SOAPTANK_EFFECT_DIAGNOSTICS)
+      if (differences.length && process.env.SOAPTANK_EFFECT_DIAGNOSTICS) {
+        mkdirSync('test-results/retained-effects', { recursive: true });
         writeFileSync(
           `test-results/retained-effects/${cohort}-${root.key}.json`,
           JSON.stringify(differences, null, 2),
         );
+      }
       expect(differences).toEqual([]);
     });
 
@@ -244,7 +246,7 @@ test('unknown clip and procedural effects expose their playback path explicitly'
   expect(() => new RegisteredEffects().artwork.construct(unknown)).toThrow('Unknown effect clip');
 });
 
-test('completion uses authoritative native frame/count while compatibility ages and durations can no longer fake readiness', () => {
+test('completion uses authoritative clip frame/count while compatibility ages and durations can no longer fake readiness', () => {
   const engine = new RegisteredEffects(),
     owner = field();
   engine.createFieldLayers(owner);

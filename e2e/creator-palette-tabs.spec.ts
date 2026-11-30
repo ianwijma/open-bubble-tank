@@ -8,7 +8,7 @@ const STARTER = JSON.parse(readFileSync(resolve('src/game/data/tanks.json'), 'ut
   .avatar_defaults[0];
 test(`creator category tabs keep their geometry, rollover paint and mode-specific choices`, async ({
   page,
-}, testInfo) => {
+}) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
@@ -64,7 +64,7 @@ test(`creator category tabs keep their geometry, rollover paint and mode-specifi
   await tab('Behavior').press('Enter');
   await expect(tab('Behavior')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'Place Aggressor', exact: true })).toBeVisible();
-  await creator.screenshot({ path: testInfo.outputPath('enemy-tabs.png') });
+  await creator.screenshot();
   await exitCreator(page);
   await expect(tabs).toHaveCount(0);
   await waitForMainMenu(page);
@@ -88,6 +88,5 @@ test(`creator category tabs keep their geometry, rollover paint and mode-specifi
   await tab('Passive').press('Space');
   await expect(tab('Passive')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: /^(Place )?Radar(?:,|$)/ })).toHaveCount(1);
-  await creator.screenshot({ path: testInfo.outputPath('avatar-tabs.png') });
   expect(errors).toEqual([]);
 });

@@ -29,7 +29,7 @@ function matches(pixels: Uint8ClampedArray, name: keyof typeof reference.cases) 
   expect([...pixels]).toEqual([...premultiplyBitmap(argbToStraight(reference.cases[name].flat()))]);
 }
 
-test('the scalar fractional box matches the reference grids with two recorded mixed-RGB rounding differences', () => {
+test('the scalar fractional box matches the expected grids with two recorded mixed-RGB rounding differences', () => {
   const rgba = scene();
   pixel(rgba, 4, 4, 0xffffffff);
   const white = premultiplyBitmap(rgba);

@@ -13,11 +13,11 @@ test(`gun and behavior silhouettes preserve catalog layouts and visible contact`
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('http://127.0.0.1:3102');
-  await page.getByLabel('Fixture').selectOption('mock-parts');
+  await page.getByLabel('Fixture').selectOption('parts');
   await page.getByRole('button', { name: 'Start', exact: true }).click();
   const status = page.getByRole('status');
   await expect(status).toContainText('Ready', { timeout: 60000 });
-  const proof = JSON.parse((await status.getAttribute('data-mock-parts'))!);
+  const proof = JSON.parse((await status.getAttribute('data-parts'))!);
   await test.info().attach('catalog-silhouette-comparison', {
     body: JSON.stringify(proof),
     contentType: 'application/json',
@@ -34,7 +34,7 @@ test(`gun and behavior silhouettes preserve catalog layouts and visible contact`
   const behaviors = proof.samples.filter((s: { id: number }) => s.id >= 6001 && s.id <= 6005);
   expect(behaviors.map((s: { bubbles: number }) => s.bubbles)).toEqual([7, 5, 2, 5, 6]);
   expect(new Set(behaviors.map((s: { hash: number }) => s.hash)).size).toBe(5);
-  await page.locator('#stage canvas').screenshot({ path: `test-results/mock-part-layouts.png` });
+  await expect(page.locator('#stage canvas')).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -90,5 +90,4 @@ test('creator previews distinct guns and behaviors and places their authored ext
     );
   }
   expect(new Set(hashes).size).toBe(3);
-  await page.screenshot({ path: 'test-results/mock-creator-distinct-parts.png' });
 });

@@ -86,7 +86,7 @@ test(`local viewer pages, sorts, deletes, round-trips codes and reports isolated
   await message.focus();
   await page.keyboard.press('Escape');
   await advance();
-  await stage.screenshot({ path: testInfo.outputPath('local-viewer.png') });
+  await stage.screenshot();
   await page.getByRole('button', { name: 'Return to Tank Creator', exact: true }).click();
   await expect(stage).toHaveAttribute('data-viewer-back', 'true');
   await page.getByLabel('Fixture').selectOption('hotkey-input');
@@ -105,8 +105,8 @@ test(`viewer guide completes through its two local pages`, async ({ page }, test
   await expect(guide).toContainText('Welcome to the Tank Viewer Screen!');
   await page.getByRole('button', { name: 'Viewer advance 1 frames', exact: true }).click();
   await guide.getByRole('button', { name: 'Next guide page', exact: true }).click();
-  await expect(guide).toContainText('Online sharing is offline.');
-  await guide.screenshot({ path: testInfo.outputPath('viewer-guide.png') });
+  await expect(guide).toContainText('Use Previous and Next to browse your saved tanks.');
+  await guide.screenshot();
   await guide.getByRole('button', { name: 'Previous guide page', exact: true }).click();
   await guide.getByRole('button', { name: 'Next guide page', exact: true }).click();
   await guide.getByRole('button', { name: 'Next guide page', exact: true }).click();

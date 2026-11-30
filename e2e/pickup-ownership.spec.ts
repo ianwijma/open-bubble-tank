@@ -49,6 +49,5 @@ test(`pickups render physical child order and retain identity through Run mutati
     body: JSON.stringify(proof, null, 2),
     contentType: 'application/json',
   });
-  await page.locator('#stage').screenshot({ path: testInfo.outputPath('pickup-ownership.png') });
   expect(errors).toEqual([]);
 });

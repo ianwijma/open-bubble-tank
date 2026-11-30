@@ -3,8 +3,9 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { WIN_SCREEN } from '@/game/core/win-screen';
 import type { WinScreen } from '@/game/services/win-screen';
 import { Dialog } from './ui';
+import { cssFontFamily } from './font-family';
 
-/** Authored win art, with the retired Parts Pack Manager promotion intentionally omitted. */
+/** Win-screen art; there is deliberately no parts-pack promotion. */
 export function WinPanel({ screen }: { screen: WinScreen }) {
   const [hovered, setHovered] = useState('');
   const backdrop = useRef<HTMLCanvasElement>(null),
@@ -80,7 +81,7 @@ export function WinPanel({ screen }: { screen: WinScreen }) {
                       width: piece.bounds.width,
                       whiteSpace: 'pre',
                       textAlign: 'center',
-                      fontFamily: piece.font,
+                      fontFamily: cssFontFamily(piece.font),
                       fontSize: piece.size,
                       lineHeight: `${piece.lineHeight}px`,
                       color: piece.color,

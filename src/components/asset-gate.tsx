@@ -13,7 +13,7 @@ export function AssetGate({ onReady }: { onReady: (pack: AssetPack) => void }) {
     setError('');
     setProgress(0);
     try {
-      const pack = await AssetPack.mock((n, text) => {
+      const pack = await AssetPack.build((n, text) => {
         setProgress(n);
         setLabel(text);
       });

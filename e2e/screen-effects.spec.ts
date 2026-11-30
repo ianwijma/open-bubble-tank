@@ -46,6 +46,5 @@ test(`ink loops independently, centers on stage and clears through the effects e
     return hash >>> 0;
   });
   expect(displayedHash).toBe(proof.galleryHash);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-screen-effects.png` });
   expect(errors).toEqual([]);
 });

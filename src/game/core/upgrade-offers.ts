@@ -21,7 +21,7 @@ export function upgradeClasses(currentClass: number) {
   return [currentClass - 1, currentClass, currentClass + 1].filter((id) => id > 0 && id < 7);
 }
 
-/** GetDefaultTank: exact class/GP/tier, newest matching profile record first. */
+/** Default-tank lookup: exact class/GP/tier, newest matching profile record first. */
 export function defaultUpgradeTank(library: readonly TankDesign[], classId: number, level: number) {
   const thresholds = GUN_BUDGET[classId - 1];
   if (!thresholds) return null;

@@ -162,9 +162,9 @@ test('Repulsor invokes the zero-amount increment after force and before Damage, 
   const { world, target } = setup();
   const b = shot(world, { kind: 'push', symbol: 2221, damage: 0 });
   const calls: string[] = [];
-  const count = world.damageDoneIncr.bind(world),
+  const count = world.recordDamageDone.bind(world),
     damage = world.damage.bind(world);
-  world.damageDoneIncr = (amount) => {
+  world.recordDamageDone = (amount) => {
     expect(target.velocity.x).toBeGreaterThan(0);
     expect(b.hit.size).toBe(0);
     calls.push(`count:${amount}`);

@@ -16,7 +16,7 @@ export function deflectFirstEnemy(world: World, buster: Projectile) {
 export function tickDeflected(world: World, bullet: Projectile) {
   bullet.x = displayPixel(bullet.x + bullet.deflected!.x);
   bullet.y = displayPixel(bullet.y + bullet.deflected!.y);
-  // Turret is the sole live shipped subtype which switches the movement gate off.
+  // Turret is the only built-in subtype that switches the movement gate off.
   if (!(bullet.kind === 'turret' && bullet.stopped) && projectileOutside(world, bullet)) {
     world.addCombatEffect(bullet, 'impact');
     bullet.dead = true;

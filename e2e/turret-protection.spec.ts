@@ -36,6 +36,5 @@ test(`turret shields follow owner polling and retain old hit instances`, async (
         .map((clip: { key: string }) => clip.key),
     );
   }
-  await page.locator('#stage').screenshot({ path: `test-results/mock-turret-protection.png` });
   expect(errors).toEqual([]);
 });

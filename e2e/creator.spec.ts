@@ -87,7 +87,6 @@ test(`creator: additive selection, marquee, mirrored group edits and undo`, asyn
   ]);
   await page.getByRole('button', { name: 'To front', exact: true }).click();
   expect((await snapshot(page)).parts.map((p) => p.key)).toEqual(['d', 'a', 'b', 'c']);
-  await page.screenshot({ path: `test-results/mock-creator-group.png` });
   await page.getByRole('button', { name: 'Delete selected part', exact: true }).click();
   expect((await snapshot(page)).parts.map((p) => p.key)).toEqual(['d']);
   await page.getByRole('button', { name: 'Undo', exact: true }).click();
@@ -130,7 +129,7 @@ test(`creator: additive selection, marquee, mirrored group edits and undo`, asyn
   expect(twin.rotation).toBe(-owner.rotation);
   expect(saved.parts.map((p) => p.key)).toEqual(['d', 'a', twin.key, 'c']);
   await expect(page.getByText('Selected parts (2)', { exact: true })).toBeVisible();
-  await page.screenshot({ path: `test-results/mock-creator-respawn.png` });
+  await page.screenshot();
   await page.getByRole('button', { name: 'Undo', exact: true }).click();
   expect((await snapshot(page)).parts.map((p) => p.key)).toEqual(['d', 'a', 'c']);
   await click(-29, 0);

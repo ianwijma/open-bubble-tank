@@ -183,7 +183,7 @@ test('unresolved under-avatar sizing rejects the population instead of supplying
   expect(() => readFieldPopulation(world, world.field)).toThrow(IncompleteFieldGeometryError);
 });
 
-test('effect geometry input reads the exact retained owner pose without advancing or discovering native clips', () => {
+test('effect geometry input reads the exact retained owner pose without advancing or discovering clips', () => {
   const world = new World([], [], 31);
   const effect = world.addCombatEffect({ x: 17, y: 29 }, 'conversion', {}, true);
   world.mode = 'paused';

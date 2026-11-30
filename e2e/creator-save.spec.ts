@@ -60,9 +60,7 @@ test(`creator: authored exit/name/code dialogs, saved return and offline sharing
   const exit = page.getByRole('dialog', { name: 'Exit tank creator?', exact: true });
   await expect(exit).toContainText('Are you sure you want to exit without saving?');
   await expect(page.getByRole('button', { name: 'SAVE', exact: true })).toHaveCount(0);
-  await page
-    .locator('.creator-save-dialog')
-    .screenshot({ path: `test-results/mock-creator-exit.png` });
+  await page.locator('.creator-save-dialog').screenshot();
   await exit.getByRole('button', { name: 'Cancel', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Exit tank creator', exact: true })).toBeFocused();
   expect((await read()).tanks).toHaveLength(1);
@@ -82,9 +80,7 @@ test(`creator: authored exit/name/code dialogs, saved return and offline sharing
   await name.press('End');
   await page.keyboard.insertText('!');
   await expect(name).toHaveValue('  Spaced Tank  ');
-  await page
-    .locator('.creator-save-dialog')
-    .screenshot({ path: `test-results/mock-creator-save-name.png` });
+  await page.locator('.creator-save-dialog').screenshot();
   await name.fill('');
   await form.getByRole('button', { name: 'Continue', exact: true }).click();
   const error = page.getByRole('dialog', { name: 'Tank submission error', exact: true });
@@ -113,9 +109,7 @@ test(`creator: authored exit/name/code dialogs, saved return and offline sharing
   expect(await page.evaluate(() => (window as unknown as { copied: string }).copied)).toBe(
     await code.inputValue(),
   );
-  await page
-    .locator('.creator-save-dialog')
-    .screenshot({ path: `test-results/mock-creator-saved-code.png` });
+  await page.locator('.creator-save-dialog').screenshot();
   await saved.getByRole('button', { name: 'Return to editing', exact: true }).click();
   await page.getByRole('button', { name: 'SAVE', exact: true }).click();
   await form.getByRole('button', { name: 'Cancel', exact: true }).click();

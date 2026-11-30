@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   check:
-    name: Rules, build and mock browser
+    name: Rules, build and browser
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ github.event_name == 'pull_request' && 10 || 45 }}
     env:

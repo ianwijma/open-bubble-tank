@@ -3,11 +3,11 @@ test(`bullet sizes, warm weapons and homing shoot-down use visible geometry`, as
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('http://127.0.0.1:3102');
-  await page.getByLabel('Fixture').selectOption('mock-assets');
+  await page.getByLabel('Fixture').selectOption('artwork');
   await page.getByRole('button', { name: 'Start', exact: true }).click();
   const status = page.getByRole('status');
   await expect(status).toContainText('Ready', { timeout: 60000 });
-  const proof = JSON.parse((await status.getAttribute('data-mock-assets'))!);
+  const proof = JSON.parse((await status.getAttribute('data-artwork'))!);
   expect(proof.sizes.slice(0, 3).map((item: { width: number }) => item.width)).toEqual([
     12, 30, 74.25,
   ]);
@@ -42,6 +42,5 @@ test(`bullet sizes, warm weapons and homing shoot-down use visible geometry`, as
     return hash >>> 0;
   });
   expect(hash).toBe(proof.galleryHash);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-mock-assets.png` });
   expect(errors).toEqual([]);
 });

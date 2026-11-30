@@ -112,7 +112,7 @@ test('enemy lethal damage drops and sounds before infection births, primary fina
   ]);
   expect(world.runtimeFor(world.field).enemyRemovals).toEqual([victim]);
   expect(world.actorParents.hasParent(victim)).toBe(true);
-  // Preserve the shipped NaN retarget failure and the newly appended bullet order.
+  // Intentional: the NaN retarget failure leaves no target, and the newly appended bullet order holds.
   expect(
     world.bullets
       .slice(0, 2)

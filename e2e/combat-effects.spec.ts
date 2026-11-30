@@ -30,6 +30,5 @@ test(`combat effects preserve fading lines, layer order and paused cleanup`, asy
   expect(proof.gallery.every((s: { count: number }) => s.count > 0)).toBe(true);
   expect(proof.hiddenBottom).toBe(proof.coveredHash);
   expect(proof.topHash).not.toBe(proof.coveredHash);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-combat-effects.png` });
   expect(errors).toEqual([]);
 });

@@ -21,7 +21,7 @@ function measured(phase: string, age: number, role: string, key: string) {
 }
 
 for (const age of [0, 1, 2, 51, 119])
-  test(`retained collapse age ${age} matches measured method getter words and quantized Points`, () => {
+  test(`retained collapse age ${age} matches the expected method getter words and quantized Points`, () => {
     const world = new World([], [], 4),
       field = world.currentWrapper;
     world.fieldDisplays.moveCurrent(field, { x: 140, y: -70 });

@@ -4,7 +4,7 @@ import type { BehaviorPopulation } from './behavior-targets';
 
 /** A null clip read aborts the current Run listener, not the stage clock. */
 export class HealerTargetReadError extends Error {
-  constructor(message = 'Healer AcquireTarget read a missing ally') {
+  constructor(message = 'Healer target acquisition read a missing ally') {
     super(message);
   }
 }

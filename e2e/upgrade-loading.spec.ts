@@ -93,9 +93,7 @@ test(`missing class-three level-one default retains loading and stable offstage 
   await expect.poll(() => loader.getAttribute('data-upgrade-loading-frame')).not.toBe(frame);
   const preview = await menu.locator('canvas').first().elementHandle();
   const age = Number(await preview!.getAttribute('data-upgrade-age'));
-  await menu.screenshot({
-    path: `test-results/mock-pending-upgrade-loading.png`,
-  });
+  await menu.screenshot();
   const editCurrent = menu.getByRole('button', { name: 'Edit Your Current Tank', exact: true });
   await expect(menu).toBeFocused();
   await page.keyboard.press('Tab');

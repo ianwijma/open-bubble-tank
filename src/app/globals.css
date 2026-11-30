@@ -273,7 +273,7 @@ kbd {
   max-width: 100%;
   pointer-events: none;
 }
-.mock-lettering {
+.bubble-lettering {
   font-family: 'Comic Sans MS', 'Trebuchet MS', sans-serif;
   font-weight: 900;
   letter-spacing: -1.7px;
@@ -399,21 +399,6 @@ kbd {
 .main-menu {
   color: #fff;
 }
-.menu-guest {
-  position: absolute;
-  z-index: 2;
-  left: 11px;
-  top: 11px;
-  color: #5ff5f7;
-  font-size: 9px;
-  letter-spacing: 0.2px;
-}
-.menu-guest span {
-  color: #ff6854;
-  font-size: 23px;
-  line-height: 10px;
-  vertical-align: -2px;
-}
 .menu-version {
   position: absolute;
   right: 14px;
@@ -452,7 +437,7 @@ kbd {
   width: 500px;
   white-space: nowrap;
 }
-.menu-title .mock-lettering {
+.menu-title .bubble-lettering {
   font-size: 57px !important;
   letter-spacing: -3.3px;
   text-align: center;
@@ -608,10 +593,6 @@ kbd {
   align-items: center;
   margin-top: 20px;
   gap: 15px;
-}
-.small-note {
-  font-size: 9px;
-  color: #7fa8b6;
 }
 .source-intro {
   max-width: 340px;
@@ -1235,7 +1216,7 @@ kbd {
   background: transparent;
   border: 0;
 }
-.creator-mock-handle {
+.creator-handle {
   pointer-events: none;
   position: absolute;
   width: 10px;
@@ -1417,8 +1398,8 @@ kbd {
   z-index: 2;
   pointer-events: none;
 }
-.creator-mock-preview-border,
-.creator-mock-row-border {
+.creator-preview-border,
+.creator-row-border {
   position: absolute;
   border: 3px solid #b1cfd799;
   background: #002e4077;
@@ -1464,7 +1445,7 @@ kbd {
   text-align: left;
   overflow: visible;
 }
-.creator-mock-row-paint {
+.creator-row-paint {
   position: absolute;
   inset: 0;
   border-top: 1px solid #003366;
@@ -1709,8 +1690,8 @@ kbd {
   font-family: Arial, sans-serif;
   text-align: left;
 }
-.authored-settings .mock-option,
-.authored-settings .mock-key {
+.authored-settings .settings-option,
+.authored-settings .settings-key {
   position: absolute;
   border: 1px solid #c8e2ed;
   background: #a1bfd240;
@@ -1721,15 +1702,15 @@ kbd {
     sans-serif;
   white-space: nowrap;
 }
-.authored-settings .selected .mock-option,
+.authored-settings .selected .settings-option,
 .authored-settings .binding {
   background: #b5d9ee66;
 }
-.authored-settings .authored-option:hover .mock-option,
-.authored-settings .authored-key:hover .mock-key {
+.authored-settings .authored-option:hover .settings-option,
+.authored-settings .authored-key:hover .settings-key {
   background: #c5e7f077;
 }
-.authored-settings .mock-action {
+.authored-settings .settings-action {
   position: absolute;
   font:
     16px/24px Arial,
@@ -1737,10 +1718,10 @@ kbd {
   color: #c7d2df;
   white-space: nowrap;
 }
-.authored-settings .authored-action:has(.mock-action):hover {
+.authored-settings .authored-action:has(.settings-action):hover {
   filter: brightness(1.2);
 }
-.authored-settings .settings-mock-copy {
+.authored-settings .settings-copy {
   position: absolute;
   color: white;
   font:
@@ -1749,7 +1730,7 @@ kbd {
   white-space: nowrap;
   pointer-events: none;
 }
-.authored-settings .settings-mock-title {
+.authored-settings .settings-title {
   position: absolute;
   white-space: nowrap;
 }
@@ -1757,14 +1738,14 @@ kbd {
   left: 24px;
   width: 132px;
 }
-.authored-settings .back-orb .mock-action {
+.authored-settings .back-orb .settings-action {
   border-radius: 50%;
   background: #a7bdd633;
   font:
     12px/37px Arial,
     sans-serif;
 }
-.authored-settings .settings-mock-title {
+.authored-settings .settings-title {
   pointer-events: none;
 }
 .authored-settings .authored-option:has(input:focus-visible) input {
@@ -1774,7 +1755,7 @@ kbd {
 .authored-settings .settings-field .bubble-text {
   margin: 0;
 }
-.authored-settings .settings-field .mock-lettering {
+.authored-settings .settings-field .bubble-lettering {
   font-family: Arial, sans-serif;
   font-weight: 400;
   letter-spacing: normal;

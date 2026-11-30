@@ -9,10 +9,10 @@ import { projectileCallback } from './projectile-contact';
 import { collisionSound } from './collision-sound';
 import { attachTurretShield, removeTurretShield } from './shields';
 
-/** Enemy aim raises #1069 for the cached avatar's missing inner_mc. */
+/** Enemy aim fails when the cached avatar has no inner_mc to read. */
 export class TurretTargetReadError extends Error {
   constructor() {
-    super('Shield Turrets target has no inner_mc (#1069)');
+    super('Shield Turrets target has no inner_mc');
   }
 }
 
@@ -90,7 +90,7 @@ export function tickTurret(world: World, turret: Projectile) {
     if (shot.dead || shot.enemy === turret.enemy || !touches(world, turret, shot)) continue;
     turret.health = (turret.health ?? 10) - shot.damage;
     projectileCallback(world, shot, turret, turret.enemy);
-    // The beam flag starts true for every shipped class; this contact leaves the shot alive.
+    // The beam flag starts true for every built-in class; this contact leaves the shot alive.
     if (turret.health <= 0) {
       turret.dead = true;
       projectileImpact(world, turret);

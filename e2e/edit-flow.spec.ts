@@ -10,7 +10,7 @@ import { DEFAULT_SETTINGS } from '../src/game/core/constants';
 const STARTER: TankDesign = JSON.parse(readFileSync(resolve('src/game/data/tanks.json'), 'utf8'))
   .avatar_defaults[0];
 
-test(`edit slider: native map variants, confirmation, same-level choice and editor cancellation`, async ({
+test(`edit slider: map variants, confirmation, same-level choice and editor cancellation`, async ({
   page,
 }) => {
   const guard = {
@@ -65,7 +65,7 @@ test(`edit slider: native map variants, confirmation, same-level choice and edit
   await edit.click();
   const confirm = page.getByRole('dialog', { name: 'Edit your tank?', exact: true });
   await expect(confirm).toContainText('Your bubble total will restart at the last upgrade point.');
-  await page.screenshot({ path: `test-results/mock-edit-confirm.png` });
+  await page.screenshot();
   await confirm.getByRole('button', { name: 'NO', exact: true }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(edit).toBeEnabled();

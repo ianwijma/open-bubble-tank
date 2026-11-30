@@ -47,10 +47,8 @@ test(`fresh game reaches the boss and win through ordinary controls`, async ({
     exact: true,
   });
   await expect(dialog.locator('[data-win-age]')).toHaveAttribute('data-win-age', '63');
-  await page.locator('#stage').screenshot({ path: `test-results/mock-playthrough-win.png` });
-  await page
-    .locator('#run-history')
-    .screenshot({ path: `test-results/mock-playthrough-history.png` });
+  await page.locator('#stage').screenshot();
+  await page.locator('#run-history').screenshot();
   await dialog.getByRole('button', { name: 'Continue Your Game', exact: true }).click();
   await expect(page.locator('#stage')).toHaveAttribute('data-win-action', 'continue');
   expect(errors).toEqual([]);

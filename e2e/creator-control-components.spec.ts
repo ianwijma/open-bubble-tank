@@ -40,7 +40,7 @@ test(`creator controls retain button state, hold boundaries and slider handle ge
   expect((await values()).x).toBe(5);
   const scale = page.getByRole('slider', { name: 'Part scale', exact: true });
   const group = page.locator('[data-creator-slider="Resize_mc"]');
-  const handle = group.locator('.creator-mock-handle');
+  const handle = group.locator('.creator-handle');
   const center = async () => {
     const b = (await handle.boundingBox())!;
     return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
@@ -101,8 +101,5 @@ test(`creator controls retain button state, hold boundaries and slider handle ge
   await expect(stage).toHaveAttribute('data-slider-ends', '3');
   await page.mouse.up();
   await expect(stage).toHaveAttribute('data-slider-ends', '3');
-  await stage.screenshot({
-    path: `test-results/mock-creator-control-components.png`,
-  });
   expect(errors).toEqual([]);
 });

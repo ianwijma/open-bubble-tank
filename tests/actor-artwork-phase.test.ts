@@ -3,7 +3,7 @@ import { AssetPack, type SpriteInfo } from '../src/game/assets/asset-pack';
 import type { ArtClip } from '../src/game/assets/art-clip';
 import type { Tank, TankDesign } from '../src/game/core/types';
 import { STARTER } from '../src/game/data/catalog';
-import metadata from '../src/game/data/mock-part-timelines.json';
+import metadata from '../src/game/data/part-timelines.json';
 import { createTank } from '../src/game/simulation/tank';
 import { removeTankChild } from '../src/game/simulation/tank-display';
 import { World, emptyInput } from '../src/game/simulation/world';
@@ -170,7 +170,7 @@ test('stage-owned roots ignore compatibility age edits and preserve mounted iden
   world.advanceArtwork();
   const child = roots[2].children.get(1)!;
   expect(frames(roots)).toEqual([1, 51, 1]);
-  tank.artAge = 1000; // Telemetry cannot seek/reset a constructed native tree.
+  tank.artAge = 1000; // Telemetry cannot seek/reset a constructed art tree.
   expect(clips(tank).every((clip, i) => clip === roots[i])).toBe(true);
   expect(frames(roots)).toEqual([1, 51, 1]);
   world.advanceArtwork();

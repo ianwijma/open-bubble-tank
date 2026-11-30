@@ -76,9 +76,7 @@ test(`exact upgrade defaults use newest saved avatars independently of enemy sou
   await expect(
     menu.getByRole('button', { name: 'Choose Earlier saved avatar', exact: true }),
   ).toHaveCount(0);
-  await menu.screenshot({
-    path: `test-results/mock-saved-upgrade-defaults.png`,
-  });
+  await menu.screenshot();
   await menu
     .getByRole('button', { name: 'Choose Latest saved avatar', exact: true })
     .click({ position: { x: 88, y: 190 } });

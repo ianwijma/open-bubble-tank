@@ -17,7 +17,7 @@ test(`pause and Info retain one layer and share their transition frames`, async 
     layer = page.locator('.pause-button-layer');
   await advance(100);
   await layer.evaluate((node) => node.setAttribute('data-retained-proof', 'original'));
-  await page.locator('#stage').screenshot({ path: `test-results/mock-pause-settled.png` });
+  await page.locator('#stage').screenshot();
   const play = page.locator('[data-pause-piece="btnPlay_mc"]');
   await page.getByRole('button', { name: 'Tank info', exact: true }).click();
   const info = page.getByRole('dialog', { name: 'Tank information', exact: true });
@@ -41,7 +41,7 @@ test(`pause and Info retain one layer and share their transition frames`, async 
   await expect(layer).toHaveAttribute('data-retained-proof', 'original');
   await expect(stage).toHaveAttribute('data-world-mode', 'paused');
   await expect(stage).toHaveAttribute('data-player-age', '0');
-  await page.locator('#stage').screenshot({ path: `test-results/mock-pause-info-overlap.png` });
+  await page.locator('#stage').screenshot();
   await advance(5);
   await advance(1);
   expect(Number(await play.evaluate((node) => getComputedStyle(node).opacity))).toBe(0);

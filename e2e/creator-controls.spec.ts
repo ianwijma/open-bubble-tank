@@ -74,9 +74,7 @@ test(`creator shows its controls, merges centered twins and commits one undo per
   const centered = await snapshot();
   expect(centered.parts).toHaveLength(1);
   expect(centered.parts[0]).toMatchObject({ x: -19, y: 0, twin: '' });
-  await creator.screenshot({
-    path: `test-results/mock-creator-controls.png`,
-  });
+  await creator.screenshot();
   await page.getByRole('button', { name: 'Place Huge Base Bubble', exact: true }).click();
   await dropPreview(page, 0, 0);
   await page.mouse.click(box.x + (175 * box.width) / 350, box.y + (175 * box.height) / 350);

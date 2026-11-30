@@ -28,6 +28,5 @@ test(`homing keeps independent movement, delayed aim and close contact`, async (
   expect(proof.close).toEqual({ paintedContact: false, dead: true, life: 93 });
   expect(proof.panels.every((panel: { ink: number }) => panel.ink > 30)).toBe(true);
   expect(new Set(proof.panels.map((panel: { hash: number }) => panel.hash)).size).toBe(3);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-homing-projectiles.png` });
   expect(errors).toEqual([]);
 });

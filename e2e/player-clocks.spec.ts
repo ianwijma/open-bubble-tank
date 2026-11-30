@@ -38,12 +38,11 @@ test(`production viewport releases a paused beam and continues the launcher's wa
   const final = await read();
   expect(final.frames).toBe(pausedFrames);
   expect(final.rocketAges.slice(paused.rockets).every((age: number) => age === 0)).toBe(true);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-paused-rocket-timer.png` });
+  await page.locator('#stage').screenshot();
   await page.getByRole('button', { name: 'Resume fixture' }).click();
   await expect.poll(async () => (await read()).trailSegments).toBeGreaterThan(0);
   await stage.focus();
   await page.keyboard.press('KeyP');
   await expect.poll(async () => (await read()).mode).toBe('paused');
-  await page.locator('#stage').screenshot({ path: `test-results/mock-flying-rocket-trails.png` });
   expect(errors).toEqual([]);
 });

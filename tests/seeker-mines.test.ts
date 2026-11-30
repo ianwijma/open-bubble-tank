@@ -4,7 +4,7 @@ import { World, emptyInput } from '../src/game/simulation/world';
 import { STARTER } from '../src/game/data/catalog';
 import { createTank } from '../src/game/simulation/tank';
 import { tickBullet } from '../src/game/simulation/projectiles';
-import { MineTimelines } from '../src/game/simulation/mine-timelines';
+import { ProjectileTimelines } from '../src/game/simulation/projectile-timelines';
 import { FieldVisit } from '../src/game/core/field-visit';
 import type { Projectile } from '../src/game/core/types';
 const input = emptyInput();
@@ -167,7 +167,7 @@ test('idle timelines reroll at frame40, arm at41, stop at55, and continue while 
   const { world } = setup(),
     b = mine(world);
   let calls = 0;
-  const clips = new MineTimelines(() => [0.5, 0.9][calls++] ?? 0.9);
+  const clips = new ProjectileTimelines(() => [0.5, 0.9][calls++] ?? 0.9);
   clips.initialize(b);
   expect(b.artFrame).toBe(5);
   for (let i = 0; i < 34; i++) clips.advance(b);
@@ -187,7 +187,7 @@ test('idle timelines reroll at frame40, arm at41, stop at55, and continue while 
   expect([paused.x, paused.age]).toEqual([30, 0]);
   const regular = mine(world, { kind: 'mine', symbol: 1792 });
   let starts = 0;
-  const ordinaryClips = new MineTimelines(() => {
+  const ordinaryClips = new ProjectileTimelines(() => {
     starts++;
     return 0.5;
   });

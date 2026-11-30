@@ -15,7 +15,7 @@ import {
   staticTextEngineBounds,
 } from '../../src/game/core/static-text-geometry';
 
-export interface TextEngineFixture {
+interface TextEngineFixture {
   fields: string[];
   binaryWords: number[][];
   textInventory: { id: number; boundsTwips: number[] }[];
@@ -42,7 +42,7 @@ export function observedValues(
     }),
   );
 }
-export function observedMatrix(values: Record<string, number>, prefix: string): DisplayMatrix {
+function observedMatrix(values: Record<string, number>, prefix: string): DisplayMatrix {
   return Object.fromEntries(
     ['a', 'b', 'c', 'd', 'tx', 'ty'].map((key) => [
       key,
@@ -85,7 +85,7 @@ export function compareTextEngine(fixture: TextEngineFixture) {
     const bounds = staticTextEngineBounds(declared, own, [parent, DISPLAY_IDENTITY]);
     const leaf = advancedStaticTextStageContains(declared, own, [parent, DISPLAY_IDENTITY], point);
     // Explicit bounded wrapper dispatch: no assigned wrapper mask/other children
-    // exist here. The measured clip checks its inverse before this child.
+    // exist here. The recorded clip checks its inverse before this child.
     const wrapperInverse = inverseDisplayMatrix(wrapperComposed);
     const candidate = Number(
       attached && leaf && (sample.role !== 'wrapper' || wrapperInverse !== null),
@@ -132,7 +132,7 @@ export function compareTextEngine(fixture: TextEngineFixture) {
   const contacts = rows.flatMap((row) => (row.contact ? [row.contact] : []));
   return {
     method:
-      'Declared twips plus measured own/parent matrices; Float32 composition, rounded corners and inclusive bounds. Separately quantized query Point. No Script bounds input or generated oracle.',
+      'Declared twips plus recorded own/parent matrices; Float32 composition, rounded corners and inclusive bounds. Separately quantized query Point. No Script bounds input or generated oracle.',
     rows: rows.length,
     advancedContacts: contacts.length,
     matrixChecks:

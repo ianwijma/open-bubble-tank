@@ -110,7 +110,7 @@ export async function showCollapseProof(pack: AssetPack, host: HTMLElement) {
         center: renderer.root.toGlobal(new Point(0, 0)),
         avatar: avatar.getGlobalPosition(),
         avatarScale: avatar.scale.x,
-        mockShotScale: renderer.projectiles.children[0]?.scale.x,
+        shotScale: renderer.projectiles.children[0]?.scale.x,
         fieldWidth: renderer.fields.children[0].width,
         retainedPosition: { x: effect.x, y: effect.y },
       });
@@ -246,9 +246,6 @@ export async function showCollapseProof(pack: AssetPack, host: HTMLElement) {
       erase,
       glow,
       galleryHash: hash >>> 0,
-      ids: { bottom: bottom.uid, top: top.uid },
-      nativeErase:
-        pack.spriteInfo(2173)?.placements.find((p) => p.charId === 2069)?.blendMode ?? null,
     };
   } finally {
     renderer.destroy();

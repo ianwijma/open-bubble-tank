@@ -54,7 +54,7 @@ test(`field readouts follow summoning, arrival, pause and zoom`, async ({ page }
   await page.keyboard.down('Space');
   await expect(readouts).toContainText('Allies: 1.');
   await page.keyboard.up('Space');
-  await page.screenshot({ path: `test-results/mock-ally-health.png` });
+  await page.screenshot();
   await page.keyboard.down('KeyD');
   await page.waitForTimeout(2900);
   await page.keyboard.up('KeyD');
@@ -71,6 +71,5 @@ test(`field readouts follow summoning, arrival, pause and zoom`, async ({ page }
   await page.keyboard.press('KeyP');
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(readouts).toContainText(/Enemy health readouts: [1-9]/);
-  await page.screenshot({ path: `test-results/mock-field-readouts.png` });
   expect(errors).toEqual([]);
 });

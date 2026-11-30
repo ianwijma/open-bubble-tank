@@ -9,7 +9,7 @@ import { displayTwips } from '@/game/core/display-values';
 
 /**
  * Browser geometry supplies the view; the matrices supply the event/reference spaces.
- * Preserve the authored CSS scale before computed-style/painted-bounds serialization.
+ * Preserve the CSS-declared scale before computed-style/painted-bounds serialization.
  */
 export function stageDisplayPoint(
   event: { clientX: number; clientY: number },

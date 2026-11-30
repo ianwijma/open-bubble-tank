@@ -44,6 +44,5 @@ test(`shield mounts retain independent artwork and callback ownership`, async ({
       .map((clip: { key: string }) => clip.key);
     expect(panel.painted).toEqual(expected);
   }
-  await page.locator('#stage').screenshot({ path: `test-results/mock-shield-ownership.png` });
   expect(errors).toEqual([]);
 });

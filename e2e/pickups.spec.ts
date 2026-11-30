@@ -17,6 +17,5 @@ test(`pickups move into visible tank artwork before the following collection pha
   expect(snapshots[0].contact).toBe(false);
   expect(snapshots[1].contact).toBe(true);
   expect(snapshots[1].x).toBeCloseTo(snapshots[0].x - 14);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-pickup-contact.png` });
   expect(errors).toEqual([]);
 });

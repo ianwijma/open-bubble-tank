@@ -106,7 +106,7 @@ test(`upgrade screen preserves authored three-card geometry, summaries and live 
   const before = await ink();
   expect(before.count).toBeGreaterThan(500);
   await expect.poll(async () => (await ink()).hash, { timeout: 5000 }).not.toBe(before.hash);
-  await menu.screenshot({ path: `test-results/mock-authored-upgrade.png` });
+  await menu.screenshot();
   const bitmap = page.locator('.upgrade-bitmap');
   await expect(bitmap).toHaveAttribute('data-capture-count', '1');
   await expect(bitmap).toHaveAttribute('data-saved-frames', '19');

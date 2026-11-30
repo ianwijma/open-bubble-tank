@@ -5,21 +5,21 @@ import type { World } from '../simulation/world';
 /** The life/fire widgets remain in stage coordinates, independently of camera zoom. */
 export class HudView {
   root = new Container();
-  private mockLife = new Container();
-  private mockFire = new Container();
-  private mockLifeArt = new Graphics();
-  private mockFireArt = new Graphics();
-  private mockLabels = new Map<string, Text>();
+  private lifeBar = new Container();
+  private fireBar = new Container();
+  private lifeBarArt = new Graphics();
+  private fireBarArt = new Graphics();
+  private labels = new Map<string, Text>();
   constructor() {
-    this.mockLife.addChild(this.mockLifeArt);
-    this.mockFire.addChild(this.mockFireArt);
-    this.mockLife.alpha = HUD.life.alpha;
-    this.root.addChild(this.mockLife, this.mockFire);
+    this.lifeBar.addChild(this.lifeBarArt);
+    this.fireBar.addChild(this.fireBarArt);
+    this.lifeBar.alpha = HUD.life.alpha;
+    this.root.addChild(this.lifeBar, this.fireBar);
   }
   update(world: World) {
-    this.drawMock(world, world.hud.readout(world.player, world.secondaryCounter));
+    this.draw(world, world.hud.readout(world.player, world.secondaryCounter));
   }
-  private mockLabel(
+  private placeLabel(
     parent: Container,
     key: string,
     text: string,
@@ -27,13 +27,13 @@ export class HudView {
     y: number,
     right = false,
   ) {
-    let label = this.mockLabels.get(key);
+    let label = this.labels.get(key);
     if (!label) {
       label = new Text({
         text,
         style: { fontFamily: 'Arial, sans-serif', fontSize: 10, letterSpacing: 1, fill: 0xffffff },
       });
-      this.mockLabels.set(key, label);
+      this.labels.set(key, label);
       parent.addChild(label);
     }
     label.visible = true;
@@ -41,29 +41,29 @@ export class HudView {
     label.anchor.x = right ? 1 : 0;
     label.position.set(x, y);
   }
-  private drawMock(world: World, readout: HudReadout) {
+  private draw(world: World, readout: HudReadout) {
     const { rows, rate, secondaryFill } = readout;
-    for (const label of this.mockLabels.values()) label.visible = false;
-    this.mockLife.position.set(HUD.life.x, world.hud.lifeY);
-    this.mockFire.position.set(HUD.fire.x, world.hud.fireY);
-    const l = this.mockLifeArt.clear(),
-      f = this.mockFireArt.clear();
+    for (const label of this.labels.values()) label.visible = false;
+    this.lifeBar.position.set(HUD.life.x, world.hud.lifeY);
+    this.fireBar.position.set(HUD.fire.x, world.hud.fireY);
+    const l = this.lifeBarArt.clear(),
+      f = this.fireBarArt.clear();
     l.roundRect(-17.7, 0, 524.2, 41, 7).fill({ color: 0xffffff, alpha: 0.2 });
     l.rect(-7.5, 22, (501.5 * readout.life) / readout.maxLife, 11).fill({
       color: 0xffffff,
       alpha: 0.7,
     });
     l.rect(-7.85, 21.65, 502.2, 11.7).stroke({ color: 0xffffff, alpha: 0.8, width: 0.75 });
-    this.mockLabel(this.mockLife, 'name', readout.name, -5.5, 6.45);
-    this.mockLabel(
-      this.mockLife,
+    this.placeLabel(this.lifeBar, 'name', readout.name, -5.5, 6.45);
+    this.placeLabel(
+      this.lifeBar,
       'life',
       `${readout.maxLife - readout.life} Bubbles left`,
       492.95,
       6.45,
       true,
     );
-    this.mockFire.visible = rows.length > 0 || rate > 0;
+    this.fireBar.visible = rows.length > 0 || rate > 0;
     const layout = fireLayout(rows.length);
     const count = Math.max(1, Math.min(9, rows.length));
     f.roundRect(-26.05, 0.45, 122.45, 24 + 15 * (count - 1), 7).fill({
@@ -79,8 +79,8 @@ export class HudView {
       f.rect(21.65, y - 5.85, 67.65, 11.7).stroke({ color: 0xffffff, alpha: 0.8, width: 0.75 });
       const label = layout.labels[i];
       const textInfo = HUD.texts[String(label.id) as keyof typeof HUD.texts];
-      this.mockLabel(
-        this.mockFire,
+      this.placeLabel(
+        this.fireBar,
         `primary${i}`,
         rows[i]?.label ?? '2nd',
         label.x + textInfo.bounds.xMax / 20 - 2,
@@ -93,7 +93,7 @@ export class HudView {
       f.roundRect(-26.05, y - 12, 122.45, 24, 7).fill({ color: 0xffffff, alpha: 0.2 });
       f.rect(22, y - 6.1, 67.45 * secondaryFill, 11).fill({ color: 0xffffff, alpha: 0.7 });
       f.rect(22, y - 6.1, 66.95, 11).stroke({ color: 0xffffff, alpha: 0.8, width: 0.75 });
-      this.mockLabel(this.mockFire, 'secondary', '2nd', 18, y - 6.5, true);
+      this.placeLabel(this.fireBar, 'secondary', '2nd', 18, y - 6.5, true);
     }
   }
   destroy() {

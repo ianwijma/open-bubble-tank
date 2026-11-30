@@ -30,7 +30,7 @@ function advance(world: World, b: Projectile, frames: number) {
   for (let i = 0; i < frames; i++) tickSpinner(world, b);
 }
 
-test('fifth-update volley combines travel/radial velocity and retains the radian-position quirk', () => {
+test('fifth-update volley combines travel/radial velocity and intentionally treats degrees as radians for position', () => {
   const { world, b } = setup({ angle: 90 });
   advance(world, b, 4);
   expect(world.bullets).toHaveLength(0);
@@ -41,7 +41,7 @@ test('fifth-update volley combines travel/radial velocity and retains the radian
       a = 51 + i * 90,
       vx = 10 * Math.cos((a * Math.PI) / 180),
       vy = 5 + 10 * Math.sin((a * Math.PI) / 180);
-    // Keep the degree-as-radians quirk, then apply each birth display setter.
+    // Degrees are intentionally used as radians here (volley positions depend on it), then apply each birth display setter.
     expect([shot.x, shot.y]).toEqual(
       [
         [7.4, 26.7],

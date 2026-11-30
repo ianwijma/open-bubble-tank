@@ -29,6 +29,5 @@ test(`live actor movement and ordered behaviors run through production drawing`,
   expect(proof.samples[5].tanks[2].wallAge).toBe(119);
   expect(proof.samples[5].tanks[0].x).not.toBe(first[0].x);
   expect(proof.paused).toEqual(proof.before);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-live-actor-behaviors.png` });
   expect(errors).toEqual([]);
 });

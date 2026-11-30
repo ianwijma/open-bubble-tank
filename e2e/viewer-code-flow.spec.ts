@@ -34,7 +34,7 @@ test(`viewer code entry disposes previews, fades separate controls and returns t
   await advance(20);
   await expect(page.locator('.viewer-card')).toHaveCount(0);
   await expect(page.locator('.viewer-tank-art')).toHaveCount(0);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-viewer-code-entry.png` });
+  await page.locator('#stage').screenshot();
   const field = code.getByRole('textbox', { name: 'Tank code' });
   await expect(field).toHaveAttribute('placeholder', 'Enter Code Here');
   await field.focus();

@@ -45,6 +45,5 @@ test(`special projectiles use fresh shots, timeline phases and stopped state art
     return hash >>> 0;
   });
   expect(displayedHash).toBe(proof.galleryHash);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-special-projectiles.png` });
   expect(errors).toEqual([]);
 });

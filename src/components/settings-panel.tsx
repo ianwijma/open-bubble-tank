@@ -170,7 +170,7 @@ export function SettingsPanel({
           }}
           onPointerLeave={() => setHoverFps('')}
         >
-          <span className="mock-option" style={boundsStyle(p)}>
+          <span className="settings-option" style={boundsStyle(p)}>
             {entry.labels[index]}
           </span>
           <input
@@ -230,7 +230,7 @@ export function SettingsPanel({
         >
           <span style={artworkOffset(hit)}>
             <span
-              className={`mock-key ${binding === key[0] ? 'binding' : ''}`}
+              className={`settings-key ${binding === key[0] ? 'binding' : ''}`}
               style={boundsStyle(p)}
             />
             <span className="settings-hit" style={boundsStyle(hit)} />
@@ -271,7 +271,7 @@ export function SettingsPanel({
           onClick={isHotkeys ? openHotkeys : back}
         >
           <span style={artworkOffset(p)}>
-            <span className="mock-action" style={boundsStyle(p)}>
+            <span className="settings-action" style={boundsStyle(p)}>
               {p.label?.text ?? (isHotkeys ? 'HotKey Options' : 'BACK')}
             </span>
             <span className="settings-hit" style={boundsStyle(p)} />
@@ -281,10 +281,7 @@ export function SettingsPanel({
     const title = p.symbol === 619 || p.symbol === 608 || p.name === 'Title_mc';
     if (title)
       return (
-        <span
-          className="settings-mock-title"
-          style={{ transform: transform(p), ...boundsStyle(p) }}
-        >
+        <span className="settings-title" style={{ transform: transform(p), ...boundsStyle(p) }}>
           <BubbleText size={p.label?.size ?? 40}>
             {p.label?.text ?? (screen === 'hotkeys' ? 'Hotkeys' : 'settings')}
           </BubbleText>
@@ -293,7 +290,7 @@ export function SettingsPanel({
     const copy = p.symbol >= 626 && p.symbol <= 633 ? null : p.label;
     return copy ? (
       <span
-        className="settings-mock-copy"
+        className="settings-copy"
         style={{ transform: transform(p), ...boundsStyle(p), fontSize: copy.size }}
       >
         {copy.text}

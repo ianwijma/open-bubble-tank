@@ -27,12 +27,12 @@ import type { Pickup } from '../src/game/core/types';
 
 for (const cohort of ['before', 'inside'] as const)
   for (const [label, reference] of Object.entries(fixture[cohort]))
-    test(`${cohort} ${label}: retained root and native child checkpoint replay`, () => {
+    test(`${cohort} ${label}: retained root and child clip checkpoint replay`, () => {
       const results = [...reference.randomResults];
       const owner = new PickupDisplays(() => {
         const result = results.shift();
         if (result === undefined) throw new Error('Unexpected frame-script request');
-        // Per-clip observed outputs, not reconstruction of global entropy.
+        // Per-clip recorded outputs, not reconstruction of global entropy.
         return result / 10;
       });
       if (cohort === 'inside') owner.enterFrame();

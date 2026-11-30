@@ -24,17 +24,15 @@ test(`viewer guide persists only after both pages and keeps offline local help`,
   await expect(guide).toContainText('Welcome to the Tank Viewer Screen!');
   await expect(guide.getByRole('button', { name: 'Previous guide page' })).toHaveCount(0);
   await expect(page.locator('.viewer-content')).toHaveAttribute('inert', '');
-  await page
-    .locator('.tank-viewer')
-    .screenshot({ path: `test-results/mock-viewer-guide-welcome.png` });
+  await page.locator('.tank-viewer').screenshot();
   await page.keyboard.press('Escape');
   await expect(guide).toHaveCount(0);
   expect(await seen()).toBe(false);
   await page.getByRole('button', { name: 'Return to Tank Creator' }).click();
   await page.getByRole('button', { name: 'Load a Tank...', exact: true }).click();
   await guide.getByRole('button', { name: 'Next guide page' }).click();
-  await expect(guide).toContainText('Online sharing is offline.');
-  await expect(guide).toContainText('locally stored tanks');
+  await expect(guide).toContainText('Use Previous and Next to browse your saved tanks.');
+  await expect(guide).toContainText('browse your saved tanks');
   await guide.locator('[data-creator-field="offlineGuide"] img').evaluateAll(async (images) => {
     await Promise.all(images.map((image) => (image as HTMLImageElement).decode()));
   });
@@ -89,13 +87,9 @@ test(`viewer guide persists only after both pages and keeps offline local help`,
   expect(arrow.upper).toBe(arrow.backdrop);
   expect(arrow.tip).toBeGreaterThan(128);
   expect(arrow.center).toBe(255);
-  await note.screenshot({
-    path: `test-results/mock-viewer-guide-note.png`,
-  });
+  await note.screenshot();
   expect(await seen()).toBe(false);
-  await page
-    .locator('.tank-viewer')
-    .screenshot({ path: `test-results/mock-viewer-guide-local.png` });
+  await page.locator('.tank-viewer').screenshot();
   await guide.getByRole('button', { name: 'Previous guide page' }).click();
   await expect(page.locator('.tank-viewer')).toHaveAttribute('data-guide-page', '1');
   await guide.getByRole('button', { name: 'Next guide page' }).click();

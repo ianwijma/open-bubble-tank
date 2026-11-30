@@ -46,6 +46,5 @@ test(`Whip Grow and Flak retain stage clocks through pause`, async ({ page }) =>
     return hash >>> 0;
   });
   expect(displayedHash).toBe(proof.galleryHash);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-projectile-clocks.png` });
   expect(errors).toEqual([]);
 });

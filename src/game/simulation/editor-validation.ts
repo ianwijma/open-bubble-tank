@@ -4,12 +4,12 @@ import { costs, partById } from '../data/catalog';
 
 export type CreatorEditError = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
 export const CREATOR_EDIT_ERRORS = {
-  1: 'Excedes maximum tank size',
+  1: 'Exceeds maximum tank size',
   2: 'Not enough Gun Points!',
   3: 'Your parts require a smaller class.',
   4: 'Your parts require a larger class.',
-  5: 'Excedes your maximum class.',
-  6: 'Excedes max complexity.',
+  5: 'Exceeds your maximum class.',
+  6: 'Exceeds max complexity.',
   7: 'You may only place one type of Behavior Part.',
 } as const;
 

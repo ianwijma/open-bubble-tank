@@ -34,7 +34,7 @@ function PauseFixture({
         closeKey="KeyP"
         covered={covered}
         onResume={onResume}
-        onMenu={() => (host.dataset.pauseAction = 'menu')}
+        onMenu={() => {}}
         onSettings={() => setCovered(true)}
         settings={settings}
         onSettingsChange={setSettings}

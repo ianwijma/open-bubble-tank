@@ -168,7 +168,7 @@ export async function showActorRenderOwnership(pack: AssetPack, host: HTMLElemen
     const emptyOuter = view(a);
     deactivateTankData(a);
     a.dead = true;
-    panel('WipeTank keeps empty outer clip attached');
+    panel('Tank wipe keeps empty outer clip attached');
     const empty = {
       retained: !!emptyOuter && view(a) === emptyOuter,
       parented: !!view(a)?.container.parent,
@@ -241,7 +241,7 @@ export async function showActorRenderOwnership(pack: AssetPack, host: HTMLElemen
     const partReattached = childView.container.children.at(-1) === part;
     deactivateTankData(protectedTank);
     // Leave stale status durations/decoration and shield scalar to expose invented paint.
-    const wipedPaint = paint('WipeTank: zero actual children, zero paint');
+    const wipedPaint = paint('Tank wipe: zero actual children, zero paint');
     const statusTank = make('retained status', 'enemy', 0);
     applyProjectileStatus(world, statusTank, 'stun');
     applyProjectileStatus(world, statusTank, 'infect');

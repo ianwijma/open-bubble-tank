@@ -6,7 +6,7 @@ import { MainBackgroundView } from './main-background-view';
 import type { Field, Pickup, Settings, Tank } from '../core/types';
 import type { World } from '../simulation/world';
 import { whipSamples } from '../simulation/whip';
-import { drawMockProjectile } from './mock-projectile-view';
+import { drawProjectile } from './projectile-view';
 import { ArtTextures } from './art-textures';
 import { MinimapView } from './minimap-view';
 import { HudView } from './hud-view';
@@ -34,8 +34,8 @@ export class GameRenderer {
   private underAvatarNodes = new Map<Field, FieldUnderAvatarView>();
   projectiles = new Container();
   pickupArt = new Container();
-  private mockShots = new Map<Field, Graphics>();
-  private mockPickups = new Map<Pickup, Graphics>();
+  private shotLayers = new Map<Field, Graphics>();
+  private pickupNodes = new Map<Pickup, Graphics>();
   private combatEffects?: CombatEffectsView;
   mapArt = new Container();
   private minimap?: MinimapView;
@@ -248,19 +248,19 @@ export class GameRenderer {
       }
     // The avatar is a sibling above the field enemy layers, not one of their children.
     this.entities.setChildIndex(playerNode.container, this.entities.children.length - 1);
-    for (const nodes of [this.mockShots])
+    for (const nodes of [this.shotLayers])
       for (const [field, graphics] of nodes)
         if (!activeFields.includes(field)) {
           graphics.destroy();
           nodes.delete(field);
         }
-    for (const graphics of this.mockShots.values()) graphics.clear();
+    for (const graphics of this.shotLayers.values()) graphics.clear();
     for (const { runtime, field } of states) {
       const transform = worldLayerTransform(world, field, 'bullet');
-      let drawing = this.mockShots.get(field);
+      let drawing = this.shotLayers.get(field);
       if (!drawing) {
         drawing = new Graphics();
-        this.mockShots.set(field, drawing);
+        this.shotLayers.set(field, drawing);
         this.projectiles.addChild(drawing);
       }
       drawing.position.set(transform.x, transform.y);
@@ -269,7 +269,7 @@ export class GameRenderer {
         if (b.dead) continue;
         const owner =
           b.kind === 'turret' ? tanks.find(({ tank }) => tank.uid === b.owner) : undefined;
-        if (drawMockProjectile(drawing, b, owner?.tank)) continue;
+        if (drawProjectile(drawing, b, owner?.tank)) continue;
         if (b.artPose && !b.artPose.placements.length) continue;
         const color = b.enemy ? 0xdf6688 : 0xff503b;
         if (b.kind === 'whip') {
@@ -326,10 +326,10 @@ export class GameRenderer {
       for (const b of world.pickupDisplays.owned(field)) {
         const clip = world.pickupDisplays.read(b)!.clip;
         displayedPickups.add(b);
-        let drawing = this.mockPickups.get(b);
+        let drawing = this.pickupNodes.get(b);
         if (!drawing) {
           drawing = new Graphics();
-          this.mockPickups.set(b, drawing);
+          this.pickupNodes.set(b, drawing);
           this.pickupArt.addChild(drawing);
         }
         this.pickupArt.setChildIndex(drawing, pickupIndex++);
@@ -350,10 +350,10 @@ export class GameRenderer {
         drawing.circle(-r * 0.35, -r * 0.35, Math.max(0.5, r * 0.18)).fill(0xeaffb9);
       }
     }
-    for (const [pickup, drawing] of this.mockPickups)
+    for (const [pickup, drawing] of this.pickupNodes)
       if (!displayedPickups.has(pickup)) {
         drawing.destroy();
-        this.mockPickups.delete(pickup);
+        this.pickupNodes.delete(pickup);
       }
     this.combatEffects?.update(projectEffects(world), projectLowerEffectMasks(world));
     this.tacticalHud?.update(world.tacticalHud);
@@ -385,7 +385,7 @@ export class GameRenderer {
     for (const tex of this.ownedTextures) tex.destroy(true);
     this.tankNodes.clear();
     this.actorLayers.clear();
-    this.mockPickups.clear();
+    this.pickupNodes.clear();
     this.fieldNodes.clear();
   }
 }

@@ -11,9 +11,9 @@ export class MinimapView {
     this.root.addChild(this.paint);
   }
   update(world: World) {
-    this.drawMock(world);
+    this.draw(world);
   }
-  private drawMock(world: World) {
+  private draw(world: World) {
     const g = this.paint,
       mode = world.mapMode,
       layout = MINIMAP.modes[mode - 1];

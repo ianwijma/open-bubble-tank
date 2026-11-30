@@ -15,6 +15,5 @@ test(`body damage hides enemy artwork while attached geometry still hits`, async
   expect(proof.hashes[2]).toBe(proof.hashes[0]);
   expect(proof.hashes[3]).toBe(proof.hashes[0]);
   expect([proof.playerLife, proof.enemyLife]).toEqual([40, 50]);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-body-degradation.png` });
   expect(errors).toEqual([]);
 });

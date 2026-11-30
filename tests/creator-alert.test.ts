@@ -51,7 +51,7 @@ test('click dismissal stops the Timer but preserves an existing hidden fade and 
   expect(clock.alpha).toBe(1);
 });
 
-test('SaveExitMouseUp checks avatar weapon before body using all non-body catalog categories', () => {
+test('Save validation checks avatar weapon before body using all non-body catalog categories', () => {
   const body = STARTER.parts.find((p) => Math.floor(p.type / 1000) === 1)!,
     design = { ...STARTER, parts: [] };
   expect(creatorSavePrerequisite(design)).toBe(

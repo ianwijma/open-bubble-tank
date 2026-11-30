@@ -80,7 +80,7 @@ import { projectileFlags } from './projectile-flags';
 import mineArt from '../data/mine-art.json';
 import { initializeSapper } from './sapper';
 import { initializeAvatarSeeker } from './avatar-seeker';
-import { mockProjectileHit } from '../assets/mock-projectile';
+import { projectileContact } from '../assets/projectile-art';
 import { authoredProjectileBounds } from '../assets/projectile-geometry';
 import {
   WorldFlow,
@@ -390,7 +390,7 @@ export class World {
         height: part.radius * 2,
       })),
     );
-  hitProjectile = mockProjectileHit;
+  hitProjectile = projectileContact;
   projectileBounds = (b: Projectile): Rect =>
     authoredProjectileBounds(b) ?? {
       x: b.x - b.radius,
@@ -851,10 +851,10 @@ export class World {
       }
       p.velocity[axis] = v;
     }
-    this.adjustBubblefieldObjects(p.velocity);
+    this.shiftFieldObjects(p.velocity);
   }
   /** Shared camera operation, including teleport's destination-origin displacement. */
-  adjustBubblefieldObjects(delta: Vec) {
+  shiftFieldObjects(delta: Vec) {
     this.fieldDisplays.moveCurrent(this.currentField, delta);
     this.projectAvatar(this.currentField);
     this.onCameraMove(delta.x, delta.y);
@@ -941,13 +941,13 @@ export class World {
     this.runtimeFor(this.currentField).queueEffect(this.carrierRequest(carrier));
     return carrier;
   }
-  /** Explicit CreateEffect adapter for host controls; gameplay uses the field queue. */
+  /** Immediate effect registration for host controls; gameplay uses the field queue. */
   registerEffectCallback(carrier: PendingEffect) {
     this.registerEffectRequest(this.carrierRequest(carrier));
     return carrier;
   }
   /** Counters record nominal contact damage before damage applies protection. */
-  damageDoneIncr(amount: number) {
+  recordDamageDone(amount: number) {
     this.stats.damageDone += amount;
   }
   damage(t: Tank, amount: number, bullet?: Projectile) {
@@ -1124,8 +1124,9 @@ export class World {
     const offers: TankDesign[] = [];
     const library = [...AVATARS, ...this.avatarLibrary];
     for (const classId of upgradeClasses(current)) {
-      // The fresh profile rolls its default-vs-server preference even
-      // though both routes reach the default tank when retired search is unavailable.
+      // A fresh profile still rolls its default-vs-search preference, because the draw
+      // advances the random stream; both routes reach the default tank since online
+      // search is unavailable.
       this.rng.int(1, 2);
       const tank = defaultUpgradeTank(library, classId, level);
       if (tank) offers.push(tank);
@@ -1254,7 +1255,7 @@ export class World {
       next.boss = boss;
       for (const design of wave.designs) {
         const t = createTank(this.nextId(), design, 'enemy', 0, 0, undefined, undefined, this);
-        // Setup finishes, then samples with authored BF_BG scale1.
+        // Setup finishes, then samples with the field background at scale 1.
         t.x = this.rng.int(-200, 200);
         t.y = this.rng.int(-200, 200);
         t.rotation = this.rng.int(-180, 180);
@@ -1283,7 +1284,7 @@ export class World {
       from: { ...this.previousMapPosition },
       to: { ...this.mapPosition },
     });
-    // Reattachment constructs a new bfStartDisplay even when the stored field already exists.
+    // Reattachment builds a new start display even when the stored field already exists.
     next.tutorial = tutorial;
     this.fieldDisplays.setupChildren(next, next.scale);
     const spacing =

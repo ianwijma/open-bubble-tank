@@ -93,7 +93,7 @@ for (const dpr of [1, 2])
     test.use({ deviceScaleFactor: dpr, viewport: { width: 1100, height: 1000 } });
     for (const control of ['rotation', 'scale'] as const)
       for (const outside of [false, true])
-        test(`${outside ? 'outside' : 'inside'} marquee ${control} release and click recovery match the measured codes`, async ({
+        test(`${outside ? 'outside' : 'inside'} marquee ${control} release and click recovery match the recorded codes`, async ({
           page,
         }) => {
           const errors: string[] = [];
@@ -130,12 +130,9 @@ for (const dpr of [1, 2])
           );
           await expect(page.getByText('Selected parts (2)', { exact: true })).toBeVisible();
           expect(numericParts(await savedParts(page))).toEqual(numericParts(expected));
-          await page.screenshot({
-            path: `test-results/mock-marquee-${control}-${outside ? 'outside' : 'inside'}-DPR${dpr}.png`,
-          });
           expect(errors).toEqual([]);
         });
-    test(`target mouse-up, stage release, layering click and palette rebind keep the measured order`, async ({
+    test(`target mouse-up, stage release, layering click and palette rebind keep the recorded order`, async ({
       page,
     }) => {
       const errors: string[] = [];

@@ -1,5 +1,5 @@
 import type { ProjectileKind, Status } from '../core/types';
-// Combat constants transcribed from dossier 06/07; code takes precedence over DB prose.
+// Combat constants for every weapon; this file takes precedence over prose in the part catalog.
 export interface WeaponSpec {
   rate: number;
   speed: number;

@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { AssetPack, type SpriteInfo } from '../src/game/assets/asset-pack';
 import { STARTER } from '../src/game/data/catalog';
-import metadata from '../src/game/data/mock-part-timelines.json';
+import metadata from '../src/game/data/part-timelines.json';
 import type { Tank, TankDesign } from '../src/game/core/types';
 import { createTank } from '../src/game/simulation/tank';
 import { removeTankChild, addTankChild } from '../src/game/simulation/tank-display';
@@ -137,7 +137,7 @@ test('raw array replacements and physical reattachment are neither constructor n
   expect(pose(tank)).toBe(clip);
 });
 
-test('before-ENTER and inside-ENTER construction preserve the measured 1/2/3 and 1/1/2 cohorts', () => {
+test('before-ENTER and inside-ENTER construction preserve the recorded 1/2/3 and 1/1/2 cohorts', () => {
   const { world, make, pose } = setup(),
     before = make();
   world.attachActor(before, world.field);

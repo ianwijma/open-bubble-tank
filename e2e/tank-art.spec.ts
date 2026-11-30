@@ -34,6 +34,5 @@ test(`tank art uses independent paused clocks and protection geometry`, async ({
     return hash >>> 0;
   });
   expect(displayedHash).toBe(proof.galleryHash);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-tank-art.png` });
   expect(errors).toEqual([]);
 });

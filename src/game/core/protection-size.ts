@@ -1,6 +1,6 @@
 import type { Vec } from './types';
 
-/** Largest radius from registration, including its strict-order/NaN quirks. */
+/** Largest radius from registration, including its strict-order comparison and NaN handling (both intentional). */
 export function protectionRadius(children: readonly (Vec & { width: number; height: number })[]) {
   let maximum = 0,
     diagonal = NaN;

@@ -27,7 +27,7 @@ const frames = (w: World, n: number) => {
 const carrier = (w: World, total = 26): PendingEffect =>
   w.effectEngine.constructCarrier({ owner: w.player, gun: w.player.guns[0], frame: 1, total });
 
-test('constructed parentless carriers match all 70 measured before-ENTER cohort poses and keep wrapping', () => {
+test('constructed parentless carriers match all 70 recorded before-ENTER cohort poses and keep wrapping', () => {
   const w = world(),
     clips = [carrier(w, 25), carrier(w, 26)];
   w.pause();

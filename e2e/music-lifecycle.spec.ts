@@ -41,9 +41,6 @@ test(`music distinguishes new menus from retained settings and creator/viewer vi
   expect(channels[1].src).toBe(first.src);
   expect(channels[1].paused).toBe(false);
   expect(channels[1].error).toBe(false);
-  await page.screenshot({
-    path: `test-results/mock-music-menu-return.png`,
-  });
   expect(errors).toEqual([]);
 });
 

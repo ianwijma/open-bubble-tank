@@ -10,7 +10,7 @@ test(`SVG masks retain grouped fill geometry and nested transforms`, async ({ pa
   const status = page.getByRole('status');
   await expect(status).toContainText('Ready', { timeout: 60000 });
   const proof = JSON.parse((await status.getAttribute('data-svg-masks'))!);
-  await page.locator('#stage').screenshot({ path: testInfo.outputPath('svg-masks.png') });
+  await page.locator('#stage').screenshot();
   writeFileSync(testInfo.outputPath('pixels.json'), JSON.stringify(proof, null, 2));
   expect(proof.composed).toEqual({
     visible: [255, 0, 0, 255],

@@ -88,17 +88,17 @@ export class WorldFlow {
   }
 }
 
-/** Move dereferences the destination before its nullable field-Run guards can help. */
+/** The avatar move dereferences the destination before its nullable field-Run guards can help. */
 export class CrossingTargetReadError extends Error {
   constructor() {
-    super('MoveAvatarToNewBubblefieldLocation read a missing destination');
+    super('Avatar move read a missing destination field');
   }
 }
 
 /** A cached ordinary enemy keeps state1 after deactivation cleared its data/movement. */
 export class DeactivatedActorRunError extends Error {
   constructor() {
-    super('EnemyAI.Run read deactivated actor data or movement');
+    super('Enemy update read deactivated actor data or movement');
   }
 }
 

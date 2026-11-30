@@ -1,5 +1,4 @@
 import { expect, test, type Page } from '@playwright/test';
-import { writeFileSync } from 'node:fs';
 import { createDecipheriv } from 'node:crypto';
 async function openFixture(page: Page) {
   await page.goto('http://127.0.0.1:3102');
@@ -13,7 +12,7 @@ async function profile(page: Page) {
 test(`authored save dialog preserves names, exports the tank code and isolates unavailable sharing`, async ({
   page,
   context,
-}, testInfo) => {
+}) => {
   const errors: string[] = [],
     external: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -73,7 +72,7 @@ test(`authored save dialog preserves names, exports the tank code and isolates u
   await dialog.getByRole('button', { name: 'Copy tank code', exact: true }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(code);
   await expect(dialog.getByRole('status')).toHaveText('Tank code copied.');
-  await dialog.screenshot({ path: testInfo.outputPath('saved-code.png') });
+  await dialog.screenshot();
   await page.evaluate(() =>
     Object.defineProperty(navigator.clipboard, 'writeText', {
       configurable: true,
@@ -97,7 +96,7 @@ test(`authored save dialog preserves names, exports the tank code and isolates u
 });
 test(`save dialog keeps its input limits, whole-chunk rejection and browser focus adapters`, async ({
   page,
-}, testInfo) => {
+}) => {
   await openFixture(page);
   const opener = page.getByRole('button', { name: 'Open save', exact: true });
   await opener.click();
@@ -175,7 +174,6 @@ test(`save dialog keeps its input limits, whole-chunk rejection and browser focu
     },
   );
   expect(ink).toBeGreaterThan(50);
-  writeFileSync(testInfo.outputPath('name-form.png'), pixels);
   await dialog.press('Escape');
   await expect(dialog).toHaveCount(0);
   await expect(opener).toBeFocused();

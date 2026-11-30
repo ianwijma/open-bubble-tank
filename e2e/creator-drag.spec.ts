@@ -6,7 +6,7 @@ import { waitForMainMenu } from './helpers/main-menu';
 
 const starter: TankDesign = JSON.parse(readFileSync('src/game/data/tanks.json', 'utf8'))
   .avatar_defaults[0];
-// Public Save/Copy exports from the drag reference scenario.
+// Public Save/Copy exports from the recorded drag scenario.
 const pair: TankPart[] = [-10, 10].map((y, i) => ({
   key: `${i + 1}_mc`,
   type: 1001,
@@ -42,7 +42,7 @@ test(`creator follows the twin merge/respawn rules and accepts quarter-pixel and
   });
   await page.getByRole('button', { name: 'Edit', exact: true }).click();
   await page.getByRole('button', { name: 'SAVE', exact: true }).hover();
-  // Match the measured4× embedding so every quarter-pixel step is explicit.
+  // Match the recorded 4× embedding so every quarter-pixel step is explicit.
   await page.setViewportSize({ width: 2600, height: 2200 });
   await page.addStyleTag({
     content:
@@ -137,6 +137,5 @@ test(`creator follows the twin merge/respawn rules and accepts quarter-pixel and
   expect(await parts()).toEqual(quarter);
   await page.getByRole('button', { name: 'Undo', exact: true }).click();
   expect(await parts()).toEqual(respawned);
-  await page.locator('.creator').screenshot({ path: `test-results/mock-creator-drag.png` });
   expect(errors).toEqual([]);
 });

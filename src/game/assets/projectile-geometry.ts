@@ -77,12 +77,12 @@ export function authoredProjectileBounds(b: Projectile, owner?: Vec): Bounds | u
   );
 }
 
-export interface MockProjectileMask {
+export interface ProjectileMask {
   /** Conservative rectangular clip in mask-local pixels; matrix translations are twips. */
   bounds: Bounds;
   matrix: ArtMatrix;
 }
-export interface MockProjectileShape {
+export interface ProjectileShape {
   /** An ellipse inscribed in the visible leaf's declared pixel bounds (strokes included). */
   bounds: Bounds;
   /** Flattened leaf→projectile-root-local transform. Root scale/angle/position are NOT applied. */
@@ -94,7 +94,7 @@ export interface MockProjectileShape {
   fillAlpha: number;
   lineAlpha: number;
   lineWidth: number;
-  masks?: MockProjectileMask[];
+  masks?: ProjectileMask[];
 }
 function multiply(a: ArtMatrix, b: ArtMatrix): ArtMatrix {
   return {
@@ -137,12 +137,9 @@ function mixBounds(start: TwipBounds, end: TwipBounds | undefined, t: number): B
  * helpers and mask artwork are excluded; active masks are exposed as rectangular
  * constraints (their vector contours are intentionally not imported).
  */
-export function mockProjectileShapes(
-  b: Projectile,
-  owner?: Vec,
-): MockProjectileShape[] | undefined {
+export function projectileShapes(b: Projectile, owner?: Vec): ProjectileShape[] | undefined {
   if (!known(b.symbol)) return undefined;
-  const result: MockProjectileShape[] = [];
+  const result: ProjectileShape[] = [];
   function visit(
     id: number,
     age: number,
@@ -151,7 +148,7 @@ export function mockProjectileShapes(
     ratio = 0,
     pose?: ArtClip,
     path: string[] = [],
-    masks: MockProjectileMask[] = [],
+    masks: ProjectileMask[] = [],
     depth = 0,
   ) {
     if (depth > 24) return;
@@ -176,11 +173,11 @@ export function mockProjectileShapes(
       });
       return;
     }
-    const activeMasks: { end: number; mask: MockProjectileMask }[] = [];
+    const activeMasks: { end: number; mask: ProjectileMask }[] = [];
     const placements = pose?.placements ?? projectileGeometrySource.displayList(id, age);
     const dynamicBeam = (b.kind === 'beam' || b.kind === 'healBeam') && path.length === 0;
     const beamMask = dynamicBeam && placements.find((p) => p.name === 'mask_mc');
-    let beamConstraint: MockProjectileMask | undefined;
+    let beamConstraint: ProjectileMask | undefined;
     if (beamMask) {
       const maskAge =
         pose?.children.get(beamMask.depth)?.clip.age ??

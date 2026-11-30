@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { MAIN_MENU, type MainMenuMotion } from '@/game/core/main-menu';
 import type { StageRuntime } from '@/game/services/stage-runtime';
 import { BubbleText, Icon } from './ui';
-import { mockMenuTarget, type MenuTarget } from '@/game/core/menu-hit';
+import { menuTarget, type MenuTarget } from '@/game/core/menu-hit';
 import { MenuPointer } from '@/game/services/menu-pointer';
 
 const controls = [
@@ -79,10 +79,9 @@ export function MainMenu({
     };
     const input = new MenuPointer(root.current!, {
       enabled: () => !motion.parked && !isCovered.current,
-      pick: (point) => mockMenuTarget(point),
+      pick: (point) => menuTarget(point),
       hover: (target) => {
-        const label =
-          target?.kind === 'control' ? controls.find((c) => c.name === target.name)?.hint : '';
+        const label = target ? controls.find((c) => c.name === target.name)?.hint : '';
         setMessage(label ?? '');
       },
       release: activate,
@@ -103,9 +102,7 @@ export function MainMenu({
         node.style.left = `${(motion.parked ? -100 : m.tx / 20) + piece.bounds.x * m.a}px`;
         node.style.top = `${(motion.parked ? -100 : m.ty / 20) + piece.bounds.y * m.d}px`;
         node.style.opacity = String(Math.max(0, Math.min(1, motion.controlAlpha)));
-        node.dataset.menuHovered = String(
-          input.target?.kind === 'control' && input.target.name === piece.name,
-        );
+        node.dataset.menuHovered = String(input.target?.name === piece.name);
       }
       if (title.current)
         title.current.style.opacity = String(Math.max(0, Math.min(1, motion.titleAlpha)));
@@ -153,10 +150,7 @@ export function MainMenu({
     captionFont = caption.font;
   return (
     <div ref={root} className="main-menu stage-background">
-      <div className="menu-guest">
-        <span aria-hidden="true">×</span> Playing as Guest
-      </div>
-      <span className="menu-version">OPEN · 0.1</span>
+      <span className="menu-version">SOAP TANK · 0.1</span>
       <div ref={title} className="menu-title">
         <BubbleText size={57}>soap tank</BubbleText>
       </div>
@@ -178,11 +172,11 @@ export function MainMenu({
               }}
               onFocus={(event) => {
                 if (event.currentTarget.matches(':focus-visible'))
-                  pointer.current?.focus({ kind: 'control', name: control.name });
+                  pointer.current?.focus({ name: control.name });
               }}
               onBlur={() => pointer.current?.blur()}
               onClick={(event) => {
-                if (event.detail === 0) activate({ kind: 'control', name: control.name });
+                if (event.detail === 0) activate({ name: control.name });
               }}
             >
               <Icon name={control.icon} size={control.size} />

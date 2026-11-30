@@ -52,7 +52,7 @@ for (const age of [0, 1, 2, 51, 119])
           measured('collapse', age, role, `point100x40.${axis}`),
         );
   });
-test('separate fractional Main and actual detach preserve measured Point results', () => {
+test('separate fractional Main and actual detach preserve recorded Point results', () => {
   const { world, field, actor, bullet } = setup(119);
   world.mainEffects.position = { x: 0.07, y: -0.07 };
   for (const [role, point] of [
@@ -103,7 +103,7 @@ for (const [phase, age] of [
   ['main-fraction', 119],
   ['detach', 119],
 ] as const)
-  test(`field Point inverses preserve measured boundary losses: ${phase}/${age}`, () => {
+  test(`field Point inverses preserve recorded boundary losses: ${phase}/${age}`, () => {
     const { world, field } = setup(age);
     if (phase !== 'collapse') world.mainEffects.position = { x: 0.07, y: -0.07 };
     if (phase === 'detach') world.fieldDisplays.detach(field);
@@ -128,7 +128,7 @@ for (const [phase, age] of [
     }
   });
 for (const rotation of [30, 60, 90])
-  test(`avatar detail and parent Position remain distinct at measured rotation${rotation}`, () => {
+  test(`avatar detail and parent Position remain distinct at recorded rotation${rotation}`, () => {
     const { world } = setup(119);
     world.player.rotation = rotation;
     for (const row of points.samples.filter((row) => row.phase === `rotation${rotation}`)) {

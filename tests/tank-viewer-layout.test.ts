@@ -64,7 +64,7 @@ test('viewer statistics keep their gradient, closed mask and nonlinear ten-frame
   expect(viewerWidget(1137, 2).staticDepths).toContain(1);
 });
 
-test('offline guide metadata clips retired upper callout and leaves local copy as an independent field', () => {
+test('offline guide metadata omits the online-only upper callout and leaves local copy as an independent field', () => {
   const guide = viewerWidget(1412, 2);
   expect(guide.clips).toEqual([
     { symbol: 1406, bounds: { x: 38, y: 185, width: 356.95, height: 193 } },

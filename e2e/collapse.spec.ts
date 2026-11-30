@@ -37,7 +37,7 @@ test(`collapse retains its field pivot, separate layers and isolated knockout co
     expect(s.avatarScale).toBeCloseTo(measured(s.age, 'avatar', 'own.a'), 5);
     expect(s.fieldWidth / proof.snapshots[0].fieldWidth).toBeCloseTo(scale, 5);
     expect(s.retainedPosition).toEqual({ x: -105, y: 52.5 });
-    expect(s.mockShotScale).toBeCloseTo(scale, 5);
+    expect(s.shotScale).toBeCloseTo(scale, 5);
   }
   expect(proof.completed).toEqual({ mode: 'transit', hasCollapse: false, shake: 0, flash: true });
   expect(proof.erase).toEqual({
@@ -51,6 +51,5 @@ test(`collapse retains its field pivot, separate layers and isolated knockout co
         Math.abs(sample.actual[channel] - sample.expected[channel]),
         JSON.stringify(sample),
       ).toBeLessThanOrEqual(2);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-collapse.png` });
   expect(errors).toEqual([]);
 });

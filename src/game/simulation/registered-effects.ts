@@ -57,7 +57,7 @@ export class RegisteredEffects {
 
   /** Only a numeric stage epoch is retained: expired clips are never rooted here.
    * Before-ENTER construction first presents frame1 in the next cohort. Inside
-   * ENTER construction also presents frame1 in that cohort (measured separately).
+   * ENTER construction also presents frame1 in that cohort (a distinct cohort).
    */
   constructCarrier<T extends PendingEffect>(clip: T): T {
     if (this.clocks.has(clip)) return clip;
@@ -121,7 +121,7 @@ export class RegisteredEffects {
   *owned(layer: EffectLayer): IterableIterator<EffectClip> {
     yield* this.members.get(layer) ?? [];
   }
-  /** Creating the effect writes captured Number arguments onto the original display object. */
+  /** The request's captured coordinates are applied to its clip before registration. */
   createRequest(request: EffectRequest, context: Field, random: () => number) {
     const { clip, x, y, name, randomRotation, callback } = request;
     if (randomRotation) clip.rotation = Math.round(random() * 360);

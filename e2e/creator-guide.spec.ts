@@ -18,9 +18,7 @@ test(`creator guide follows its six pages and latches on entry`, async ({ page }
       () => JSON.parse(localStorage.getItem('soaptank.profile.v1')!).creatorHelpSeen,
     ),
   ).toBe(true);
-  await page
-    .locator('.creator')
-    .screenshot({ path: `test-results/mock-creator-guide-welcome.png` });
+  await page.locator('.creator').screenshot();
   // A shape covers the stage and intercepts the underlying controls.
   await expect(page.locator('.creator')).toHaveAttribute('inert', '');
   const tab = await page
@@ -35,9 +33,6 @@ test(`creator guide follows its six pages and latches on entry`, async ({ page }
   for (let frame = 3; frame <= 7; frame++) {
     await next.click();
     await expect(guide).toHaveAttribute('data-guide-frame', String(frame));
-    await page.locator('.creator').screenshot({
-      path: `test-results/mock-creator-guide-${frame}.png`,
-    });
   }
   await next.click();
   await expect(guide).toHaveCount(0);

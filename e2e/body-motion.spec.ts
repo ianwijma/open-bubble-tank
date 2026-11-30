@@ -6,11 +6,11 @@ test(`all20 bodies keep their motion and static base variants`, async ({ page })
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('http://127.0.0.1:3102');
-  await page.getByLabel('Fixture').selectOption('mock-body-motion');
+  await page.getByLabel('Fixture').selectOption('body-motion');
   await page.getByRole('button', { name: 'Start', exact: true }).click();
   const status = page.getByRole('status');
   await expect(status).toContainText('Ready', { timeout: 60000 });
-  const proof = JSON.parse((await status.getAttribute('data-mock-body-motion'))!);
+  const proof = JSON.parse((await status.getAttribute('data-body-motion'))!);
   expect(proof.results).toHaveLength(20);
   for (const part of proof.results) {
     const hashes = new Set(part.frames.map((f: { hash: number }) => f.hash));
@@ -21,7 +21,7 @@ test(`all20 bodies keep their motion and static base variants`, async ({ page })
   const png = await page
     .locator('#stage canvas')
     .evaluate((c) => (c as HTMLCanvasElement).toDataURL());
-  writeFileSync(`test-results/mock-body-motion.png`, Buffer.from(png.split(',')[1], 'base64'));
+  writeFileSync(`test-results/body-motion.png`, Buffer.from(png.split(',')[1], 'base64'));
   expect(errors).toEqual([]);
 });
 
@@ -57,5 +57,4 @@ test('creator body previews and placed clusters stay animated', async ({ page })
   }
   const placed = await hash('.creator-workspace canvas');
   await expect.poll(() => hash('.creator-workspace canvas')).not.toBe(placed);
-  await page.screenshot({ path: 'test-results/mock-creator-live-bodies.png' });
 });

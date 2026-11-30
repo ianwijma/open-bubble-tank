@@ -13,7 +13,7 @@ export function BubbleText({
   className?: string;
 }) {
   return (
-    <span className={`bubble-text mock-lettering ${className}`} style={{ fontSize: size, color }}>
+    <span className={`bubble-text bubble-lettering ${className}`} style={{ fontSize: size, color }}>
       {children}
     </span>
   );

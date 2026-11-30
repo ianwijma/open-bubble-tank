@@ -42,5 +42,4 @@ test('creator previews animate Skittish and Phasing before and after placement',
     // Each accepted design contains one behavior type, as required.
     if (name === 'Skittish') await page.getByRole('button', { name: 'Undo', exact: true }).click();
   }
-  await page.screenshot({ path: 'test-results/mock-creator-live-behaviors.png' });
 });

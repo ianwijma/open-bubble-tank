@@ -47,7 +47,6 @@ test(`frozen class samples exclude weapons and keep their poster states`, async 
     ]);
   }
   expect(samples.get('overlap')!.classId).toBe(1);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-part-snapshots.png` });
   expect(errors).toEqual([]);
 });
 
@@ -83,7 +82,4 @@ test(`creator derives body class despite a large mounted weapon`, async ({ page 
   const exported = await readCreatorDesign(page);
   expect(exported.classId).toBe(3);
   expect(exported.parts).toHaveLength(5);
-  await page.screenshot({
-    path: `test-results/mock-creator-body-class.png`,
-  });
 });

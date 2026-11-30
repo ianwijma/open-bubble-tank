@@ -40,6 +40,5 @@ test(`Buster retains pose and dispatches virtual deflected walls`, async ({ page
     return hash >>> 0;
   });
   expect(displayedHash).toBe(proof.galleryHash);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-bubble-buster.png` });
   expect(errors).toEqual([]);
 });

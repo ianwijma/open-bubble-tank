@@ -37,6 +37,5 @@ test(`beam samples the shell-cleared raw enemy before next-frame removal`, async
     excludedLife: 100,
     seekers: 0,
   });
-  await page.locator('#stage').screenshot({ path: `test-results/mock-beam-contracts.png` });
   expect(errors).toEqual([]);
 });

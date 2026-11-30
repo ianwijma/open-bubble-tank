@@ -177,7 +177,7 @@ test('Flak polls authored frame15 before movement, emits area damage once per po
   const bursts: [Projectile, number, number, number][] = [];
   world.explode = (shot, radius, damage) => bursts.push([shot, radius, damage, shot.x]);
   world.hitTest = () => {
-    throw new Error('Flak TestForCollision always returns false');
+    throw new Error('Flak collision test always returns false');
   };
   bullet.age = 900;
   bullet.artFrame = 14;

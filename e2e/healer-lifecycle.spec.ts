@@ -52,6 +52,5 @@ test(`Healer beams retain homes while dead patients lose their paint`, async ({
   expect(proof.recovered).toEqual({ laterBulletAge: 2, avatarAge: 3, callbacks: 3 });
   const gallery = page.locator('#stage > canvas');
   await expect.poll(async () => (await gallery.boundingBox())?.height).toBe(675);
-  await gallery.screenshot({ path: testInfo.outputPath('healer-lifecycle.png') });
   expect(errors).toEqual([]);
 });

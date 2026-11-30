@@ -40,7 +40,7 @@ export function TankCodeDialog({
     <Dialog title={tank ? 'Share tank code' : 'Import tank code'} onClose={onClose} busy={busy}>
       <p>
         {tank
-          ? 'This code uses the tank code format.'
+          ? 'Copy this code to share your tank.'
           : 'Paste a tank code to add it to your local library.'}
       </p>
       <textarea

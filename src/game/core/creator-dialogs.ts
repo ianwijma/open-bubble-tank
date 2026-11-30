@@ -18,14 +18,12 @@ export const CREATOR_DIALOGS = data as {
     symbol: number;
     matrix: ArtMatrix;
     fields: CreatorField[];
-    staticIds: number[];
     art: CreatorPrimitive[];
   };
   frames: {
     frame: CreatorDialogFrame;
     fields: (CreatorField & { maxLength?: number })[];
     buttons: CreatorDialogButton[];
-    staticIds: number[];
     art: CreatorPrimitive[];
   }[];
 };

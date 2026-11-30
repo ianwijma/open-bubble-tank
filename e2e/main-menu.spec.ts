@@ -42,7 +42,7 @@ test(`menu retains intro countdown, parent fades and 31-frame action guard`, asy
     await page.getByRole('button', { name: `Menu advance ${count} frames`, exact: true }).click();
   };
   await expect(menu).toHaveAttribute('data-menu-parked', 'true');
-  await page.locator('#stage').screenshot({ path: `test-results/mock-menu-intro.png` });
+  await page.locator('#stage').screenshot();
   await advance(95);
   expect(await bitmap()).not.toBe(initialBackground);
   await expect(menu).toHaveAttribute('data-menu-parked', 'true');
@@ -74,7 +74,7 @@ test(`menu retains intro countdown, parent fades and 31-frame action guard`, asy
   await advance(20);
   await advance(5);
   expect(Number(await menu.getAttribute('data-title-alpha'))).toBeGreaterThanOrEqual(1);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-menu-return.png` });
+  await page.locator('#stage').screenshot();
   await advance(100);
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await advance(20);

@@ -21,7 +21,7 @@ test('filter padding follows repeated-pass growth with twip truncation before ou
   expect(glowPadding({ ...f, passes: 3 })).toBe(14);
   expect(glowPadding({ ...f, blurX: 5.0000152587890625 })).toBe(5);
 });
-test('native CT concatenation uses signed Fixed8 multiply and signed integer offsets', () => {
+test('color-transform concatenation uses signed Fixed8 multiply and signed integer offsets', () => {
   const parent = { mult: [202 / 256, 0.5, -0.5, 0.5], add: [0, 115, 20, 0] };
   const child = { mult: [95 / 256, 2, 3, 1], add: [1, 40, 3, 0] };
   expect(composeColor(parent, child)).toEqual({

@@ -225,7 +225,7 @@ export function projectileScriptBounds(
 }
 
 /** Fallback bounds for unknown symbols; known shots use authored numeric geometry. */
-export function mockProjectileBounds(bullet: Projectile): Bounds {
+export function projectileShapeBounds(bullet: Projectile): Bounds {
   if (bullet.artPose && !bullet.artPose.placements.length)
     return { x: bullet.x, y: bullet.y, width: 0, height: 0, empty: true };
   if (bullet.kind === 'beam' || bullet.kind === 'healBeam') {

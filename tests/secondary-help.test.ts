@@ -40,7 +40,7 @@ test('only replacement avatars trigger secondary help; its early latch survives 
   expect(next.mode).toBe('playing');
 });
 
-test('choosing an upgrade preserves the help state and native centered placements', () => {
+test('choosing an upgrade preserves the help state and centered placements', () => {
   const world = new World([], [], 50);
   world.player.life = 50;
   world.step(emptyInput());

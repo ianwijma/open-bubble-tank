@@ -26,6 +26,5 @@ test(`contact follows geometric shapes and attached protection rather than paint
   expect(shield.damage).toBe(0);
   expect(retained.damage).toBe(1);
   expect(proof.panels.at(-1).detached).toBe(false);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-shape-contact.png` });
   expect(errors).toEqual([]);
 });

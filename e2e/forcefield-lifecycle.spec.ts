@@ -25,6 +25,5 @@ test(`forcefield detaches on crossing and reconstructs after passive Run`, async
     artAge: 22,
   });
   expect(proof.ready).toBe(true);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-forcefield-lifecycle.png` });
   expect(errors).toEqual([]);
 });

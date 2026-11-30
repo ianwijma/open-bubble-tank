@@ -47,7 +47,7 @@ describe('UpgradeLoadingState slot initialization (constructor / second setup)',
     'live class%i keeps authored holes and class/slot TAG order',
     (live, classes, tags, pending) => {
       const menu = model(live);
-      const requests = menu.secondSetup(live);
+      const requests = menu.requestLiveClassOffers(live);
       expect(menu.slots.map((slot) => slot.requestedClass)).toEqual([...classes]);
       expect(requests.map((request) => request.tag)).toEqual([...tags]);
       expect(menu.pending).toBe(pending);
@@ -65,7 +65,7 @@ describe('UpgradeLoadingState slot initialization (constructor / second setup)',
 
   test('cached middle class with live class1 requests only two results but remains pending1', () => {
     const menu = model(3);
-    const requests = menu.secondSetup(1);
+    const requests = menu.requestLiveClassOffers(1);
     expect(requests.map((request) => request.slotId)).toEqual([2, 3]);
     expect(menu.pending).toBe(3);
     for (const request of requests) install(menu, request.slotId, tank(request.classId));
@@ -77,7 +77,7 @@ describe('UpgradeLoadingState slot initialization (constructor / second setup)',
 
   test('cached edge with live middle class can reach zero mid-array then finish at minus1', () => {
     const menu = model(1);
-    expect(menu.secondSetup(3).map((request) => request.classId)).toEqual([2, 3, 4]);
+    expect(menu.requestLiveClassOffers(3).map((request) => request.classId)).toEqual([2, 3, 4]);
     install(menu, 1);
     install(menu, 2);
     expect(menu.pending).toBe(0);
@@ -92,7 +92,7 @@ describe('UpgradeLoadingState slot initialization (constructor / second setup)',
 
   test('the level-two class2 reference set fills Nimble / Heavy Seeker / Punisher in order', () => {
     const menu = new UpgradeLoadingState<TankDesign>(2, AUTHORED_X);
-    const requests = menu.secondSetup(2);
+    const requests = menu.requestLiveClassOffers(2);
     for (const request of requests) {
       const data = defaultUpgradeTank(AVATARS, request.classId, 2);
       const receipt = menu.receiveTank(request.slotId, data)!;
@@ -113,7 +113,7 @@ describe('UpgradeLoadingState slot initialization (constructor / second setup)',
 describe('data receipt versus successful installation (attachment completion)', () => {
   test('data and its actual class precede preview/field/listener success and counter decrement', () => {
     const menu = model();
-    menu.secondSetup(3);
+    menu.requestLiveClassOffers(3);
     const data = tank(6, 'Returned class differs from requested class2');
     const receipt = menu.receiveTank(1, data)!;
     expect(menu.slot(1).requestedClass).toBe(2);
@@ -135,7 +135,7 @@ describe('data receipt versus successful installation (attachment completion)', 
 
   test('all null defaults leave the sentinel initialized and loading pending indefinitely', () => {
     const menu = model();
-    const requests = menu.secondSetup(3);
+    const requests = menu.requestLiveClassOffers(3);
     for (const request of requests) expect(menu.receiveTank(request.slotId, null)).toBeNull();
     expect(menu.finishResults()).toEqual([]);
     for (let frame = 0; frame < 500; ++frame) menu.advanceLoadingAnimation();
@@ -147,7 +147,7 @@ describe('data receipt versus successful installation (attachment completion)', 
 
   test('null never clears earlier data or a completed card and never decrements pending', () => {
     const menu = model();
-    menu.secondSetup(3);
+    menu.requestLiveClassOffers(3);
     const first = install(menu, 1);
     const card = menu.slot(1).card;
     expect(menu.receiveTank(1, null)).toBeNull();
@@ -159,7 +159,7 @@ describe('data receipt versus successful installation (attachment completion)', 
 
   test('SearchFailed checks CLICK completion, not data presence, and reads the live class again', () => {
     const menu = model();
-    menu.secondSetup(3);
+    menu.requestLiveClassOffers(3);
     install(menu, 1);
     menu.receiveTank(2, tank(3, 'Initialization failed before CLICK'));
     expect(menu.searchFailed(1)).toEqual([
@@ -173,7 +173,7 @@ describe('data receipt versus successful installation (attachment completion)', 
 
   test('distinct repeated successful callbacks append identities and can take pending below zero', () => {
     const menu = model(1);
-    menu.secondSetup(1);
+    menu.requestLiveClassOffers(1);
     const first = install(menu, 2, tank(1, 'First'));
     install(menu, 3);
     menu.finishResults();
@@ -216,7 +216,7 @@ describe('retained unsaved creator return and ordered removal (creator return / 
     'CLICK slots %j keep their ordered positions %j, including detached named cards',
     (available, expectedX) => {
       const menu = model();
-      menu.secondSetup(3);
+      menu.requestLiveClassOffers(3);
       for (const id of available) install(menu, id);
       menu.finishResults();
       if (available.length !== 3) expect(menu.rootFrame).toBe(1);
@@ -240,7 +240,7 @@ describe('retained unsaved creator return and ordered removal (creator return / 
 
   test('partial data survives promotion without a lookup, request or initialization identity reset', () => {
     const menu = model();
-    menu.secondSetup(3);
+    menu.requestLiveClassOffers(3);
     const sentinel = menu.sentinel;
     const slots = [...menu.slots];
     const initialized = install(menu, 2, tank(3, 'Retained preview'));
@@ -267,7 +267,7 @@ describe('retained unsaved creator return and ordered removal (creator return / 
 
   test('all-null initialization returns ready with no cards, rather than starting another lookup', () => {
     const menu = model();
-    const requests = menu.secondSetup(3);
+    const requests = menu.requestLiveClassOffers(3);
     for (const request of requests) menu.receiveTank(request.slotId, null);
     menu.finishResults();
     menu.setRootFrame(3);
@@ -281,7 +281,7 @@ describe('retained unsaved creator return and ordered removal (creator return / 
 
   test('middle block tests viewer2 before writing a missing viewer3; earlier removal/shift survive', () => {
     const menu = model(1);
-    menu.secondSetup(3); // Cached edge count2, three valid authored slots.
+    menu.requestLiveClassOffers(3); // Cached edge count2, three valid authored slots.
     install(menu, 1);
     install(menu, 3);
     // Controlled missing-name case; no ordinary frame transition is claimed to cause this.
@@ -300,7 +300,7 @@ describe('retained unsaved creator return and ordered removal (creator return / 
 
   test('an earlier removal error skips its shifts while later blocks still remove and recenter', () => {
     const menu = model();
-    menu.secondSetup(3);
+    menu.requestLiveClassOffers(3);
     menu.slot(1).card.attached = false; // Retained named card, already removed by the host.
     menu.returnFromUnsavedCreator(3);
     expect(menu.slots.map((slot) => slot.card.attached)).toEqual([false, false, false]);
@@ -313,7 +313,7 @@ describe('root/loading state is independent of retained motion', () => {
   test('frame3/4 preserve card, preview, listener and named identities without advancing motion', () => {
     const menu = model();
     const motion = new UpgradeMenuMotion();
-    menu.secondSetup(3);
+    menu.requestLiveClassOffers(3);
     const preview = install(menu, 2);
     const card = menu.slot(2).card;
     for (let frame = 0; frame < 7; ++frame) motion.advance();
@@ -333,9 +333,9 @@ describe('root/loading state is independent of retained motion', () => {
     expect(motion.child).toBe('creator');
   });
 
-  test('LoadingAnimation_199 frame25 jumps to3 even on a stopped/offstage root, without finishing loads', () => {
+  test('loading animation loops from frame 25 to frame 3 even on a stopped/offstage root, without finishing loads', () => {
     const menu = model();
-    menu.secondSetup(3);
+    menu.requestLiveClassOffers(3);
     for (let tick = 0; tick < 23; ++tick) menu.advanceLoadingAnimation();
     expect(menu.loadingAnimationFrame).toBe(24);
     menu.setRootFrame(3);

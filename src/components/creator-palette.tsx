@@ -25,7 +25,7 @@ export function CreatorPaletteFrame({}: {}) {
       >
         <>
           <span
-            className="creator-mock-preview-border"
+            className="creator-preview-border"
             style={{
               left: lib.preview.x + lib.preview.bounds.x - 3,
               top: lib.preview.y + lib.preview.bounds.y - 3,
@@ -34,7 +34,7 @@ export function CreatorPaletteFrame({}: {}) {
             }}
           />
           <span
-            className="creator-mock-row-border"
+            className="creator-row-border"
             style={{
               left: lib.mask.x - 3,
               top: lib.mask.y - 3,
@@ -273,7 +273,7 @@ export function CreatorPaletteRows({
               >
                 <>
                   <span
-                    className="creator-mock-row-paint"
+                    className="creator-row-paint"
                     style={{ background: `rgb(${color.slice(0, 3).join(',')})` }}
                   />
                   {!body ? <span className="palette-cost" aria-hidden="true" /> : null}

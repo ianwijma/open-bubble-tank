@@ -72,9 +72,7 @@ test(`live FPS, saved preference and menu-instance selection keep their separate
   await expect(page.getByRole('radio', { name: '35 FPS' })).toBeChecked();
   await efficiency(page, true).check();
   await stageRate(page, 90, 35);
-  await page
-    .getByRole('dialog', { name: 'Settings' })
-    .screenshot({ path: `test-results/mock-settings-runtime-rate.png` });
+  await page.getByRole('dialog', { name: 'Settings' }).screenshot();
   await page.reload();
   await load(page);
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
@@ -92,9 +90,6 @@ test(`live FPS, saved preference and menu-instance selection keep their separate
       .getByRole('group', { name: 'Quality', exact: true })
       .getByRole('radio', { name: 'Low', exact: true }),
   ).toBeChecked();
-  await page
-    .getByRole('dialog', { name: 'Settings' })
-    .screenshot({ path: `test-results/mock-settings-restored-rate.png` });
   expect(errors).toEqual([]);
 });
 test(`clicking the already-selected control still performs its action`, async ({ page }) => {

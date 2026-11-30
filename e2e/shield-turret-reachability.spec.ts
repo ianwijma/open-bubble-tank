@@ -19,14 +19,12 @@ test(`valid Shield Turrets creator save enables the optional local-enemy caller`
   });
   await page.getByRole('button', { name: 'Edit', exact: true }).click();
   const design = await readCreatorDesign(page);
-  expect(design.classId).toBe(3); // Measured from the body artwork's pixels.
+  expect(design.classId).toBe(3); // Derived from the body artwork's pixels.
   expect(design.parts.at(-1)!.type).toBe(4032);
   // The unit proof validates this exact layout/class and its manual stats.
   expect(design.parts).toEqual(shieldTurretCaller().parts);
   expect(design).toMatchObject({ avatar: false, life: 20, reward: 5, speed: 2 });
-  await page
-    .locator('.creator')
-    .screenshot({ path: `test-results/mock-shield-caller-creator.png` });
+  await page.locator('.creator').screenshot();
   await saveCreator(page, { name: 'Saved Shield Caller' });
   const saved = await page.evaluate(() =>
     JSON.parse(localStorage.getItem('soaptank.profile.v1')!).tanks.find(
@@ -49,9 +47,7 @@ test(`valid Shield Turrets creator save enables the optional local-enemy caller`
   await expect(local).toBeEnabled();
   await expect(local).not.toBeChecked();
   await local.check();
-  await page
-    .getByRole('dialog', { name: 'Choose your tanks' })
-    .screenshot({ path: `test-results/mock-shield-caller-sources.png` });
+  await page.getByRole('dialog', { name: 'Choose your tanks' }).screenshot();
   await page
     .getByRole('dialog', { name: 'Choose your tanks' })
     .getByRole('button', { name: 'PLAY', exact: true })

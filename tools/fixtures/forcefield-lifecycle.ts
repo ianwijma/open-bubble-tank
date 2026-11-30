@@ -49,13 +49,13 @@ export async function showForcefieldLifecycle(pack: AssetPack, host: HTMLElement
   const tank = world.player;
   world.field.enemies = [];
   world.hitTest = () => false;
-  const mock = new TankView(tank.design, pack, textures);
-  app.stage.addChild(mock.container);
+  const tankView = new TankView(tank.design, pack, textures);
+  app.stage.addChild(tankView.container);
   // A detached forcefield has no tank child; extract an empty target for that zero-paint control.
   const empty = new Container();
   const protection = () =>
-    mock.container.children.find((child) => child.label === 'forcefield') ?? empty;
-  const update = () => mock.update(tank);
+    tankView.container.children.find((child) => child.label === 'forcefield') ?? empty;
+  const update = () => tankView.update(tank);
   const canvas = document.createElement('canvas');
   canvas.width = 550;
   canvas.height = 450;
@@ -142,7 +142,7 @@ export async function showForcefieldLifecycle(pack: AssetPack, host: HTMLElement
     };
   } finally {
     empty.destroy();
-    mock.destroy();
+    tankView.destroy();
     app.destroy({ removeView: true }, { children: true });
     textures.destroy();
     host.replaceChildren(canvas);

@@ -39,7 +39,6 @@ import type { TankDesign } from '../../src/game/core/types';
 import { World, emptyInput } from '../../src/game/simulation/world';
 import { createTank } from '../../src/game/simulation/tank';
 import { GameRenderer } from '../../src/game/render/pixi-renderer';
-import { direction } from '../../src/game/core/math';
 import { showTacticalHudProof } from './tactical-hud';
 import { runPlaythrough } from '../playthrough/browser';
 import { showPauseFlow } from './pause-flow';
@@ -54,14 +53,14 @@ import { showProjectileOrderProof } from './projectile-order';
 import { showSeekerMineProof } from './seeker-mines';
 import { showSpecialProjectilesProof } from './special-projectiles';
 import { showProjectileClocksProof } from './projectile-clocks';
-import { showMockAssetsProof } from './mock-assets';
+import { showArtworkProof } from './artwork';
 import { showBubbleBusterProof } from './bubble-buster';
 import { showTankArtProof } from './tank-art';
 import { showScreenEffectsProof } from './screen-effects';
 import { showMainEffects } from './main-effects';
 import { showCollapseProof } from './collapse';
 import { showGlowProof } from './glows';
-import { showMockPartsProof } from './mock-parts';
+import { showPartsProof } from './parts';
 import { showPartSnapshots } from './part-snapshots';
 import { showMountedArt } from './mounted-art';
 import { showTurretProtection } from './turret-protection';
@@ -69,7 +68,7 @@ import { showShieldOwnership } from './shield-ownership';
 import { showForcefieldOrder } from './forcefield-order';
 import { showShapeContact } from './shape-contact';
 import { showForcefieldLifecycle } from './forcefield-lifecycle';
-import { showMockPartMotion } from './mock-part-motion';
+import { showPartMotion } from './part-motion';
 
 const fixture = document.querySelector<HTMLSelectElement>('#fixture')!;
 const stage = document.querySelector<HTMLDivElement>('#stage')!;
@@ -96,37 +95,8 @@ function simulate(count: number) {
   world.viewZoom = Number(zoom.value) / 100;
   for (let i = 0; i < count; i++) world.step(input);
   renderer.draw(world, { ...DEFAULT_SETTINGS, zoom: Number(zoom.value) / 100 });
-  status.dataset.playerDesign = world.player.design.id;
-  status.dataset.secondary = world.player.guns
-    .filter((gun) => gun.part.type >= 3000 && gun.part.type < 4000)
-    .map((gun) => gun.part.type)
-    .join(',');
-  status.dataset.shield = String(world.player.shield);
-  status.dataset.forcefieldReady = String(world.player.forcefieldReady);
-  status.dataset.forcefieldFrame = String(world.player.forcefieldFrame);
-  status.dataset.cameraScale = String(renderer.root.scale.x);
-  status.dataset.travel = world.mode;
-  status.dataset.field = `${world.field.col},${world.field.row}`;
-  status.dataset.connections = String(world.connections.size);
   const beams = world.bullets.filter((b) => b.kind === 'beam' || b.kind === 'healBeam');
   const turrets = world.bullets.filter((b) => b.kind === 'turret');
-  status.dataset.statusMarks = String(
-    world.field.enemies.reduce((sum, tank) => sum + (tank.statusDecoration?.marks.length ?? 0), 0),
-  );
-  status.dataset.infectedLife = String(
-    world.field.enemies.find((tank) => tank.status.infect > 0)?.life ?? '',
-  );
-  const beam = beams[0];
-  if (beam) {
-    const unit = direction(beam.angle);
-    const sample = (distance: number) =>
-      world!.hitProjectile(beam, beam.x + unit.x * distance, beam.y + unit.y * distance);
-    status.dataset.beamMidHit = String(sample((beam.beamLength ?? 0) / 2));
-    status.dataset.beamBeyondHit = String(sample((beam.beamLength ?? 0) + 30));
-  } else {
-    delete status.dataset.beamMidHit;
-    delete status.dataset.beamBeyondHit;
-  }
   status.textContent = `Ready · frame ${world.stats.frames} · ${beams.length} beam(s) · ${turrets.length} turret(s) · builds ${turrets.map((b) => b.build).join(',')} · patients ${world.field.enemies.map((t) => Math.floor(t.life)).join(',')}`;
 }
 async function reset() {
@@ -318,13 +288,13 @@ async function reset() {
     status.textContent = 'Ready · complete control-only run through boss and win';
     return;
   }
-  if (fixture.value === 'mock-part-motion') {
-    status.dataset.mockPartMotion = JSON.stringify(await showMockPartMotion(pack, stage));
+  if (fixture.value === 'part-motion') {
+    status.dataset.partMotion = JSON.stringify(await showPartMotion(pack, stage));
     status.textContent = 'Ready · all31 weapon and behavior previews with their motion';
     return;
   }
-  if (fixture.value === 'mock-body-motion') {
-    status.dataset.mockBodyMotion = JSON.stringify(await showMockPartMotion(pack, stage, true));
+  if (fixture.value === 'body-motion') {
+    status.dataset.bodyMotion = JSON.stringify(await showPartMotion(pack, stage, true));
     status.textContent = 'Ready · all20 procedural body parts with their motion';
     return;
   }
@@ -363,8 +333,8 @@ async function reset() {
     status.textContent = 'Ready · independent frozen part poses and body-only class counting';
     return;
   }
-  if (fixture.value === 'mock-parts') {
-    status.dataset.mockParts = JSON.stringify(await showMockPartsProof(pack, stage));
+  if (fixture.value === 'parts') {
+    status.dataset.parts = JSON.stringify(await showPartsProof(pack, stage));
     status.textContent = 'Ready · all gun and behavior module silhouettes';
     return;
   }
@@ -410,9 +380,9 @@ async function reset() {
     status.textContent = 'Ready · Bubble Buster virtual walls and retained projectile state';
     return;
   }
-  if (fixture.value === 'mock-assets') {
-    const proof = await showMockAssetsProof(pack, stage);
-    status.dataset.mockAssets = JSON.stringify(proof);
+  if (fixture.value === 'artwork') {
+    const proof = await showArtworkProof(pack, stage);
+    status.dataset.artwork = JSON.stringify(proof);
     status.textContent = 'Ready · weapon colors, authored sizes and shoot-down geometry';
     return;
   }
@@ -529,13 +499,13 @@ async function reset() {
   await renderer.init(stage, DEFAULT_SETTINGS);
   simulate(30);
 }
-document.querySelector('#mock')!.addEventListener('click', async () => {
+document.querySelector('#start')!.addEventListener('click', async () => {
   renderer?.destroy();
   renderer = undefined;
   unmountScreen?.();
   unmountScreen = undefined;
   pack?.dispose();
-  pack = await AssetPack.mock();
+  pack = await AssetPack.build();
   await reset();
 });
 fixture.addEventListener('change', () => {

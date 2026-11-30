@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { menuLocal, mockMenuTarget, sameMenuTarget } from '../src/game/core/menu-hit';
+import { menuLocal, menuTarget, sameMenuTarget } from '../src/game/core/menu-hit';
 import { MAIN_MENU } from '../src/game/core/main-menu';
 
 test('menu picking inverts full twip matrices, including rotated nonuniform scales', () => {
@@ -12,12 +12,8 @@ test('menu picking inverts full twip matrices, including rotated nonuniform scal
 
 test('pointer targets retain identity across frame probes while distinguishing inert wrappers', () => {
   expect(sameMenuTarget(undefined, undefined)).toBe(true);
-  expect(
-    sameMenuTarget({ kind: 'control', name: 'play_btn' }, { kind: 'control', name: 'play_btn' }),
-  ).toBe(true);
-  expect(
-    sameMenuTarget({ kind: 'control', name: 'play_btn' }, { kind: 'control', name: 'other_btn' }),
-  ).toBe(false);
+  expect(sameMenuTarget({ name: 'play_btn' }, { name: 'play_btn' })).toBe(true);
+  expect(sameMenuTarget({ name: 'play_btn' }, { name: 'other_btn' })).toBe(false);
 });
 
 test('procedural buttons reject empty bounding-box corners but retain their painted ellipse centers', () => {
@@ -27,9 +23,9 @@ test('procedural buttons reject empty bounding-box corners but retain their pain
       x: m.tx / 20 + (b.x + b.width / 2) * m.a,
       y: m.ty / 20 + (b.y + b.height / 2) * m.d,
     };
-    expect(mockMenuTarget(center)).toEqual({ kind: 'control', name: p.name });
+    expect(menuTarget(center)).toEqual({ name: p.name });
     const corner = { x: m.tx / 20 + (b.x + 0.1) * m.a, y: m.ty / 20 + (b.y + 0.1) * m.d };
-    expect(mockMenuTarget(corner)).toBeUndefined();
+    expect(menuTarget(corner)).toBeUndefined();
   }
 });
 

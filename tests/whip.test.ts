@@ -132,7 +132,7 @@ test('contact uses the previous attachment, then follows the emitter without rot
   expect([b.x, b.y, b.angle, b.dead]).toEqual([100, 200, 90, false]);
 });
 
-test('damage precedes remembering the hit and the impact uses the authored global queue quirk', () => {
+test('damage precedes remembering the hit and the impact intentionally uses the global effect queue', () => {
   const { world, b } = setup(
     pose(() => [{ x: 10, y: 5 }]),
     { x: 20, y: 30 },

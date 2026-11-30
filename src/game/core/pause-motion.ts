@@ -6,7 +6,7 @@ const exits: Record<string, keyof typeof PAUSE.out> = {
   btnSettings_mc: 'Button2Out_mc',
   btn3_mc: 'Button3Out_mc',
   btn5_mc: 'Button5Out_mc',
-  btnPlayMoreGames_mc: 'Button6Out_mc',
+  btnSpare_mc: 'Button6Out_mc',
 };
 
 /** All values advance in stage frames. */

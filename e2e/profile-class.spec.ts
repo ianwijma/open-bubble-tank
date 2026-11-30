@@ -29,9 +29,7 @@ test(`viewer profile class stays separate from current-level editor and selectio
   const points = page.locator('[data-viewer-pane="toolbar:btnCurrentPoints_mc"]');
   await expect(points.locator('[data-creator-field="txtClass_txt"] .sr-only')).toHaveText('4');
   await expect(points.locator('[data-creator-field="txtGP_txt"] .sr-only')).toHaveText('2');
-  await page.locator('#stage').screenshot({
-    path: `test-results/mock-profile-class-downgrade.png`,
-  });
+  await page.locator('#stage').screenshot();
   const loadCode = async (tank: TankDesign) => {
     await page.getByRole('button', { name: 'View tank from code', exact: true }).click();
     await advance();
@@ -75,9 +73,7 @@ test(`viewer profile class stays separate from current-level editor and selectio
   await openViewer();
   await expect(points.locator('[data-creator-field="txtClass_txt"] .sr-only')).toHaveText('3');
   await expect(points.locator('[data-creator-field="txtGP_txt"] .sr-only')).toHaveText('3');
-  await page.locator('#stage').screenshot({
-    path: `test-results/mock-profile-class-reupgrade.png`,
-  });
+  await page.locator('#stage').screenshot();
   await page.getByRole('button', { name: 'Start fresh unlock session', exact: true }).click();
   await expect(proof).toHaveAttribute('data-profile-class', '2');
   await openViewer();

@@ -39,6 +39,5 @@ test(`forcefield reorders existing artwork and preserves the arrival film`, asyn
   expect(proof.panels[5].filmAge - proof.panels[4].filmAge).toBe(30);
   expect(proof.panels[6].order.slice(-2)).toEqual(['forcefield', 'infection']);
   expect(proof.panels[7].order.slice(-2)).toEqual(['infection', 'forcefield']);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-forcefield-order.png` });
   expect(errors).toEqual([]);
 });

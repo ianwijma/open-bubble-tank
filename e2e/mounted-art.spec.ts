@@ -23,6 +23,5 @@ test(`mounted Massive charges animate and share contact geometry`, async ({ page
   expect(proof.panels[1].extraContact).toBeGreaterThan(10);
   expect(proof.panels[4].extraContact).toBe(0);
   expect(proof.panels[1].hash).not.toBe(proof.panels[2].hash);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-mounted-art.png` });
   expect(errors).toEqual([]);
 });

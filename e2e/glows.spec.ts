@@ -29,6 +29,5 @@ test(`glow filters match byte-image composition and apply tint after filtering`,
     return hash >>> 0;
   });
   expect(hash).toBe(proof.galleryHash);
-  await page.locator('#stage').screenshot({ path: `test-results/synthetic-glows.png` });
   expect(errors).toEqual([]);
 });

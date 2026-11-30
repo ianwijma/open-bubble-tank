@@ -78,7 +78,7 @@ test(`Main moves canvas and interface together and flashes fade after viewport u
     if (alpha > 0.1) expect(sample.pixel[2]).toBeGreaterThan(sample.pixel[0]);
   }
   expect((await read()).pixel).toEqual([0, 0, 0, 0]);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-main-effects.png` });
+  await page.locator('#stage').screenshot();
   await page.getByLabel('Effect FPS').selectOption('90');
   await page.getByRole('button', { name: 'Shake 12', exact: true }).click();
   await expect

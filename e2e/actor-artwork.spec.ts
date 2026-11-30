@@ -13,9 +13,7 @@ test(`retained actor mounts keep clock, paint, contact and identity through cach
   await expect(status).toContainText('Ready', { timeout: 60000 });
   const proof = JSON.parse((await status.getAttribute('data-actor-artwork'))!);
   writeFileSync(testInfo.outputPath('retained-actor-artwork.json'), JSON.stringify(proof, null, 2));
-  await page
-    .locator('#stage > canvas')
-    .screenshot({ path: testInfo.outputPath('retained-actor-artwork.png') });
+  await page.locator('#stage > canvas').screenshot();
   for (const key of [
     'cached',
     'restored',

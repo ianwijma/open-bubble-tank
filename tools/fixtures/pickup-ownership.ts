@@ -6,7 +6,7 @@ import { GameRenderer } from '../../src/game/render/pixi-renderer';
 import { spawnPickups } from '../../src/game/simulation/pickups';
 import { World } from '../../src/game/simulation/world';
 
-/** Artificial physical-child controls; neither ordinary gameplay nor measured native timing. */
+/** Artificial physical-child controls; neither ordinary gameplay nor real clip timing. */
 export async function showPickupOwnership(pack: AssetPack, host: HTMLElement) {
   const world = new World([], [], 151),
     renderer = new GameRenderer(pack);
@@ -32,9 +32,9 @@ export async function showPickupOwnership(pack: AssetPack, host: HTMLElement) {
   ctx.fillRect(0, 0, 550, 600);
   const nodes = () =>
     renderer as unknown as {
-      mockPickups: Map<Pickup, Container>;
+      pickupNodes: Map<Pickup, Container>;
     };
-  const view = (p: Pickup) => nodes().mockPickups.get(p);
+  const view = (p: Pickup) => nodes().pickupNodes.get(p);
   const snapshots: { label: string; order: string[]; count: number }[] = [];
   const draw = () => renderer.draw(world, DEFAULT_SETTINGS);
   const panel = (label: string) => {

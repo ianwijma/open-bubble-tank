@@ -25,8 +25,8 @@ export function projectileTankCallback(world: World, bullet: Projectile, tank: T
   if (bullet.status) applyProjectileStatus(world, tank, bullet.status);
   if (bullet.symbol === 1802) collisionSound(world, bullet);
   // The friendly branch counts nominal contact damage, before shields.
-  // The orbital override deliberately has no DamageDoneIncr call.
-  if (!bullet.enemy && bullet.kind !== 'orbital') world.damageDoneIncr(bullet.damage);
+  // The orbital override deliberately has no recordDamageDone call.
+  if (!bullet.enemy && bullet.kind !== 'orbital') world.recordDamageDone(bullet.damage);
   world.damage(tank, bullet.damage, bullet);
   bullet.hit.add(tank.uid);
   // The miss exemption is set only after the explicit enemy-removal flush below.

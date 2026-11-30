@@ -4,9 +4,9 @@ Build a tank out of bubbles. Fight everyone else's.
 
 Soap Tank is a free, open-source arena shooter that runs in the browser. Every tank is built from bubbles: pop enemies, collect what they drop, and grow into something bigger. It is written in TypeScript with Bun, Next.js, Tailwind CSS and PixiJS.
 
-Soap Tank grows out of a faithful recreation of an older Flash game. It keeps that engine and is free to change it. **It is in development.** Today it plays like the classic game on a fixed 550×450 stage with keyboard and mouse. Filling the screen, phone controls, save and resume, a new editor and a community workshop are planned in [the Soap Tank plan](docs/v2-plan.md).
+**It is in development.** Today it runs on a fixed 550×450 stage with keyboard and mouse. Filling the screen, phone controls, save and resume, a new editor and a community workshop are planned in [the Soap Tank plan](docs/v2-plan.md).
 
-The game uses its own stand-in artwork, synthesized sound effects and placeholder music tones. It bundles no original artwork or audio and does not read the original game file. Own music is still to be made.
+The game uses its own stand-in artwork, synthesized sound effects and placeholder music tones. It bundles no image, music or sound files from another game and never reads another game's files. Own music is still to be made.
 
 ## Run
 
@@ -39,7 +39,6 @@ The full suite includes a bot that plays a fresh game through to the boss and th
 
 - `SOAPTANK_PLAYTHROUGH_LONG_RUN`: see the playthrough bot above.
 - `SOAPTANK_EFFECT_DIAGNOSTICS`: when set, `tests/effect-playback.test.ts` writes the frame differences of a failing comparison to `test-results/retained-effects/`.
-- `SOAPTANK_FIXTURE_PORT`: port of the fixture server in `tools/visual-fixtures.ts`. The default is 3102.
 - `SOAPTANK_E2E_FRAME_DELAY_MS`: milliseconds to delay each game animation frame in the browser tests, to stress slow rendering. The default is 0.
 
 Pull requests run formatting, the rule tests, a production build and the quick browser check. Pushes to `master` and manual runs replace the quick check with the full browser suite. See [delivery](docs/delivery.md).
@@ -59,26 +58,26 @@ The menu also opens the tank creator and the local tank library. Designs can be 
 
 ## Repository layout
 
-| Directory | What it holds |
-| --- | --- |
-| `src/app` | Next.js entry points, stage sizing and global styles |
-| `src/components` | React screens: menu, HUD, dialogs, settings, tank creator and tank library |
-| `src/game/core` | Types, input, per-frame constants, math and seeded random numbers, screen models |
-| `src/game/data` | Parts, built-in tanks, waves, rules and display layouts, as hand-maintained JSON |
-| `src/game/simulation` | World state, combat, projectiles, enemy behavior, pickups, progression, editor rules |
-| `src/game/assets` | Stand-in artwork, part shapes and bounds, hit testing |
-| `src/game/render` | Pixi drawing; owns no game rules |
-| `src/game/services` | Profile storage, tank codes, audio, the stage clock and stubs for online services |
-| `tests` | Rule and data tests, run by `bun run check` |
-| `e2e` | Browser tests, run by Playwright |
-| `tools` | Test fixtures, the fixture server and the playthrough bot |
-| `assets/branding` | Icon files |
-| `docs` | [Architecture](docs/architecture.md), [delivery](docs/delivery.md) and [the plan](docs/v2-plan.md) |
+| Directory             | What it holds                                                                                      |
+| --------------------- | -------------------------------------------------------------------------------------------------- |
+| `src/app`             | Next.js entry points, stage sizing and global styles                                               |
+| `src/components`      | React screens: menu, HUD, dialogs, settings, tank creator and tank library                         |
+| `src/game/core`       | Types, input, per-frame constants, math and seeded random numbers, screen models                   |
+| `src/game/data`       | Parts, built-in tanks, waves, rules and display layouts, as hand-maintained JSON                   |
+| `src/game/simulation` | World state, combat, projectiles, enemy behavior, pickups, progression, editor rules               |
+| `src/game/assets`     | Stand-in artwork, part shapes and bounds, hit testing                                              |
+| `src/game/render`     | Pixi drawing; owns no game rules                                                                   |
+| `src/game/services`   | Profile storage, tank codes, audio, the stage clock and stubs for online services                  |
+| `tests`               | Rule and data tests, run by `bun run check`                                                        |
+| `e2e`                 | Browser tests, run by Playwright                                                                   |
+| `tools`               | Test fixtures, the fixture server and the playthrough bot                                          |
+| `assets/branding`     | Icon files                                                                                         |
+| `docs`                | [Architecture](docs/architecture.md), [delivery](docs/delivery.md) and [the plan](docs/v2-plan.md) |
 
 The simulation advances in fixed steps, 50 a second by default, and React stays out of the frame loop. See [the architecture](docs/architecture.md).
 
 ## License
 
-The code is licensed under `AGPL-3.0-only`; the full text is in [LICENSE](LICENSE). Anyone who runs a changed copy as a service must publish their changes.
+The code is licensed under `AGPL-3.0-only`; the full text is in [LICENSE](LICENSE). Anyone who runs a changed copy as a network service must offer its users the source code of that version at no charge.
 
-The license does not cover the content kept from the original game: the built-in tank designs, waves, part names and texts, menu and editor layouts, display data and the rules rebuilt from its code. [NOTICE.md](NOTICE.md) lists that content and the third-party licenses.
+The license does not cover the content kept from an earlier game: the built-in tank designs, waves, part names and texts, menu and editor layouts and display data. Nor can it grant rights to that game's rules as such; the code in this repository that implements them is covered like all other code. [NOTICE.md](NOTICE.md) lists that content and the third-party licenses.

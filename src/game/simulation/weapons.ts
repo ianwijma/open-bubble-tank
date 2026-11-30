@@ -215,8 +215,8 @@ export function fireGun(world: World, t: Tank, gun: GunState, input: InputFrame)
     if (!t.teleportReady) return;
     t.teleportReady = false;
     const mount = rotate(gun.part, t.rotation);
-    // The point is passed through this.localToGlobal(Point(this.x,this.y)), so the
-    // registration offset is transformed twice. Preserve that authored quirk.
+    // The point is passed through localToGlobal(Point(x, y)), so the registration
+    // offset is transformed twice. Intentional: teleport destinations depend on it.
     const local = rotate(
       { x: gun.part.x * gun.part.scale, y: gun.part.y * gun.part.scale },
       t.rotation + gun.angle,
@@ -232,7 +232,7 @@ export function fireGun(world: World, t: Tank, gun: GunState, input: InputFrame)
     world.addCombatEffect(start, 'teleport');
     world.addCombatEffect(dest, 'teleport');
     world.mainEffects.flash();
-    world.adjustBubblefieldObjects({ x: dest.x - start.x, y: dest.y - start.y });
+    world.shiftFieldObjects({ x: dest.x - start.x, y: dest.y - start.y });
     return;
   }
   if (id === 3002 || id === 3003) {

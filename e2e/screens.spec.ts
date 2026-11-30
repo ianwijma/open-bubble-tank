@@ -40,9 +40,7 @@ test('Info exit keeps the immediate pause key on the returned dialog', async ({ 
   await expect(page.locator('body')).toHaveAttribute('data-info-return-focus', 'Paused');
 });
 
-test(`tank information shows native class attributes and returns to a frozen pause`, async ({
-  page,
-}) => {
+test(`tank information shows class attributes and returns to a frozen pause`, async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
@@ -75,7 +73,7 @@ test(`tank information shows native class attributes and returns to a frozen pau
       { timeout: 15000 },
     )
     .toBeLessThan(0.05);
-  await page.screenshot({ path: `test-results/mock-tank-information.png` });
+  await page.screenshot();
   await dialog.getByRole('button', { name: 'BACK', exact: true }).click();
   await expect(dialog).toHaveCount(0);
   await expect(page.getByRole('dialog', { name: 'Paused', exact: true })).toBeVisible();
@@ -88,11 +86,11 @@ test(`tank information shows native class attributes and returns to a frozen pau
   expect(errors).toEqual([]);
 });
 
-test(`win screen fades in its authored controls and omits retired promotion`, async ({ page }) => {
+test(`win screen fades in its controls and omits the parts-pack promotion`, async ({ page }) => {
   // The fixture mounts the production component; no test hooks enter the game.
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto(`http://127.0.0.1:${process.env.SOAPTANK_FIXTURE_PORT ?? 3102}`);
+  await page.goto(`http://127.0.0.1:3102`);
   await page.getByLabel('Fixture').selectOption('win-screen');
   await page.getByRole('button', { name: 'Start', exact: true }).click();
   await expect(page.getByRole('status')).toContainText('Ready', { timeout: 60000 });
@@ -115,7 +113,7 @@ test(`win screen fades in its authored controls and omits retired promotion`, as
   const resume = dialog.getByRole('button', { name: 'Continue Your Game', exact: true });
   await expect(resume).toBeEnabled();
   await resume.hover();
-  await page.screenshot({ path: `test-results/mock-win-screen.png` });
+  await page.screenshot();
   await resume.click();
   await expect(page.getByRole('status')).toHaveAttribute('data-win-action', 'continue');
   await expect(dialog).toHaveCount(0);

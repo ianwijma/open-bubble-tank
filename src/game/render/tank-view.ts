@@ -9,7 +9,7 @@ export class TankView {
   container = new Container();
   private parts: { root: Container; animation?: SymbolView; sprite?: Sprite }[];
   private shield = new Graphics();
-  private mockStatus = new Graphics();
+  private statusMark = new Graphics();
   private mountedShields = new Map<TankChild, Graphics>();
   constructor(
     readonly design: TankDesign,
@@ -103,9 +103,9 @@ export class TankView {
     }
     this.orderChildren(t);
     this.container.filters = null;
-    this.mockStatus.clear();
+    this.statusMark.clear();
     if (t.displayChildren.includes('status') && t.status.stun > 0)
-      this.mockStatus.star(0, -t.radius - 6, 5, 5, 2).fill(0xffffff);
+      this.statusMark.star(0, -t.radius - 6, 5, 5, 2).fill(0xffffff);
     if (t.displayChildren.includes('infection') && t.status.infect > 0)
       this.container.tint = 0xb1ed80;
     else if (t.displayChildren.includes('status') && t.status.sticky > 0)
@@ -120,7 +120,7 @@ export class TankView {
     entries.push(...this.mountedShields);
     entries.push(
       [tank.displayChildren.includes('shield-film') ? 'shield-film' : 'forcefield', this.shield],
-      ['status', this.mockStatus],
+      ['status', this.statusMark],
     );
     // Absence means removeChild, not an implicit last-place entry. Keep detached
     // part/clip views available for explicit reattachment of the same identity.
@@ -145,7 +145,7 @@ export class TankView {
       part.root.destroy({ children: true });
     }
     this.shield.destroy();
-    this.mockStatus.destroy();
+    this.statusMark.destroy();
     for (const view of this.mountedShields.values()) view.destroy();
     this.mountedShields.clear();
     this.container.destroy({ children: true });

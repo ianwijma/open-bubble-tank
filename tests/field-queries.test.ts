@@ -146,7 +146,7 @@ test('public player-root arguments remain distinct from stage Points under Main 
 test('field text receives actual World/Main ancestry beyond the existing authored mask ranges', () => {
   const world = new World([], [], 31),
     geometry = source();
-  // Synthetic text isolates owner/range routing, not native tutorial contours.
+  // Synthetic text isolates owner/range routing, not the real tutorial contours.
   geometry.tutorial = () => ({
     kind: 'advanced-static-text',
     bounds: { xMin: 0, xMax: 20, yMin: 0, yMax: 20 },
