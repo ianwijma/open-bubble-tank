@@ -2,7 +2,7 @@
 
 ## The original game
 
-Soap Tank grows out of a faithful recreation of **Bubble Tanks 3**, a Flash game created by **Hero Interactive** and published on Armor Games. The content below is kept from that game and credited to its original creators. It is not covered by the license of this repository (`AGPL-3.0-only`), which applies only to the code written for this project by its author and contributors.
+Soap Tank grows out of a faithful recreation of an older Flash game. The content below is kept from that game and credited to its original creators. It is not covered by the license of this repository (`AGPL-3.0-only`), which applies only to the code written for this project by its author and contributors.
 
 Content kept from the original game and excluded from the license:
 
