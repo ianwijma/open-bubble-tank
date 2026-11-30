@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import fixture from './fixtures/effect-clock.json';
 import { decode, rows } from './support/effect-clock-rows.mjs';
 import { effectClockChildAtPath } from './support/effect-clock-child';
@@ -173,11 +173,13 @@ for (const root of fixture.clips.roots)
       expect(readEffectPlayback(effect!).status).toBe('retained');
       expect(effect!.playback!.symbol).toBe(root.symbol);
       expect(effect!.playback!.totalFrames).toBe(root.frames);
-      if (differences.length && process.env.SOAPTANK_EFFECT_DIAGNOSTICS)
+      if (differences.length && process.env.SOAPTANK_EFFECT_DIAGNOSTICS) {
+        mkdirSync('test-results/retained-effects', { recursive: true });
         writeFileSync(
           `test-results/retained-effects/${cohort}-${root.key}.json`,
           JSON.stringify(differences, null, 2),
         );
+      }
       expect(differences).toEqual([]);
     });
 

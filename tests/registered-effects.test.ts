@@ -65,7 +65,7 @@ test('next-field requests attach the same modified object to the outgoing regist
   expect(world.runtimeFor(next).effects).toEqual([]);
 });
 
-test('queued effect arguments retain Number precision until CreateEffect writes the clip position', () => {
+test('queued effect arguments retain Number precision until effect creation writes the clip position', () => {
   const world = new World([], [], 1),
     runtime = world.runtimeFor(world.field),
     supplied = { x: 13.049, y: -23.049 },
@@ -89,7 +89,7 @@ test('queued effect arguments retain Number precision until CreateEffect writes 
   expect(world.effectEngine.parent(effect)).toBe(world.effectEngine.layer(world.field, 'bottom'));
 });
 
-test('immediate CreateEffect applies signed twip setters before attachment', () => {
+test('immediate effect creation applies signed twip setters before attachment', () => {
   const world = new World([], [], 1);
   for (const [supplied, assigned] of [
     [

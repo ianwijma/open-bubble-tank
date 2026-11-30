@@ -13,7 +13,7 @@ function born(amount = 6) {
   return world;
 }
 
-test('SpawnLifeBubbles attaches the spawned objects before Setup and Run append, then forces collection', () => {
+test('spawnPickups attaches the spawned objects before Setup and Run append, then forces collection', () => {
   const world = new World([], [], 31);
   const seen: unknown[] = [];
   const attach = world.pickupDisplays.attach.bind(world.pickupDisplays);

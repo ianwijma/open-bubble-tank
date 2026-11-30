@@ -17,8 +17,8 @@ export function weaponAimPoint(world: World, owner: Tank, gun: GunState): Vec | 
   if (gun.part.type !== 7001) return world.actorParents.point(target, world.field);
 
   // The ally auto cannon projects both points through the current wrapper, then adds
-  // the target's x/y again for the flight-time estimate. Intentional: aim leads the
-  // target by more than a plain estimate would.
+  // the target's x/y again for the flight-time estimate. Intentional: the estimate
+  // differs from a plain distance-over-speed one.
   const origin = world.muzzle(owner, gun, 0),
     from = world.actorParents.pointAt(owner, origin, world.currentWrapper),
     detail = world.actorParents.pointAt(target, tankHitLocation(target), world.currentWrapper);

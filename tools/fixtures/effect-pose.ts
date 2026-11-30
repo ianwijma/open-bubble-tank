@@ -1,7 +1,7 @@
 import type { Effect, Vec } from '../../src/game/core/types';
 import { displayPixel } from '../../src/game/core/display-values';
 
-/** Artificial gallery setup supplies the omitted CreateEffect position and timeline seek.
+/** Artificial gallery setup supplies the omitted effect-creation position and timeline seek.
  * Production ages are telemetry, not a currentFrame setter. No renderer constructs a pose.
  */
 export function setEffectFixturePose(effect: Effect, age: number, position?: Vec) {

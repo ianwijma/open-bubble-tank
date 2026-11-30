@@ -7,7 +7,7 @@ import { GameRenderer } from '../../src/game/render/pixi-renderer';
 import { combatEffect } from '../../src/game/simulation/effects';
 import { World } from '../../src/game/simulation/world';
 
-/** Controlled CreateEffect contexts and same-ID objects, through the production renderer. */
+/** Controlled effect-creation contexts and same-ID objects, through the production renderer. */
 export async function showEffectOwnershipProof(pack: AssetPack, host: HTMLElement) {
   const world = new World([], [], 12),
     renderer = new GameRenderer(pack);
