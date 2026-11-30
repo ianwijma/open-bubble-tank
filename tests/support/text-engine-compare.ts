@@ -15,7 +15,7 @@ import {
   staticTextEngineBounds,
 } from '../../src/game/core/static-text-geometry';
 
-export interface TextEngineFixture {
+interface TextEngineFixture {
   fields: string[];
   binaryWords: number[][];
   textInventory: { id: number; boundsTwips: number[] }[];
@@ -42,7 +42,7 @@ export function observedValues(
     }),
   );
 }
-export function observedMatrix(values: Record<string, number>, prefix: string): DisplayMatrix {
+function observedMatrix(values: Record<string, number>, prefix: string): DisplayMatrix {
   return Object.fromEntries(
     ['a', 'b', 'c', 'd', 'tx', 'ty'].map((key) => [
       key,
