@@ -4,6 +4,4 @@ out/
 *.tsbuildinfo
 test-results/
 playwright-report/
-*.swf
 .env*
-!.env.example

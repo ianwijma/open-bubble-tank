@@ -14,7 +14,7 @@ While an earlier layer runs CI, build the next layer once its scope is clear. Up
 
 For each finished PR, a separate agent inspects the current head's Actions and reviews, repairs concrete failures, and hands uncertain, fundamental changes back. Pending, missing or failed Actions are not green, but waiting on one layer does not block building the next.
 
-The merge gate is the last PR's combined head: the `Rules, build and mock browser` job succeeds and no review finding needs action. Never remove assertions or test suites to get a green check.
+The merge gate is the last PR's combined head: the `Rules, build and browser` job succeeds and no review finding needs action. Never remove assertions or test suites to get a green check.
 
 Once five layers exist, gather every change on the last PR's branch and point that PR at `master`. A top branch already contains the layers below it; check that ancestry and fold in any missing layer or fix. Validate the combined head once, rather than after every intermediate fold, and merge it to `master` once. Earlier open layers can be pointed at `master` so the combined merge accounts for their commits. If `master` moves during the batch, merge it in and validate the result before the final merge. Check the fetched head and the resulting tree; do not assume an operation finished because it was queued.
 
