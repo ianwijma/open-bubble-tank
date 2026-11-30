@@ -1,5 +1,4 @@
 import { expect, test } from 'bun:test';
-import { existsSync, readFileSync } from 'node:fs';
 import type { TankDesign, TankPart } from '../src/game/core/types';
 import { Random } from '../src/game/core/math';
 import { tankRosterIdentity } from '../src/game/core/tank-identity';
@@ -19,23 +18,16 @@ function emptyRoster() {
   return roster;
 }
 
-// Optional external catalog of the built-in tanks; the check is skipped when unset or missing.
-const source = process.env.SOAPTANK_BUILTIN_TANKS_FILE ?? '';
-test.skipIf(!source || !existsSync(source))(
-  'all imported builtin designs retain their exact encrypted DATA identity',
-  () => {
-    const stored = JSON.parse(readFileSync(source, 'utf8')) as Record<string, { code: string }[]>;
-    const builtin = [AVATARS, ENEMIES, BOSSES].flat();
-    const codes = Object.values(stored).flat();
-    expect(builtin).toHaveLength(75);
-    expect(codes).toHaveLength(builtin.length);
-    for (let index = 0; index < builtin.length; index++) {
-      // Compare booleans so a failed assertion cannot dump encrypted strings.
-      expect(builtin[index].sourceCode === codes[index].code).toBe(true);
-      expect(tankRosterIdentity(builtin[index]) === codes[index].code).toBe(true);
-    }
-  },
-);
+test('every built-in design carries a tank code that is its roster identity', () => {
+  const builtin = [AVATARS, ENEMIES, BOSSES].flat();
+  expect(builtin).toHaveLength(75);
+  for (const design of builtin) {
+    // Compare booleans so a failed assertion cannot dump encrypted strings.
+    expect(typeof design.sourceCode === 'string').toBe(true);
+    expect(tankRosterIdentity(design) === design.sourceCode).toBe(true);
+  }
+  expect(new Set(builtin.map(tankRosterIdentity)).size).toBe(builtin.length);
+});
 
 test('decoding a stored tank code preserves the supplied trimmed identity', async () => {
   const code = STARTER.sourceCode!;

@@ -1,10 +1,7 @@
 import { expect, test } from 'bun:test';
 import { decodeTankCode, encodeTankCode } from '../src/game/services/tank-code';
-import { STARTER, difficulty } from '../src/game/data/catalog';
-import { existsSync, readFileSync } from 'node:fs';
+import { AVATARS, BOSSES, ENEMIES, STARTER, difficulty } from '../src/game/data/catalog';
 import { createDecipheriv } from 'node:crypto';
-// Optional external catalog of the built-in tanks; the check is skipped when unset or missing.
-const source = process.env.SOAPTANK_BUILTIN_TANKS_FILE ?? '';
 test('tank code encrypt/decrypt round-trip preserves all part geometry', async () => {
   const code = await encodeTankCode(STARTER);
   expect(code.length % 32).toBe(6);
@@ -17,21 +14,15 @@ test('invalid and truncated tank codes fail with an actionable error', async () 
   await expect(decodeTankCode('bad')).rejects.toThrow('complete');
   await expect(decodeTankCode('abc' + '00'.repeat(16) + 'def')).rejects.toThrow();
 });
-test.skipIf(!source || !existsSync(source))(
-  'all 75 built-in encrypted tank codes decode to their stored geometry',
-  async () => {
-    const catalog = JSON.parse(readFileSync(source, 'utf8')) as Record<
-      string,
-      { name: string; code: string; plaintext: string }[]
-    >;
-    for (const tank of Object.values(catalog).flat()) {
-      const decoded = await decodeTankCode(tank.code);
-      expect(decoded.name).toBe(tank.name);
-      const expected = tank.plaintext.split(';').length - 1;
-      expect(decoded.parts.length).toBe(expected);
-    }
-  },
-);
+test('all 75 built-in tank codes decode to their stored design', async () => {
+  const builtin = [AVATARS, ENEMIES, BOSSES].flat();
+  expect(builtin).toHaveLength(75);
+  for (const design of builtin) {
+    const decoded = await decodeTankCode(design.sourceCode!);
+    // Difficulty is recalculated on import, so it is checked by its own test below.
+    expect({ ...decoded, difficulty: 0 }).toEqual({ ...design, difficulty: 0 });
+  }
+});
 
 test('tank code export writes stored difficulty while import recalculates it from the design', async () => {
   const code = await encodeTankCode({ ...STARTER, difficulty: -12345 });
