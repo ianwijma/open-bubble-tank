@@ -33,7 +33,7 @@ function Art({ symbol, frame = 1 }: { symbol: number; frame?: number }) {
       <CreatorPrimitives
         pieces={widget.art.map((piece) =>
           piece.kind === 'text'
-            ? { ...piece, font: 'Arial', bold: piece.font === 'Billo' || piece.bold }
+            ? { ...piece, font: 'Arial', bold: piece.font === 'display-heavy' || piece.bold }
             : piece,
         )}
       />

@@ -5,6 +5,7 @@ import type { Tank, Settings } from '@/game/core/types';
 import type { StageRuntime } from '@/game/services/stage-runtime';
 import { PAUSE, PauseMotion } from '@/game/core/pause-motion';
 import { BubbleText, Dialog, Icon } from './ui';
+import { cssFontFamily } from './font-family';
 import { TankInfoPanel } from './tank-info-panel';
 import { PauseBackdrop } from './pause-backdrop';
 import { SettingsPanel } from './settings-panel';
@@ -180,7 +181,7 @@ export function PausePanel({
                     x={glyph.x}
                     y={glyph.y}
                     fontSize={glyph.size}
-                    fontFamily={glyph.font}
+                    fontFamily={cssFontFamily(glyph.font)}
                     fill={`rgb(${glyph.color.join(',')})`}
                   >
                     {glyph.text}
