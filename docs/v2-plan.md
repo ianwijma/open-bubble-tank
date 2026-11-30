@@ -344,7 +344,7 @@ Declarations are counted from the source on 2026-11-17. The numbers of tests run
 The rules must give the same result in a browser, in a test and on a server. This phase removes the three obstacles listed under the gaps.
 
 - **Separate random numbers** for the rules and for visual effects.
-- **Shapes from numbers.** Hits, sizes and outlines come from each part's numeric data, not from drawn artwork or the zoom setting. All six hooks are listed and replaced. The stand-in artwork already describes bubbles as numeric circles (`src/game/data/mock-part-leaves.json`), and 73 other parts have numeric layouts (`src/game/data/part-geometry.json`).
+- **Shapes from numbers.** Hits, sizes and outlines come from each part's numeric data, not from drawn artwork or the zoom setting. All six hooks are listed and replaced. The stand-in artwork already describes bubbles as numeric circles (`src/game/data/part-leaves.json`), and 73 other parts have numeric layouts (`src/game/data/part-geometry.json`).
 - **Stepped time.** Timers count simulation steps, not real time. Game speed becomes fixed.
 - **Commands in the record.** Upgrade picks, closing a help panel and similar choices become recorded commands beside the per-step input.
 

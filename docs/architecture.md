@@ -41,9 +41,9 @@ Next.js supplies the application shell, the TypeScript build and static delivery
 
 The game draws all of its artwork from numbers in `src/game/data`; no picture files are loaded.
 
-- **Bubbles.** `src/game/assets/mock-part.ts` paints the 20 body parts from numeric circles in `mock-part-leaves.json` and their animation from `mock-part-timelines.json`.
+- **Bubbles.** `src/game/assets/part-art.ts` paints the 20 body parts from numeric circles in `part-leaves.json` and their animation from `part-timelines.json`.
 - **Weapons and modules.** The other 73 parts are painted from numeric layouts in `part-geometry.json`.
-- **Projectiles.** `src/game/assets/mock-projectile.ts` builds cached polygons for each shot from `projectile-geometry.json`, and `src/game/render/mock-projectile-view.ts` paints them. Painting and hit testing use the same polygons.
+- **Projectiles.** `src/game/assets/projectile-art.ts` builds cached polygons for each shot from `projectile-geometry.json`, and `src/game/render/projectile-view.ts` paints them. Painting and hit testing use the same polygons.
 - **Screens.** The menu, HUD, minimap, pause, upgrade and win screens, the creator and the tank library draw simple shapes and text placed by the layout data in `src/game/data` (for example `hud-geometry.json`, `creator-palette.json`, `upgrade-screen.json`).
 - **Tier measurement.** The editor measures a tank's tier from the area its body parts cover in the drawn artwork (`src/game/assets/class-measurement.ts`). The plan replaces this with a numeric calculation (workstream K).
 
@@ -51,7 +51,7 @@ The game draws all of its artwork from numbers in `src/game/data`; no picture fi
 
 ## Audio
 
-`AudioManager` (`src/game/services/audio.ts`) plays sound through ten general slots and advances music on the shared stage clock, so fades continue in menus and while paused. Every sound is generated on the device as a short WAV by `src/game/services/mock-audio.ts`: synthesized effects and a quiet looping tone in place of music. Pointer and key presses retry music the browser suspended. Own music is still to be made (plan, workstream J).
+`AudioManager` (`src/game/services/audio.ts`) plays sound through ten general slots and advances music on the shared stage clock, so fades continue in menus and while paused. Every sound is generated on the device as a short WAV by `src/game/services/synth-audio.ts`: synthesized effects and a quiet looping tone in place of music. Pointer and key presses retry music the browser suspended. Own music is still to be made (plan, workstream J).
 
 ## Editor and tank library
 

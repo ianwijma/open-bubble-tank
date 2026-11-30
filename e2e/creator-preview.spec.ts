@@ -33,7 +33,7 @@ test(`selected creator preview keeps its registration and clips full-size artwor
   await expect(caption).toHaveCSS('opacity', '0.6');
   await expect(caption).toMatchAriaSnapshot('- text: Click and Drag Object');
   await expect(preview.locator('span')).toHaveCount(0);
-  await expect(page.locator('.creator-mock-preview-border')).toHaveCount(1);
+  await expect(page.locator('.creator-preview-border')).toHaveCount(1);
   // Require live poses before sampling a large part; a temporary static loading fallback
   // must not satisfy the full-size check before the retained scene initializes.
   await page.getByRole('button', { name: 'Place Medium Bubble', exact: true }).click();

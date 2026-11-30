@@ -96,7 +96,7 @@ test(`pause retains authored raster extents, caption geometry and root paint ben
   await page.getByRole('button', { name: 'PLAY', exact: true }).hover();
   await expect(page.locator('.pause-caption')).toHaveText('Continue Playing');
   await expect(
-    page.locator('.pause-caption [alt="Continue Playing"],.pause-caption .mock-lettering'),
+    page.locator('.pause-caption [alt="Continue Playing"],.pause-caption .bubble-lettering'),
   ).toBeVisible();
   await stage.screenshot();
   let captionBounds: number[] | undefined;

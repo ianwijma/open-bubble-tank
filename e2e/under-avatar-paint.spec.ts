@@ -46,11 +46,8 @@ test('under-avatar paint follows retained poses and releases obsolete projection
     expect(proof.game[key], key).toBe(true);
   expect(errors).toEqual([]);
   writeFileSync(
-    testInfo.outputPath('mock-exterior-paint.png'),
+    testInfo.outputPath('exterior-paint.png'),
     Buffer.from(proof.game.exteriorPaint.split(',')[1], 'base64'),
   );
-  writeFileSync(
-    testInfo.outputPath('mock-under-avatar-paint.json'),
-    JSON.stringify(proof, null, 2),
-  );
+  writeFileSync(testInfo.outputPath('under-avatar-paint.json'), JSON.stringify(proof, null, 2));
 });

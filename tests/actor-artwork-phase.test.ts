@@ -3,7 +3,7 @@ import { AssetPack, type SpriteInfo } from '../src/game/assets/asset-pack';
 import type { ArtClip } from '../src/game/assets/art-clip';
 import type { Tank, TankDesign } from '../src/game/core/types';
 import { STARTER } from '../src/game/data/catalog';
-import metadata from '../src/game/data/mock-part-timelines.json';
+import metadata from '../src/game/data/part-timelines.json';
 import { createTank } from '../src/game/simulation/tank';
 import { removeTankChild } from '../src/game/simulation/tank-display';
 import { World, emptyInput } from '../src/game/simulation/world';

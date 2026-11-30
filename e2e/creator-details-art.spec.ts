@@ -33,10 +33,7 @@ test(`creator detail thumbnails shrink once and retain independent preview and c
   const data = await stage
     .locator('canvas')
     .evaluate((node) => (node as HTMLCanvasElement).toDataURL());
-  writeFileSync(
-    testInfo.outputPath(`mock-details-art.png`),
-    Buffer.from(data.split(',')[1], 'base64'),
-  );
+  writeFileSync(testInfo.outputPath(`details-art.png`), Buffer.from(data.split(',')[1], 'base64'));
   await page.getByLabel('Fixture').selectOption('hotkey-input');
   await expect(stage).not.toHaveAttribute('data-creator-details-art');
   expect(errors).toEqual([]);

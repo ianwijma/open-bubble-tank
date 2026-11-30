@@ -19,7 +19,7 @@ test('matching saved candidates keep the offline choice but use its rounded inde
   const template = ENEMIES.find((tank) => matchesRule(tank, rules.Balanced))!;
   const saved = [0, 1, 2].map((index) => {
     const tank = { ...template, id: `saved-balanced-${index}` };
-    delete tank.sourceCode; // Edited mock records must not retain a builtin's encrypted identity.
+    delete tank.sourceCode; // Edited records must not retain a builtin's encrypted identity.
     return tank;
   });
   const rng = new Random(11);

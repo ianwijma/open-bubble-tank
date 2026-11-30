@@ -1,5 +1,5 @@
 import layouts from '../data/part-geometry.json';
-import leafFacts from '../data/mock-part-leaves.json';
+import leafFacts from '../data/part-leaves.json';
 import type { Bounds, Raster, ArtMatrix } from './asset-pack';
 
 interface LeafFacts {
@@ -16,7 +16,7 @@ interface LeafFacts {
 }
 const leaves = leafFacts as Record<number, LeafFacts>;
 /** Geometric procedural circles, including their rims, independent of paint alpha. */
-export function mockPartLeafHit(id: number, x: number, y: number): boolean | undefined {
+export function partLeafContact(id: number, x: number, y: number): boolean | undefined {
   const facts = leaves[id];
   return facts?.circles.some((circle) => {
     const rx = circle.rx + circle.lineWidth / 2,
@@ -24,7 +24,7 @@ export function mockPartLeafHit(id: number, x: number, y: number): boolean | und
     return ((x - circle.x) / rx) ** 2 + ((y - circle.y) / ry) ** 2 <= 1;
   });
 }
-interface MockPartLayout {
+interface PartLayout {
   symbol: number;
   frame: number;
   bounds: Bounds;
@@ -42,11 +42,11 @@ interface MockPartLayout {
   }[];
 }
 /** Frozen authored layout facts, separate from procedural paint and simulation. */
-export function mockPartLayout(id: number): MockPartLayout | undefined {
-  return (layouts as Record<number, MockPartLayout>)[id === 2013 ? 5003 : id];
+export function partLayout(id: number): PartLayout | undefined {
+  return (layouts as Record<number, PartLayout>)[id === 2013 ? 5003 : id];
 }
 
-function paintWeapon(ctx: CanvasRenderingContext2D, layout: MockPartLayout) {
+function paintWeapon(ctx: CanvasRenderingContext2D, layout: PartLayout) {
   for (const bubble of layout.bubbles) {
     const { matrix: m, x, y, rx, ry, tint, alpha } = bubble;
     const facts = leaves[bubble.leaf];
@@ -78,9 +78,9 @@ function paintWeapon(ctx: CanvasRenderingContext2D, layout: MockPartLayout) {
 }
 
 /** Procedural fallback only. */
-export function mockPart(id: number): Raster {
+export function partArt(id: number): Raster {
   const body = id < 2000;
-  const layout = body ? undefined : (mockPartLayout(id) ?? mockPartLayout(2001));
+  const layout = body ? undefined : (partLayout(id) ?? partLayout(2001));
   const base = [7, 12.6, 22.5, 28.75, 39][(id % 10) - 1] ?? 18;
   const radius = body && id >= 1500 ? 32 : base,
     bounds = layout
@@ -134,7 +134,7 @@ export function mockPart(id: number): Raster {
   });
 }
 
-export function mockPartLeaf(id: number, bounds: Bounds): Raster | undefined {
+export function partLeaf(id: number, bounds: Bounds): Raster | undefined {
   const facts = leaves[id];
   if (!facts) return;
   return proceduralRaster(

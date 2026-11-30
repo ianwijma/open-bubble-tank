@@ -345,7 +345,7 @@ export function CreatorSlider({
         <CreatorPrimitives pieces={layout.track} />
       </svg>
       <span
-        className="creator-mock-handle"
+        className="creator-handle"
         style={{ left: x - 5, top: y - 5, transform: hover ? 'scale(1.25)' : undefined }}
       />
       <input

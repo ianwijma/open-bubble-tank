@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import data from '../src/game/data/mock-part-timelines.json';
+import data from '../src/game/data/part-timelines.json';
 import { ArtClip, type ClipSource } from '../src/game/assets/art-clip';
 import { buildDisplayList } from '../src/game/assets/display-list';
 import type { SpriteInfo } from '../src/game/assets/asset-pack';
@@ -14,7 +14,7 @@ function pose(id: number, age: number) {
   clip.advance(age);
   return clip;
 }
-test('mock Skittish translates its satellite and Phasing traverses square edges', () => {
+test('Skittish translates its satellite and Phasing traverses square edges', () => {
   expect(pose(43, 1).children.get(3)!.placement.matrix.ty / 20).toBe(-11.9);
   expect(pose(43, 10).children.get(3)!.placement.matrix.ty / 20).toBe(3.1);
   expect(pose(43, 21).children.get(3)!.placement.matrix.ty / 20).toBe(-11.9);
@@ -24,7 +24,7 @@ test('mock Skittish translates its satellite and Phasing traverses square edges'
   expect([b.tx / 20, b.ty / 20]).toEqual([3.1, -11.9]);
   expect(pose(2222, 30).frame).toBe(1);
 });
-test('mock bubble breathing changes the full silhouette and preserves stopped parents', () => {
+test('bubble breathing changes the full silhouette and preserves stopped parents', () => {
   expect(pose(22, 1).children.get(1)!.placement.matrix.a).toBe(1);
   expect(pose(22, 25).children.get(1)!.placement.matrix.a).toBe(0.653839111328125);
   expect(pose(22, 40).children.get(1)!.placement.matrix.a).toBe(1);

@@ -7,7 +7,7 @@ import { decodeTankCode } from '../src/game/services/tank-code';
 import { createTank } from '../src/game/simulation/tank';
 import { UnitRoster } from '../src/game/simulation/waves';
 
-function mockDesign(): TankDesign {
+function sampleDesign(): TankDesign {
   const design = { ...STARTER, parts: STARTER.parts.map((part) => ({ ...part })) };
   delete design.sourceCode;
   return design;
@@ -36,8 +36,8 @@ test('decoding a stored tank code preserves the supplied trimmed identity', asyn
   expect(tankRosterIdentity(decoded) === tankRosterIdentity(STARTER)).toBe(true);
 });
 
-test('canonical mock identity includes every design field rather than only ID or weapon points', () => {
-  const design = mockDesign();
+test('canonical identity includes every design field rather than only ID or weapon points', () => {
+  const design = sampleDesign();
   const identity = tankRosterIdentity(design);
   const changes: Partial<TankDesign>[] = [
     { id: `${design.id}-different` },
@@ -54,8 +54,8 @@ test('canonical mock identity includes every design field rather than only ID or
     expect(tankRosterIdentity({ ...design, ...change }) !== identity).toBe(true);
 });
 
-test('canonical mock identity includes every part field and preserves authored part order', () => {
-  const design = mockDesign();
+test('canonical identity includes every part field and preserves authored part order', () => {
+  const design = sampleDesign();
   const identity = tankRosterIdentity(design);
   const first = design.parts[0];
   const changes: Partial<TankPart>[] = [
@@ -80,8 +80,8 @@ test('canonical mock identity includes every part field and preserves authored p
   );
 });
 
-test('canonical mock identity ignores JavaScript property insertion order', () => {
-  const design = mockDesign();
+test('canonical identity ignores JavaScript property insertion order', () => {
+  const design = sampleDesign();
   const reordered = Object.fromEntries(Object.entries(design).reverse()) as unknown as TankDesign;
   reordered.parts = design.parts.map(
     (part) => Object.fromEntries(Object.entries(part).reverse()) as unknown as TankPart,
@@ -91,7 +91,7 @@ test('canonical mock identity ignores JavaScript property insertion order', () =
 
 test('roster lookup distinguishes duplicate IDs with different design contents', () => {
   const roster = emptyRoster();
-  const first = mockDesign(),
+  const first = sampleDesign(),
     second = { ...first, life: first.life + 20 };
   roster.units.set('TinyDeadHead', [first]);
   roster.units.set('HeavyMiniBoss', [second]);
@@ -102,7 +102,7 @@ test('roster lookup distinguishes duplicate IDs with different design contents',
 
 test('roster lookup distinguishes identical decoded content supplied under different stored codes', () => {
   const roster = emptyRoster();
-  const first = { ...mockDesign(), sourceCode: 'code-data-one' },
+  const first = { ...sampleDesign(), sourceCode: 'code-data-one' },
     second = { ...first, sourceCode: 'code-data-two' };
   roster.units.set('Fighter', [first]);
   roster.units.set('HeavyMiniBoss', [second]);
@@ -113,7 +113,7 @@ test('roster lookup distinguishes identical decoded content supplied under diffe
 
 test('roster lookup returns the first exact match in lexicographic KEY order', () => {
   const roster = emptyRoster(),
-    tank = mockDesign();
+    tank = sampleDesign();
   roster.units.set('TinyDeadHead', [tank]);
   roster.units.set('HeavyMiniBoss', [{ ...tank }]);
   roster.units.set('Balanced', [{ ...tank }]);
@@ -121,7 +121,7 @@ test('roster lookup returns the first exact match in lexicographic KEY order', (
 });
 
 test('a tank caches birth roster identity despite later health, body and design metadata changes', () => {
-  const design = mockDesign(),
+  const design = sampleDesign(),
     roster = emptyRoster();
   roster.units.set('HeavyMiniBoss', [
     { ...design, parts: design.parts.map((part) => ({ ...part })) },
@@ -139,7 +139,7 @@ test('a tank caches birth roster identity despite later health, body and design 
 });
 
 test('a tank retains its imported birth DATA even when its live code metadata is replaced', () => {
-  const design = { ...mockDesign(), sourceCode: 'birth-data' },
+  const design = { ...sampleDesign(), sourceCode: 'birth-data' },
     tank = createTank(1, design, 'enemy');
   design.sourceCode = 'replacement-data';
   expect(tank.rosterIdentity).toBe('birth-data');

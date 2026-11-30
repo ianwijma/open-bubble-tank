@@ -17,7 +17,7 @@ export class CombatEffectsView {
   bottom = new Container();
   top = new Container();
   screen = new Container();
-  private mockNodes = new Map<Effect, Graphics>();
+  private effectNodes = new Map<Effect, Graphics>();
   private lowerViews = new Map<Field, FieldLowerEffectsView>();
   constructor() {
     this.screen.position.set(STAGE.cx, STAGE.cy);
@@ -36,7 +36,7 @@ export class CombatEffectsView {
       }
       view.update(mask);
     }
-    const mockActive = new Set<Effect>();
+    const activeEffects = new Set<Effect>();
     const order = new Map<Container, number>();
     for (const effect of effects) {
       const identity = effect.clip ?? effect;
@@ -53,9 +53,9 @@ export class CombatEffectsView {
       if (!layer) throw new Error('Lower effect has no actual field mask projection');
       const index = order.get(layer) ?? 0;
       order.set(layer, index + 1);
-      mockActive.add(identity);
-      let graphics = this.mockNodes.get(identity);
-      if (!graphics) this.mockNodes.set(identity, (graphics = new Graphics()));
+      activeEffects.add(identity);
+      let graphics = this.effectNodes.get(identity);
+      if (!graphics) this.effectNodes.set(identity, (graphics = new Graphics()));
       if (graphics.parent !== layer) layer.addChild(graphics);
       layer.setChildIndex(graphics, index);
       graphics.clear();
@@ -109,10 +109,10 @@ export class CombatEffectsView {
         });
       }
     }
-    for (const [clip, graphics] of this.mockNodes)
-      if (!mockActive.has(clip)) {
+    for (const [clip, graphics] of this.effectNodes)
+      if (!activeEffects.has(clip)) {
         graphics.destroy();
-        this.mockNodes.delete(clip);
+        this.effectNodes.delete(clip);
       }
     // Reparent/prune effect nodes first; disposing a former field must not destroy
     // an active effect that moved to another physical layer this update.

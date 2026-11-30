@@ -80,7 +80,7 @@ import { projectileFlags } from './projectile-flags';
 import mineArt from '../data/mine-art.json';
 import { initializeSapper } from './sapper';
 import { initializeAvatarSeeker } from './avatar-seeker';
-import { mockProjectileHit } from '../assets/mock-projectile';
+import { projectileContact } from '../assets/projectile-art';
 import { authoredProjectileBounds } from '../assets/projectile-geometry';
 import {
   WorldFlow,
@@ -390,7 +390,7 @@ export class World {
         height: part.radius * 2,
       })),
     );
-  hitProjectile = mockProjectileHit;
+  hitProjectile = projectileContact;
   projectileBounds = (b: Projectile): Rect =>
     authoredProjectileBounds(b) ?? {
       x: b.x - b.radius,

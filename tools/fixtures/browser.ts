@@ -53,14 +53,14 @@ import { showProjectileOrderProof } from './projectile-order';
 import { showSeekerMineProof } from './seeker-mines';
 import { showSpecialProjectilesProof } from './special-projectiles';
 import { showProjectileClocksProof } from './projectile-clocks';
-import { showMockAssetsProof } from './mock-assets';
+import { showArtworkProof } from './artwork';
 import { showBubbleBusterProof } from './bubble-buster';
 import { showTankArtProof } from './tank-art';
 import { showScreenEffectsProof } from './screen-effects';
 import { showMainEffects } from './main-effects';
 import { showCollapseProof } from './collapse';
 import { showGlowProof } from './glows';
-import { showMockPartsProof } from './mock-parts';
+import { showPartsProof } from './parts';
 import { showPartSnapshots } from './part-snapshots';
 import { showMountedArt } from './mounted-art';
 import { showTurretProtection } from './turret-protection';
@@ -68,7 +68,7 @@ import { showShieldOwnership } from './shield-ownership';
 import { showForcefieldOrder } from './forcefield-order';
 import { showShapeContact } from './shape-contact';
 import { showForcefieldLifecycle } from './forcefield-lifecycle';
-import { showMockPartMotion } from './mock-part-motion';
+import { showPartMotion } from './part-motion';
 
 const fixture = document.querySelector<HTMLSelectElement>('#fixture')!;
 const stage = document.querySelector<HTMLDivElement>('#stage')!;
@@ -288,13 +288,13 @@ async function reset() {
     status.textContent = 'Ready · complete control-only run through boss and win';
     return;
   }
-  if (fixture.value === 'mock-part-motion') {
-    status.dataset.mockPartMotion = JSON.stringify(await showMockPartMotion(pack, stage));
+  if (fixture.value === 'part-motion') {
+    status.dataset.partMotion = JSON.stringify(await showPartMotion(pack, stage));
     status.textContent = 'Ready · all31 weapon and behavior previews with their motion';
     return;
   }
-  if (fixture.value === 'mock-body-motion') {
-    status.dataset.mockBodyMotion = JSON.stringify(await showMockPartMotion(pack, stage, true));
+  if (fixture.value === 'body-motion') {
+    status.dataset.bodyMotion = JSON.stringify(await showPartMotion(pack, stage, true));
     status.textContent = 'Ready · all20 procedural body parts with their motion';
     return;
   }
@@ -333,8 +333,8 @@ async function reset() {
     status.textContent = 'Ready · independent frozen part poses and body-only class counting';
     return;
   }
-  if (fixture.value === 'mock-parts') {
-    status.dataset.mockParts = JSON.stringify(await showMockPartsProof(pack, stage));
+  if (fixture.value === 'parts') {
+    status.dataset.parts = JSON.stringify(await showPartsProof(pack, stage));
     status.textContent = 'Ready · all gun and behavior module silhouettes';
     return;
   }
@@ -380,9 +380,9 @@ async function reset() {
     status.textContent = 'Ready · Bubble Buster virtual walls and retained projectile state';
     return;
   }
-  if (fixture.value === 'mock-assets') {
-    const proof = await showMockAssetsProof(pack, stage);
-    status.dataset.mockAssets = JSON.stringify(proof);
+  if (fixture.value === 'artwork') {
+    const proof = await showArtworkProof(pack, stage);
+    status.dataset.artwork = JSON.stringify(proof);
     status.textContent = 'Ready · weapon colors, authored sizes and shoot-down geometry';
     return;
   }
@@ -499,13 +499,13 @@ async function reset() {
   await renderer.init(stage, DEFAULT_SETTINGS);
   simulate(30);
 }
-document.querySelector('#mock')!.addEventListener('click', async () => {
+document.querySelector('#start')!.addEventListener('click', async () => {
   renderer?.destroy();
   renderer = undefined;
   unmountScreen?.();
   unmountScreen = undefined;
   pack?.dispose();
-  pack = await AssetPack.mock();
+  pack = await AssetPack.build();
   await reset();
 });
 fixture.addEventListener('change', () => {

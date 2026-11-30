@@ -32,9 +32,9 @@ export async function showPickupOwnership(pack: AssetPack, host: HTMLElement) {
   ctx.fillRect(0, 0, 550, 600);
   const nodes = () =>
     renderer as unknown as {
-      mockPickups: Map<Pickup, Container>;
+      pickupNodes: Map<Pickup, Container>;
     };
-  const view = (p: Pickup) => nodes().mockPickups.get(p);
+  const view = (p: Pickup) => nodes().pickupNodes.get(p);
   const snapshots: { label: string; order: string[]; count: number }[] = [];
   const draw = () => renderer.draw(world, DEFAULT_SETTINGS);
   const panel = (label: string) => {

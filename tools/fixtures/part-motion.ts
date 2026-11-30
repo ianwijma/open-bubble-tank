@@ -7,7 +7,7 @@ import { createTank } from '../../src/game/simulation/tank';
 import { captureCanvas } from './pixi-capture';
 
 /** Sampled procedural part trees, using production TankView. */
-export async function showMockPartMotion(pack: AssetPack, host: HTMLElement, bodies = false) {
+export async function showPartMotion(pack: AssetPack, host: HTMLElement, bodies = false) {
   const textures = new ArtTextures();
   const app = new Application();
   await app.init({

@@ -106,7 +106,7 @@ test(`resize rejection restores pre-click snapshot and accepted no-op/import und
   await expect(alert).toContainText('Your parts require a larger class.');
   expect((await readCreatorDesign(page)).parts).toEqual(original.parts);
   const screenshot = await page.locator('.creator').screenshot({
-    path: `test-results/mock-editor-resize-reverted.png`,
+    path: `test-results/editor-resize-reverted.png`,
   });
   // The heading must actually paint in DOM, not just exist in a decoded asset.
   const redHeading = await page.evaluate(

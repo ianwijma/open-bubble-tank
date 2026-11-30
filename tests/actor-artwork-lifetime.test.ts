@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { AssetPack, type SpriteInfo } from '../src/game/assets/asset-pack';
 import { STARTER } from '../src/game/data/catalog';
-import metadata from '../src/game/data/mock-part-timelines.json';
+import metadata from '../src/game/data/part-timelines.json';
 import type { Tank, TankDesign } from '../src/game/core/types';
 import { createTank } from '../src/game/simulation/tank';
 import { removeTankChild, addTankChild } from '../src/game/simulation/tank-display';

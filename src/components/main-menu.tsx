@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import { MAIN_MENU, type MainMenuMotion } from '@/game/core/main-menu';
 import type { StageRuntime } from '@/game/services/stage-runtime';
 import { BubbleText, Icon } from './ui';
-import { mockMenuTarget, type MenuTarget } from '@/game/core/menu-hit';
+import { menuTarget, type MenuTarget } from '@/game/core/menu-hit';
 import { MenuPointer } from '@/game/services/menu-pointer';
 
 const controls = [
@@ -79,7 +79,7 @@ export function MainMenu({
     };
     const input = new MenuPointer(root.current!, {
       enabled: () => !motion.parked && !isCovered.current,
-      pick: (point) => mockMenuTarget(point),
+      pick: (point) => menuTarget(point),
       hover: (target) => {
         const label = target ? controls.find((c) => c.name === target.name)?.hint : '';
         setMessage(label ?? '');

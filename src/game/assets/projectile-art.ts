@@ -1,9 +1,9 @@
 import { rotate } from '../core/math';
 import type { Projectile, Vec } from '../core/types';
 import type { Bounds, ArtMatrix } from './asset-pack';
-import { mockProjectileShapes } from './projectile-geometry';
+import { projectileShapes } from './projectile-geometry';
 
-export interface MockProjectilePolygon {
+export interface ProjectilePolygon {
   points: number[];
   color: number;
   lineColor: number;
@@ -74,14 +74,11 @@ function clipPolygon(points: Vec[], mask: Vec[]): Vec[] {
 }
 const cache = new WeakMap<
   Projectile,
-  { key: string; pose: Projectile['artPose']; polygons: MockProjectilePolygon[] | undefined }
+  { key: string; pose: Projectile['artPose']; polygons: ProjectilePolygon[] | undefined }
 >();
 
 /** Drawn geometry and point contact share these transformed procedural silhouettes. */
-export function mockProjectilePolygons(
-  b: Projectile,
-  owner?: Vec,
-): MockProjectilePolygon[] | undefined {
+export function projectilePolygons(b: Projectile, owner?: Vec): ProjectilePolygon[] | undefined {
   const key = [
     b.symbol,
     b.kind,
@@ -102,7 +99,7 @@ export function mockProjectilePolygons(
   ].join('|');
   const previous = cache.get(b);
   if (previous?.key === key && previous.pose === b.artPose) return previous.polygons;
-  const shapes = mockProjectileShapes(b, owner);
+  const shapes = projectileShapes(b, owner);
   const scale = b.artScale ?? 1,
     angle = b.kind === 'grow' ? b.heading : b.angle;
   const fieldPoints = (points: Vec[]) =>
@@ -145,7 +142,7 @@ export function mockProjectilePolygons(
         ys = transformed.filter((_, index) => index % 2 === 1);
       const x = Math.min(...xs),
         y = Math.min(...ys);
-      const details: MockProjectilePolygon['details'] = [];
+      const details: ProjectilePolygon['details'] = [];
       if (!beam && shape.fillAlpha > 0.25) {
         const rx = bounds.width / 2,
           ry = bounds.height / 2,
@@ -223,8 +220,8 @@ function contains(points: number[], x: number, y: number) {
   }
   return inside;
 }
-export function mockProjectileHit(b: Projectile, x: number, y: number) {
-  const polygons = mockProjectilePolygons(b);
+export function projectileContact(b: Projectile, x: number, y: number) {
+  const polygons = projectilePolygons(b);
   if (polygons === undefined)
     return (
       (!b.artPose || !!b.artPose.placements.length) && Math.hypot(x - b.x, y - b.y) <= b.radius

@@ -14,7 +14,7 @@ import { createTank } from '../../src/game/simulation/tank';
 import { World, emptyInput } from '../../src/game/simulation/world';
 
 /** Authored dimensions, the actual procedural paint and the shoot-down adapter. */
-export async function showMockAssetsProof(pack: AssetPack, host: HTMLElement) {
+export async function showArtworkProof(pack: AssetPack, host: HTMLElement) {
   const world = new World([], [], 43);
   const renderer = new GameRenderer(pack);
   const mount = document.createElement('div');
@@ -101,7 +101,7 @@ export async function showMockAssetsProof(pack: AssetPack, host: HTMLElement) {
         world.nextId(),
         {
           ...STARTER,
-          id: 'mock-palette-enemy',
+          id: 'palette-enemy',
           avatar: false,
           parts: [body, { ...STARTER.parts[1], type: 4001, x: 24, y: 0 }],
         },

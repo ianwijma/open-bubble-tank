@@ -1,9 +1,9 @@
 import type { AssetPack, Raster } from '../../src/game/assets/asset-pack';
-import { mockPartLayout } from '../../src/game/assets/mock-part';
+import { partLayout } from '../../src/game/assets/part-art';
 import { PARTS, STARTER } from '../../src/game/data/catalog';
 
 /** All catalog silhouettes, drawn with their authored frame/scale/registration. */
-export async function showMockPartsProof(pack: AssetPack, host: HTMLElement) {
+export async function showPartsProof(pack: AssetPack, host: HTMLElement) {
   const parts = PARTS.filter((p) => p.id >= 2000);
   const canvas = document.createElement('canvas');
   canvas.width = 1100;
@@ -26,7 +26,7 @@ export async function showMockPartsProof(pack: AssetPack, host: HTMLElement) {
   };
   const samples = await Promise.all(
     parts.map(async (part, index) => {
-      const layout = mockPartLayout(part.id)!;
+      const layout = partLayout(part.id)!;
       const procedural = pack.part(part.id);
       const x = (index % 4) * 275,
         y = Math.floor(index / 4) * 110;

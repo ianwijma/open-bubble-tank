@@ -17,7 +17,7 @@ export function menuLocal(point: Vec, matrix: ArtMatrix): Vec | undefined {
 }
 
 /** Procedural UI input follows its painted ellipses. */
-export function mockMenuTarget(point: Vec): MenuTarget | undefined {
+export function menuTarget(point: Vec): MenuTarget | undefined {
   for (const p of [...MAIN_MENU.controls].reverse()) {
     const local = menuLocal(point, p.matrix)!,
       b = p.bounds;

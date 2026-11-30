@@ -1,5 +1,5 @@
 import type { Settings, WorldEvent } from '../core/types';
-import { mockAudio } from './mock-audio';
+import { synthAudio } from './synth-audio';
 import type { StageRuntime } from './stage-runtime';
 const SOUND_IDS: Partial<Record<WorldEvent['type'], number>> = {
   shoot: 561,
@@ -21,7 +21,7 @@ export class AudioManager {
   private unsubscribe: () => void;
   constructor(stage: StageRuntime) {
     for (const id of [561, 562, 563, 564, 565, 566, 567, 568])
-      this.urls.set(id, URL.createObjectURL(mockAudio(id)));
+      this.urls.set(id, URL.createObjectURL(synthAudio(id)));
     // The music player registers on the stage before the World/Main listener.
     this.unsubscribe = stage.subscribe({ beforeStep: () => this.tickMusic() });
   }

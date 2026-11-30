@@ -104,7 +104,7 @@ export function TankInfoPanel({
             }}
             style={{ transform: `translate(${p.x}px,${p.y}px)` }}
           >
-            {!image && !button ? <MockInfoPiece name={piece.name} /> : null}
+            {!image && !button ? <InfoPiece name={piece.name} /> : null}
             {piece.fields.map((field) => (
               <InfoText key={field.name} field={field} text={fields[field.name]} />
             ))}
@@ -165,7 +165,7 @@ function InfoText({
   );
 }
 
-function MockInfoPiece({ name }: { name: string }) {
+function InfoPiece({ name }: { name: string }) {
   if (name === 'Title_mc')
     return (
       <span className="tank-info-title">

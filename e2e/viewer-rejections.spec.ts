@@ -56,7 +56,7 @@ test(`viewer rejection uses authored fades, pointer shielding and independent ti
     '0.953125',
   );
   const capture = await viewer.screenshot({
-    path: `test-results/mock-viewer-rejection.png`,
+    path: `test-results/viewer-rejection.png`,
   });
   const title = rejectionLayout.pieces.find((p: { symbol: number }) => p.symbol === 1555),
     b = title.art[0].bounds,

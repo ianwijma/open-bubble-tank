@@ -11,9 +11,9 @@ export class TacticalHudView {
     this.root.addChild(this.paint);
   }
   update(state: TacticalHudState) {
-    this.drawMock(state);
+    this.draw(state);
   }
-  private drawMock(state: TacticalHudState) {
+  private draw(state: TacticalHudState) {
     const g = this.paint.clear();
     for (const ally of state.allies) {
       const radius = ally.width / 2;

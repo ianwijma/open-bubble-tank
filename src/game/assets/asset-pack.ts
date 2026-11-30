@@ -7,25 +7,25 @@ import { partSnapshot } from './part-snapshot';
 import { MountedParts, PartPlayback } from './part-playback';
 import { observeActorArtwork, readActorArtworkPhase } from '../core/actor-artwork';
 import {
-  mockProjectileBounds,
+  projectileShapeBounds,
   scriptBounds,
   scriptTwipBounds,
   type ScriptBoundsSource,
 } from './projectile-bounds';
 import { protectionRadius } from '../core/protection-size';
 import { DisplayListCache } from './display-list';
-import { mockPart, mockPartLeaf, mockPartLeafHit } from './mock-part';
+import { partArt, partLeaf, partLeafContact } from './part-art';
 import {
   CONTACT_IDENTITY,
   contactTransform,
   descendContact,
   type ContactMatrix,
 } from './contact-transform';
-import mockPartTimelines from '../data/mock-part-timelines.json';
+import partTimelines from '../data/part-timelines.json';
 import attachmentGeometry from '../data/attachment-geometry.json';
 import { tankScriptBounds } from './tank-bounds';
 import { StatusPlayback } from './status-playback';
-import { mockProjectileHit } from './mock-projectile';
+import { projectileContact } from './projectile-art';
 import { authoredProjectileBounds } from './projectile-geometry';
 import { INFECTED_ART } from '../data/status-art';
 
@@ -163,16 +163,16 @@ export class AssetPack {
     displayList: (id, age) => this.displayList(id, age),
     childAge: (id, age, p) => this.childAge(id, age, p),
   };
-  static async mock(onProgress: (n: number, label: string) => void = () => {}) {
+  static async build(onProgress: (n: number, label: string) => void = () => {}) {
     const pack = new AssetPack();
-    pack.sprites = new Map(mockPartTimelines.sprites.map((s) => [s.id, s as SpriteInfo]));
-    pack.shapes = new Map(mockPartTimelines.shapes.map((s) => [s.id, s]));
+    pack.sprites = new Map(partTimelines.sprites.map((s) => [s.id, s as SpriteInfo]));
+    pack.shapes = new Map(partTimelines.shapes.map((s) => [s.id, s]));
     // Numeric bounds/playback; procedural paint remains separate.
     for (const sprite of attachmentGeometry.sprites)
       pack.sprites.set(sprite.id, sprite as SpriteInfo);
     for (const shape of attachmentGeometry.shapes) pack.shapes.set(shape.id, shape);
-    for (const { id, bounds: b } of mockPartTimelines.shapes) {
-      const raster = mockPartLeaf(id, {
+    for (const { id, bounds: b } of partTimelines.shapes) {
+      const raster = partLeaf(id, {
         x: b.xMin / 20,
         y: b.yMin / 20,
         width: (b.xMax - b.xMin) / 20,
@@ -196,7 +196,7 @@ export class AssetPack {
         pack.classPoses.set(part.id, classPose);
         const sample = await pack.rasterClip(classPose);
         if (sample) pack.classFrames.set(part.id, sample);
-      } else pack.frames.set(part.id, [mockPart(part.id)]);
+      } else pack.frames.set(part.id, [partArt(part.id)]);
       onProgress((i + 1) / PARTS.length, 'Drawing bubbles');
     }
     return pack;
@@ -517,7 +517,7 @@ export class AssetPack {
     return state.clip;
   }
   private leafContact(id: number, x: number, y: number): boolean | undefined {
-    const hit = mockPartLeafHit(id, x, y);
+    const hit = partLeafContact(id, x, y);
     if (hit !== undefined) return hit;
     // Invisible green muzzle helper23 has geometry despite its zero-alpha placement.
     if (id === 23) return Math.hypot(x, y) <= 1.45;
@@ -609,12 +609,12 @@ export class AssetPack {
     const local = rotate({ x: (x - p.x) / p.scale, y: (y - p.y) / p.scale }, -p.rotation);
     return alphaHit(this.part(p.type, 0, p.y), local.x, local.y);
   }
-  hitProjectile = (b: Projectile, x: number, y: number) => mockProjectileHit(b, x, y);
+  hitProjectile = (b: Projectile, x: number, y: number) => projectileContact(b, x, y);
   projectileWidth = (b: Projectile) => {
     return this.projectileBounds(b).width;
   };
   projectileBounds = (b: Projectile, owner?: { x: number; y: number }): Bounds =>
-    authoredProjectileBounds(b, owner) ?? mockProjectileBounds(b);
+    authoredProjectileBounds(b, owner) ?? projectileShapeBounds(b);
   hitPart = (t: Tank, p: TankPart, x: number, y: number, stageScale = 1) => {
     if (t.removedParts.has(p.key) || !t.displayChildren.includes(`part:${p.key}`)) return false;
     const pt = rotate({ x: x - t.x, y: y - t.y }, -t.rotation);
