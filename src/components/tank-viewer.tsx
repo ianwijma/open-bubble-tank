@@ -714,7 +714,7 @@ export function TankViewer({
           <span className="sr-only">
             {guide === 1
               ? 'Welcome to the Tank Viewer Screen!'
-              : 'View built-in and saved tanks. Online sharing is offline. Search through your locally stored tanks here.'}
+              : 'View built-in and saved tanks. Search through your locally stored tanks.'}
           </span>
           <ViewerGroup matrix={viewerRoot('Tutorial_mc').matrix}>
             <ViewerArt symbol={1412} frame={guide} />
@@ -722,7 +722,7 @@ export function TankViewer({
               <ViewerGroup matrix={TANK_VIEWER.guideNote.matrix}>
                 <CreatorText
                   field={TANK_VIEWER.guideNote}
-                  text={'View built-in and saved tanks.\nOnline sharing is offline.'}
+                  text={'View built-in and saved tanks.\nSearch through your locally stored tanks.'}
                 />
               </ViewerGroup>
             ) : null}

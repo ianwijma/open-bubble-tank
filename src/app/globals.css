@@ -399,21 +399,6 @@ kbd {
 .main-menu {
   color: #fff;
 }
-.menu-guest {
-  position: absolute;
-  z-index: 2;
-  left: 11px;
-  top: 11px;
-  color: #5ff5f7;
-  font-size: 9px;
-  letter-spacing: 0.2px;
-}
-.menu-guest span {
-  color: #ff6854;
-  font-size: 23px;
-  line-height: 10px;
-  vertical-align: -2px;
-}
 .menu-version {
   position: absolute;
   right: 14px;
@@ -608,10 +593,6 @@ kbd {
   align-items: center;
   margin-top: 20px;
   gap: 15px;
-}
-.small-note {
-  font-size: 9px;
-  color: #7fa8b6;
 }
 .source-intro {
   max-width: 340px;

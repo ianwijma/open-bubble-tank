@@ -105,7 +105,7 @@ test(`viewer guide completes through its two local pages`, async ({ page }, test
   await expect(guide).toContainText('Welcome to the Tank Viewer Screen!');
   await page.getByRole('button', { name: 'Viewer advance 1 frames', exact: true }).click();
   await guide.getByRole('button', { name: 'Next guide page', exact: true }).click();
-  await expect(guide).toContainText('Online sharing is offline.');
+  await expect(guide).toContainText('Search through your locally stored tanks.');
   await guide.screenshot({ path: testInfo.outputPath('viewer-guide.png') });
   await guide.getByRole('button', { name: 'Previous guide page', exact: true }).click();
   await guide.getByRole('button', { name: 'Next guide page', exact: true }).click();

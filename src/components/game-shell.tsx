@@ -622,8 +622,7 @@ export default function GameShell() {
                     />{' '}
                     Use saved avatars from previous game
                   </label>
-                  <div className="dialog-actions">
-                    <span className="small-note">Everything plays offline.</span>
+                  <div className="dialog-actions" style={{ justifyContent: 'flex-end' }}>
                     <button className="game-button primary" onClick={startRun}>
                       PLAY <span aria-hidden="true">→</span>
                     </button>
@@ -635,7 +634,7 @@ export default function GameShell() {
         </div>
       </div>
       <footer className="site-footer">
-        <span>{pack ? 'PLACEHOLDER ARTWORK' : 'YOUR DEVICE'}</span>
+        <span>SOAP TANK</span>
         <p>
           <kbd>W</kbd>
           <kbd>A</kbd>

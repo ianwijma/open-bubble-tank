@@ -33,7 +33,7 @@ test(`viewer guide persists only after both pages and keeps offline local help`,
   await page.getByRole('button', { name: 'Return to Tank Creator' }).click();
   await page.getByRole('button', { name: 'Load a Tank...', exact: true }).click();
   await guide.getByRole('button', { name: 'Next guide page' }).click();
-  await expect(guide).toContainText('Online sharing is offline.');
+  await expect(guide).toContainText('Search through your locally stored tanks.');
   await expect(guide).toContainText('locally stored tanks');
   await guide.locator('[data-creator-field="offlineGuide"] img').evaluateAll(async (images) => {
     await Promise.all(images.map((image) => (image as HTMLImageElement).decode()));

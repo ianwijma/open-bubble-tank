@@ -153,10 +153,7 @@ export function MainMenu({
     captionFont = caption.font;
   return (
     <div ref={root} className="main-menu stage-background">
-      <div className="menu-guest">
-        <span aria-hidden="true">×</span> Playing as Guest
-      </div>
-      <span className="menu-version">OPEN · 0.1</span>
+      <span className="menu-version">SOAP TANK · 0.1</span>
       <div ref={title} className="menu-title">
         <BubbleText size={57}>soap tank</BubbleText>
       </div>
