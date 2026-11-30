@@ -722,7 +722,9 @@ export function TankViewer({
               <ViewerGroup matrix={TANK_VIEWER.guideNote.matrix}>
                 <CreatorText
                   field={TANK_VIEWER.guideNote}
-                  text={'View built-in and saved tanks.\nUse Previous and Next to browse your saved tanks.'}
+                  text={
+                    'View built-in and saved tanks.\nUse Previous and Next to browse your saved tanks.'
+                  }
                 />
               </ViewerGroup>
             ) : null}
