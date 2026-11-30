@@ -8,7 +8,6 @@ export const CREATOR_GUIDE = data as {
   parent: ArtMatrix;
   frames: {
     frame: number;
-    staticIds: number[];
     art: CreatorPrimitive[];
     text: string;
     buttons: {
