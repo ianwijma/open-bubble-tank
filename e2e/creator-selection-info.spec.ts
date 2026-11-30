@@ -94,9 +94,7 @@ test(`selected weapon icons follow painted outline corners through drag, marquee
   await expect(popup).toBeVisible();
   await expect(popup.locator('[data-creator-field="bubblePoints_txt"] > .sr-only')).toHaveText('2');
   await expect(popup.locator('[data-creator-field="gunPoints_txt"] > .sr-only')).toHaveText('1');
-  await page.locator('.creator').screenshot({
-    path: testInfo.outputPath(`mock-selection-info.png`),
-  });
+  await page.locator('.creator').screenshot();
   await click(50, -40);
   await expect(popup).toHaveCount(0);
   // Reselect, move the selected group and cancel: icons disappear only during movement.
@@ -162,7 +160,7 @@ test(`selection popups preserve numeric costs and close on overlay rebuild and k
   await behavior.hover();
   await expect(popup).toHaveAttribute('aria-label', 'Skittish selection info');
   await popup.hover();
-  await page.locator('#stage').screenshot({ path: testInfo.outputPath(`mock-behavior-info.png`) });
+  await page.locator('#stage').screenshot();
   await page.mouse.move(1, 1);
   await expect(popup).toHaveCount(0);
   await page.getByRole('button', { name: 'Clear selection', exact: true }).click();

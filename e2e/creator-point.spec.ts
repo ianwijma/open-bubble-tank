@@ -71,9 +71,7 @@ for (const dpr of [1, 2])
     });
   });
 
-test(`public palette placements match the recorded fractional exports`, async ({
-  page,
-}, testInfo) => {
+test(`public palette placements match the recorded fractional exports`, async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.setViewportSize({ width: 2600, height: 2200 });
@@ -113,8 +111,5 @@ test(`public palette placements match the recorded fractional exports`, async ({
     }
     count = parts.length;
   }
-  await page
-    .locator('.creator')
-    .screenshot({ path: testInfo.outputPath('fractional-placement.png') });
   expect(errors).toEqual([]);
 });

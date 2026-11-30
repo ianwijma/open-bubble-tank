@@ -2,7 +2,7 @@ import { expect, test } from './helpers/frame-paced-test';
 
 test(`win captures before completion, shares stopped World frames and releases its lifetime`, async ({
   page,
-}, testInfo) => {
+}) => {
   test.setTimeout(120000);
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -31,7 +31,7 @@ test(`win captures before completion, shares stopped World frames and releases i
   expect(pixels.captures).toBe(1);
   expect(pixels.different).toBeGreaterThan(5);
   expect(pixels.preCorner[0]).toBeGreaterThan(150); // Fresh red Main flash above shade.
-  await host.screenshot({ path: testInfo.outputPath('win-capture-birth.png') });
+  await host.screenshot();
   const age = Number(await host.getAttribute('data-player-age'));
   const art = Number(await host.getAttribute('data-art-age'));
   const backgrounds = await host.getAttribute('data-background-ages');
@@ -60,7 +60,7 @@ test(`win captures before completion, shares stopped World frames and releases i
   await expect(page.locator('.win-bitmap + div')).toHaveCSS('opacity', '1');
   await next(1);
   await expect(state).toHaveAttribute('data-content-frame', '25');
-  await host.screenshot({ path: testInfo.outputPath('win-capture-open.png') });
+  await host.screenshot();
   await page.getByRole('button', { name: 'Win save stopped return', exact: true }).click();
   await page.getByRole('button', { name: 'Continue Your Game', exact: true }).click();
   await expect(state).toHaveCount(0);

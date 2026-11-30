@@ -37,9 +37,7 @@ test(`viewer accepts a candidate class budget and reports specific capacity/unlo
   await expect(confirmation).toBeVisible();
   await expect(page.getByRole('dialog', { name: 'Tank viewer message' })).toHaveCount(0);
   await advance();
-  await viewer.screenshot({
-    path: `test-results/mock-viewer-eligibility.png`,
-  });
+  await viewer.screenshot();
   await confirmation.getByRole('button', { name: 'No', exact: true }).click();
   await advance();
   const starter = avatars[0],

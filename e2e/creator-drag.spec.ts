@@ -137,6 +137,5 @@ test(`creator follows the twin merge/respawn rules and accepts quarter-pixel and
   expect(await parts()).toEqual(quarter);
   await page.getByRole('button', { name: 'Undo', exact: true }).click();
   expect(await parts()).toEqual(respawned);
-  await page.locator('.creator').screenshot({ path: `test-results/mock-creator-drag.png` });
   expect(errors).toEqual([]);
 });

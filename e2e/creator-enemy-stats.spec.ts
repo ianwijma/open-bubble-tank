@@ -102,7 +102,7 @@ test(`enemy info keeps its defaults, quadratic sliders, confirmation and manual 
   const rollover = await confirmationPixel(page);
   for (let i = 0; i < 3; i++)
     expect(Math.abs(rollover[i] - (57 + underneath[i] * (1 - 57 / 255)))).toBeLessThanOrEqual(2);
-  await page.locator('.creator').screenshot({ path: `test-results/mock-enemy-confirm.png` });
+  await page.locator('.creator').screenshot();
   await page.getByRole('button', { name: 'No, keep manual settings' }).click();
   await expect(dialog).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Export', exact: true })).toHaveCount(0);
@@ -121,7 +121,7 @@ test(`enemy info keeps its defaults, quadratic sliders, confirmation and manual 
   await life.fill('333');
   await reward.fill('77');
   await speed.fill('2.75');
-  await page.locator('.creator').screenshot({ path: `test-results/mock-enemy-info.png` });
+  await page.locator('.creator').screenshot();
   await saveCreator(page);
   const read = () =>
     page.evaluate(

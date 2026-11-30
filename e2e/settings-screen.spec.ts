@@ -21,9 +21,7 @@ test(`menu settings use authored frames and commit unrestricted duplicate hotkey
   await expect(efficiency.getByRole('radio', { name: 'Off', exact: true })).toBeChecked();
   await dialog.getByRole('radio', { name: '35 FPS' }).check();
   await expect(dialog.getByRole('radio', { name: '35 FPS' })).toBeChecked();
-  await dialog.screenshot({
-    path: `test-results/mock-menu-settings-authored.png`,
-  });
+  await dialog.screenshot();
   await dialog.getByRole('button', { name: 'HotKey Options' }).click();
   await expect(dialog.getByRole('button', { name: 'Change target lock key' })).toHaveCount(0);
   const saved = () =>
@@ -43,9 +41,7 @@ test(`menu settings use authored frames and commit unrestricted duplicate hotkey
     'true',
   );
   await page.keyboard.press('Semicolon');
-  await dialog.screenshot({
-    path: `test-results/mock-hotkeys-authored.png`,
-  });
+  await dialog.screenshot();
   await dialog.getByRole('button', { name: 'Back to settings' }).click();
   expect((await saved()).h1).toBe('KeyW');
   await dialog.getByRole('button', { name: 'DONE' }).click();
@@ -111,9 +107,7 @@ test(`paused settings retain row identities and gate hotkeys on the shared stage
     expect(await page.locator(selector).evaluate((node) => getComputedStyle(node).zIndex)).toBe(
       depth,
     );
-  await page
-    .locator('#stage')
-    .screenshot({ path: `test-results/mock-pause-settings-authored.png` });
+  await page.locator('#stage').screenshot();
   await dialog.getByRole('button', { name: 'HotKey Options' }).click();
   await advance(1);
   expect(await y('[data-settings-piece="hotkeys:Title_mc"]')).toBe(516.8);

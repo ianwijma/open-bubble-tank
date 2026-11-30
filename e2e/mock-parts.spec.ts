@@ -34,7 +34,6 @@ test(`gun and behavior silhouettes preserve catalog layouts and visible contact`
   const behaviors = proof.samples.filter((s: { id: number }) => s.id >= 6001 && s.id <= 6005);
   expect(behaviors.map((s: { bubbles: number }) => s.bubbles)).toEqual([7, 5, 2, 5, 6]);
   expect(new Set(behaviors.map((s: { hash: number }) => s.hash)).size).toBe(5);
-  await page.locator('#stage canvas').screenshot({ path: `test-results/mock-part-layouts.png` });
   expect(errors).toEqual([]);
 });
 
@@ -90,5 +89,4 @@ test('creator previews distinct guns and behaviors and places their authored ext
     );
   }
   expect(new Set(hashes).size).toBe(3);
-  await page.screenshot({ path: 'test-results/mock-creator-distinct-parts.png' });
 });

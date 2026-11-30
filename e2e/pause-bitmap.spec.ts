@@ -60,7 +60,7 @@ test(`pause captures once, holds through settings and Info, and reverses its bit
   expect(await pixels()).toBe(blurred);
   await page.getByRole('button', { name: 'BACK', exact: true }).click();
   await advance(100);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-pause-bitmap-open.png` });
+  await page.locator('#stage').screenshot();
   await page.getByRole('button', { name: 'PLAY', exact: true }).click();
   await advance(1);
   expect(await pixels()).toBe(blurred); // The next unused history slot is transparent.
@@ -69,7 +69,7 @@ test(`pause captures once, holds through settings and Info, and reverses its bit
   await advance(5);
   await advance(5);
   expect(await pixels()).not.toBe(blurred);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-pause-bitmap-return.png` });
+  await page.locator('#stage').screenshot();
   await advance(1);
   await advance(1);
   await advance(1);

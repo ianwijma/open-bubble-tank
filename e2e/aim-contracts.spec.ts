@@ -22,7 +22,6 @@ test(`aim flags preserve fixed secondaries while Spike uses all seven contact po
     counter: 0,
     target: null,
   });
-  await page.locator('#stage').screenshot({ path: `test-results/mock-aim-contracts.png` });
   expect(errors).toEqual([]);
 });
 test(`ally-health arcs leave the origin and inter-ring connectors transparent`, async ({
@@ -40,6 +39,5 @@ test(`ally-health arcs leave the origin and inter-ring connectors transparent`, 
   for (const ring of proof.rings) expect(ring.ink).toBeGreaterThan(100);
   expect(new Set(proof.rings.map((r: { hash: number }) => r.hash)).size).toBe(3);
   expect(proof.cleared).toBe(0);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-ally-ring-paths.png` });
   expect(errors).toEqual([]);
 });

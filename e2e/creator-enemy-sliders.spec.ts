@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test(`mapped enemy sliders retain their scaling, cursor position and cancellation`, async ({
   page,
-}, testInfo) => {
+}) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('http://127.0.0.1:3102');
@@ -76,8 +76,5 @@ test(`mapped enemy sliders retain their scaling, cursor position and cancellatio
   expect((await values()).enemy.life).toBe(1000);
   await slider.press('Home');
   expect((await values()).enemy.life).toBe(1);
-  await stage.screenshot({
-    path: testInfo.outputPath(`mock-mapped-sliders.png`),
-  });
   expect(errors).toEqual([]);
 });

@@ -60,7 +60,7 @@ test(`edit validation rejects symmetric overspend and distinct behaviors without
   await expect(alert).toContainText('Not enough Gun Points!');
   expect((await readCreatorDesign(page)).parts).toEqual(initial);
   expect((await readCreatorDesign(page)).life).toBe(333);
-  await page.locator('.creator').screenshot({ path: `test-results/mock-editor-overspend.png` });
+  await page.locator('.creator').screenshot();
   await alert.press('Enter');
   await page.getByRole('button', { name: 'Undo', exact: true }).click();
   expect((await readCreatorDesign(page)).parts).toHaveLength(0);

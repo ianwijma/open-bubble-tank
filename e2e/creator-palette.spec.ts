@@ -94,11 +94,10 @@ test(`creator rows preserve row paint, fractional scrolling and capture cleanup`
   await scroll.press('End'); // Even programmatic focus must not move a disabled handle.
   await expect(scroll).toHaveAttribute('aria-valuenow', '0');
   await expect(scroll).toHaveCSS('top', '18px');
-  await creator.screenshot({ path: testInfo.outputPath('disabled-scrollbar.png') });
+  await creator.screenshot();
   await page.getByRole('button', { name: 'Weapons', exact: true }).click();
   await expect(scroll).toHaveAttribute('aria-valuenow', '0');
   await carrier.click();
-  await creator.screenshot({ path: testInfo.outputPath('palette-rows.png') });
   expect(errors).toEqual([]);
 });
 
@@ -124,7 +123,7 @@ test(`locked creator rows retain both alpha factors and clean up their wheel lis
   await expect(name).toHaveCSS('opacity', '0.5');
   await expect(name.locator(':scope > .sr-only')).toHaveText('???');
   await expect(locked.locator('[data-creator-field="cost_txt"] > .sr-only')).toHaveText('?');
-  await page.locator('#stage').screenshot({ path: testInfo.outputPath('locked-palette.png') });
+  await page.locator('#stage').screenshot();
   await port.hover();
   await page.mouse.wheel(0, 100);
   // StrictMode setup must still produce exactly one step for one wheel event.

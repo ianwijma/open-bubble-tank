@@ -29,5 +29,4 @@ test(`effects follow actual parents and retain same-ID objects across reparent`,
     ],
   });
   expect(errors).toEqual([]);
-  await page.locator('#stage').screenshot({ path: testInfo.outputPath('physical-effects.png') });
 });

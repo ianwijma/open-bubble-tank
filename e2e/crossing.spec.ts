@@ -27,13 +27,12 @@ test(`crossing renders both live field populations and retains the destination`,
     for (const actor of snapshot.actors)
       expect(snapshot.renderedTanks).toContainEqual({ x: actor.x, y: actor.y });
   }
-  await page.locator('#stage').screenshot({ path: `test-results/mock-active-crossing.png` });
   expect(errors).toEqual([]);
 });
 
 test(`replaced next wrapper keeps its stage pose and artwork without combat Run`, async ({
   page,
-}, testInfo) => {
+}) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('http://127.0.0.1:3102');
@@ -60,8 +59,5 @@ test(`replaced next wrapper keeps its stage pose and artwork without combat Run`
     ).toBe(true);
     expect(snapshot.bodyPixels).toBeGreaterThan(50);
   }
-  await page
-    .locator('#stage > canvas')
-    .screenshot({ path: testInfo.outputPath('nested-crossing.png') });
   expect(errors).toEqual([]);
 });

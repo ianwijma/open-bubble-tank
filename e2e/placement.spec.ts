@@ -94,7 +94,7 @@ test(`creator uses preview placement, repeated drops, axis snap and cancellation
   await page.keyboard.press('Enter');
   await page.keyboard.press('Escape');
   expect((await snapshot(page)).parts).toHaveLength(5);
-  await page.screenshot({ path: `test-results/mock-creator-placement.png` });
+  await page.screenshot();
   await page.getByRole('button', { name: 'Undo', exact: true }).click();
   expect((await snapshot(page)).parts).toHaveLength(4);
   expect(errors).toEqual([]);

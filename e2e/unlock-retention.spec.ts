@@ -29,7 +29,7 @@ test(`unlocked Radar survives real downgrades through creator and viewer, then r
     .getByRole('dialog', { name: 'Tank saved', exact: true })
     .getByRole('button', { name: 'Return to editing', exact: true })
     .click();
-  await page.locator('#stage').screenshot({ path: `test-results/mock-retained-unlocks.png` });
+  await page.locator('#stage').screenshot();
   const tankCode = encodeFixtureTank({
     ...placed,
     id: 'L-retained-radar',
@@ -70,7 +70,7 @@ test(`unlocked Radar survives real downgrades through creator and viewer, then r
   await expect(
     page.getByRole('button', { name: 'Radar, unlocks at level 3', exact: true }),
   ).toBeDisabled();
-  await page.locator('#stage').screenshot({ path: `test-results/mock-fresh-unlocks.png` });
+  await page.locator('#stage').screenshot();
   await importRadar();
   await expect(
     page.getByRole('status', {

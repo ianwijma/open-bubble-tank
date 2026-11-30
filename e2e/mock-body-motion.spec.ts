@@ -57,5 +57,4 @@ test('creator body previews and placed clusters stay animated', async ({ page })
   }
   const placed = await hash('.creator-workspace canvas');
   await expect.poll(() => hash('.creator-workspace canvas')).not.toBe(placed);
-  await page.screenshot({ path: 'test-results/mock-creator-live-bodies.png' });
 });

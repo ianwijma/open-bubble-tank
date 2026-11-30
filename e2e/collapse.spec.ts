@@ -51,6 +51,5 @@ test(`collapse retains its field pivot, separate layers and isolated knockout co
         Math.abs(sample.actual[channel] - sample.expected[channel]),
         JSON.stringify(sample),
       ).toBeLessThanOrEqual(2);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-collapse.png` });
   expect(errors).toEqual([]);
 });

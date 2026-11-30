@@ -111,7 +111,7 @@ test(`creator load uses the local viewer, animated cards, code view and fresh ed
       .locator('.viewer-select-tank')
       .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('aria-label'))),
   ).toEqual(expected.map((t) => `Load ${t.name}`));
-  await viewer.screenshot({ path: `test-results/mock-tank-viewer.png` });
+  await viewer.screenshot();
   const copy = page.getByRole('button', { name: 'Copy code for AAA Local Tank', exact: true });
   await copy.click();
   await expect(copy).toBeDisabled();
@@ -189,9 +189,7 @@ test(`creator load uses the local viewer, animated cards, code view and fresh ed
   await expect(
     page.getByRole('button', { name: 'Tank equipment details', exact: true }),
   ).toBeVisible();
-  await viewer.screenshot({
-    path: `test-results/mock-tank-viewer-detail.png`,
-  });
+  await viewer.screenshot();
   const statistics = viewer.locator('.viewer-statistics-window');
   await expect(statistics).toHaveAttribute('data-statistics-frame', '0');
   const closedHeight = (await statistics.boundingBox())!.height;
@@ -201,9 +199,7 @@ test(`creator load uses the local viewer, animated cards, code view and fresh ed
   expect(
     Math.abs((await statistics.boundingBox())!.height - closedHeight * (149.4 / 14.65)),
   ).toBeLessThan(0.5);
-  await viewer.screenshot({
-    path: `test-results/mock-tank-viewer-statistics.png`,
-  });
+  await viewer.screenshot();
   const box = (await viewer.boundingBox())!;
   await page.mouse.move(box.x + 10, box.y + 10);
   await expect(statistics).toHaveAttribute('data-statistics-frame', '0');
@@ -224,9 +220,7 @@ test(`creator load uses the local viewer, animated cards, code view and fresh ed
   await page.getByRole('button', { name: `Load ${custom.name}`, exact: true }).click();
   const confirm = page.getByRole('dialog', { name: `Load ${custom.name}?`, exact: true });
   await expect(confirm).toBeVisible();
-  await viewer.screenshot({
-    path: `test-results/mock-tank-viewer-confirm.png`,
-  });
+  await viewer.screenshot();
   await confirm.getByRole('button', { name: 'No', exact: true }).click();
   await expect(confirm).toHaveCount(0);
   await page.getByRole('button', { name: `Load ${custom.name}`, exact: true }).click();

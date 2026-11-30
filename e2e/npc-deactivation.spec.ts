@@ -57,6 +57,5 @@ test(`NPC death contact and boundary exits retain ordered final callbacks and so
   }
   const gallery = page.locator('#stage > canvas');
   await expect.poll(async () => (await gallery.boundingBox())?.height).toBe(675);
-  await gallery.screenshot({ path: testInfo.outputPath('npc-deactivation.png') });
   expect(errors).toEqual([]);
 });

@@ -95,7 +95,7 @@ test(`palette dims unaffordable parts but permits selection and rolls back rejec
   await dropPreview(page, 100, 0);
   await expect(alert).toContainText('Exceeds max complexity.');
   expect((await readCreatorDesign(page)).parts).toHaveLength(100);
-  await page.screenshot({ path: `test-results/mock-palette-complexity.png` });
+  await page.screenshot();
   await expect(page.locator('.creator')).toHaveAttribute('inert', '');
   const alertBox = (await alert.boundingBox())!,
     creatorBox = (await page.locator('.creator').boundingBox())!;

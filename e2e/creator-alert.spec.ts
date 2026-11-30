@@ -21,7 +21,7 @@ test(`creator restores empty-save alert, retained fade and fresh name defaults`,
   await expect(alert).toContainText('You must have at least 1 bubble to save a tank');
   await expect(alert).toHaveAttribute('data-alert-alpha', '1');
   await expect(page.locator('.creator')).toHaveAttribute('inert', '');
-  await page.locator('.creator').screenshot({ path: `test-results/mock-creator-empty-alert.png` });
+  await page.locator('.creator').screenshot();
   // A release anywhere on the alert closes it; it does not select the row behind it.
   const bounds = (await page.locator('.creator').boundingBox())!;
   await page.mouse.click(bounds.x + bounds.width * 0.91, bounds.y + bounds.height * 0.89);
@@ -52,7 +52,7 @@ test(`creator restores empty-save alert, retained fade and fresh name defaults`,
     author = form.getByRole('textbox', { name: 'Author name', exact: true });
   await expect(name).toHaveValue('');
   await expect(author).toHaveValue('Soap Tank');
-  await page.locator('.creator').screenshot({ path: `test-results/mock-creator-fresh-name.png` });
+  await page.locator('.creator').screenshot();
   await name.fill('Fresh Bubble');
   await author.fill('Alternate Author');
   await form.getByRole('button', { name: 'Continue', exact: true }).click();

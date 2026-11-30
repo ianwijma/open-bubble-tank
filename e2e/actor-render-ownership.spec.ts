@@ -13,9 +13,7 @@ test(`renderer follows actual actor objects, parents, order and child presence`,
   await expect(status).toContainText('Ready', { timeout: 60000 });
   const proof = JSON.parse((await status.getAttribute('data-actor-render-ownership'))!);
   writeFileSync(testInfo.outputPath('actor-render-ownership.json'), JSON.stringify(proof, null, 2));
-  await page
-    .locator('#stage > canvas')
-    .screenshot({ path: testInfo.outputPath('actor-render-ownership.png') });
+  await page.locator('#stage > canvas').screenshot();
   expect(proof.panels[0].order).toEqual(['enemy A', 'ally B', 'enemy C', 'display only', 'avatar']);
   expect(proof.panels[1].order).toEqual(['ally B', 'enemy C', 'display only', 'enemy A', 'avatar']);
   expect(proof.panels[2].order).toEqual(proof.panels[1].order);

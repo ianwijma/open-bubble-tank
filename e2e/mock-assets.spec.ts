@@ -42,6 +42,5 @@ test(`bullet sizes, warm weapons and homing shoot-down use visible geometry`, as
     return hash >>> 0;
   });
   expect(hash).toBe(proof.galleryHash);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-mock-assets.png` });
   expect(errors).toEqual([]);
 });

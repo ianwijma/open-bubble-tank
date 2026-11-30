@@ -17,6 +17,5 @@ test(`orbital launch uses live Script width and shared retained status poses`, a
   expect(proof.first.childAge).toBe(1);
   expect(proof.later.childAge).toBe(11);
   expect(proof.later.childFrame).not.toBe(proof.first.childFrame);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-orbital-width.png` });
   expect(errors).toEqual([]);
 });

@@ -25,6 +25,5 @@ test(`seeker mines use rectangle contact and animate through paused simulation`,
     proof.galleryInk.every((ink: number) => ink > 0),
     JSON.stringify(proof),
   ).toBe(true);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-seeker-mines.png` });
   expect(errors).toEqual([]);
 });

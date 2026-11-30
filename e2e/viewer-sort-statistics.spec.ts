@@ -102,7 +102,7 @@ test(`viewer sort and statistics widgets keep their timelines and rollover descr
   await expect(window.locator('[data-creator-field="PrimarySecondary_txt"]')).toContainText(
     'Enemy Weapons:',
   );
-  await stage.screenshot({ path: testInfo.outputPath('viewer-widgets.png') });
+  await stage.screenshot();
   await sort.focus();
   await expect(equipment).toHaveAttribute('aria-expanded', 'false');
   await expect(window).toHaveAttribute('data-statistics-frame', '0');

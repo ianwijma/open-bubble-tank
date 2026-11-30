@@ -71,7 +71,7 @@ test(`secondary help pauses on avatar replacement and persists before closing`, 
   const health = await page.getByLabel('Tank health').textContent();
   await page.waitForTimeout(300);
   await expect(page.getByLabel('Tank health')).toHaveText(health!);
-  await page.screenshot({ path: `test-results/mock-secondary-help.png` });
+  await page.screenshot();
   await help.getByRole('button', { name: 'Close secondary weapon help' }).click();
   await expect(help).toHaveCount(0);
   await page.keyboard.press('KeyP');

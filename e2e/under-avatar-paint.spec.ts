@@ -53,5 +53,4 @@ test('under-avatar paint follows retained poses and releases obsolete projection
     testInfo.outputPath('mock-under-avatar-paint.json'),
     JSON.stringify(proof, null, 2),
   );
-  await page.locator('#stage').screenshot({ path: testInfo.outputPath('mock-under-avatar.png') });
 });

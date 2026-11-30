@@ -28,14 +28,14 @@ test('sound, gesture resume, P/Escape, zoom, guide and centered creator button',
     .boundingBox();
   expect(box!.x).toBeGreaterThan(playBox!.x + playBox!.width);
   expect(libraryBox!.x + libraryBox!.width).toBeLessThan(playBox!.x);
-  await page.screenshot({ path: 'test-results/mock-menu.png' });
+  await page.screenshot();
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await page.getByRole('slider', { name: 'Camera zoom' }).fill('65');
   await expect(page.getByRole('slider', { name: 'Camera zoom' })).toHaveAttribute(
     'aria-valuetext',
     '65%',
   );
-  await page.screenshot({ path: 'test-results/settings-zoom.png' });
+  await page.screenshot();
   await page.getByRole('button', { name: 'DONE' }).click();
   await play(page);
   await expect.poll(async () => (await musicState(page)).length).toBe(2);
@@ -58,7 +58,7 @@ test('sound, gesture resume, P/Escape, zoom, guide and centered creator button',
   await page.mouse.up();
   await page.getByRole('button', { name: 'Enter fullscreen' }).click();
   await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(true);
-  await page.screenshot({ path: 'test-results/mock-fullscreen-zoom.png' });
+  await page.screenshot();
   await page.keyboard.press('KeyP');
   await expect(page.getByRole('dialog', { name: 'Paused', exact: true })).toBeVisible();
   await page.keyboard.press('KeyP');

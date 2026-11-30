@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-test(`creator statistics keep category summaries and enemy offsets`, async ({ page }, testInfo) => {
+test(`creator statistics keep category summaries and enemy offsets`, async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('http://127.0.0.1:3102');
@@ -34,7 +34,7 @@ test(`creator statistics keep category summaries and enemy offsets`, async ({ pa
   await expect(panel.locator(':scope > svg')).toHaveCount(1);
   await page.getByRole('button', { name: 'Use class 6', exact: true }).click();
   await expect(content('speed_txt')).toHaveText('30%');
-  await page.locator('#stage').screenshot({ path: testInfo.outputPath(`mock-avatar-stats.png`) });
+  await page.locator('#stage').screenshot();
   await page.getByRole('button', { name: 'Show enemy statistics', exact: true }).click();
   await expect(content('speed_txt')).toHaveText('');
   await expect(content('Speed_txt')).toHaveText('');
@@ -47,7 +47,7 @@ test(`creator statistics keep category summaries and enemy offsets`, async ({ pa
   await expect(content('secondary_txt')).toHaveText('1 Aggressor, ');
   await expect(field('primary_txt')).toHaveCSS('top', '38px');
   await expect(field('secondary_txt')).toHaveCSS('top', '73px');
-  await page.locator('#stage').screenshot({ path: testInfo.outputPath(`mock-enemy-stats.png`) });
+  await page.locator('#stage').screenshot();
   await expectOrigin();
   await page.getByRole('button', { name: 'Show avatar statistics', exact: true }).click();
   await expect(field('primary_txt')).toHaveCSS('top', '56px');

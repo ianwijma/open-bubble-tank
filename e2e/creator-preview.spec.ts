@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { waitForMainMenu } from './helpers/main-menu';
 test(`selected creator preview keeps its registration and clips full-size artwork`, async ({
   page,
-}, testInfo) => {
+}) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
@@ -74,7 +74,7 @@ test(`selected creator preview keeps its registration and clips full-size artwor
       }),
     )
     .toBe(true);
-  await creator.screenshot({ path: testInfo.outputPath('full-size-preview.png') });
+  await creator.screenshot();
   await page.getByRole('button', { name: 'Body', exact: true }).click();
   await expect(preview).not.toHaveAccessibleName('Drag Seeker Carrier into design');
   await expect(caption.locator(':scope > .sr-only')).toHaveText('Click and Drag Object');

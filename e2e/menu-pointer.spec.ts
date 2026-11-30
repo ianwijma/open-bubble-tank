@@ -56,9 +56,7 @@ test(`menu picks shape contours, dispatches release actions once and retains key
   await expect(settings).toHaveAttribute('data-menu-hovered', 'true');
   await expect(page.locator('.menu-rollover-caption')).toContainText('Settings');
   await advance(5);
-  await stage.screenshot({
-    path: `test-results/mock-menu-pointer-hover.png`,
-  });
+  await stage.screenshot();
   await page.mouse.down();
   await page.mouse.up();
   await expect(stage).toHaveAttribute('data-menu-action-count', '1');

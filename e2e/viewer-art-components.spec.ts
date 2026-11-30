@@ -166,7 +166,7 @@ test(`viewer artwork components retain stage jobs, field transforms and button s
   await page.getByRole('button', { name: 'Toggle done', exact: true }).click();
   await expect(next).toBeDisabled();
   expect(await art()).toBe(disabled);
-  await stage.screenshot({ path: testInfo.outputPath('viewer-components.png') });
+  await stage.screenshot();
   await page.getByRole('button', { name: 'Unmount artwork', exact: true }).click();
   await expect(stage).toHaveAttribute('data-viewer-subscriptions', '0');
   await expect(size).toHaveCount(0);

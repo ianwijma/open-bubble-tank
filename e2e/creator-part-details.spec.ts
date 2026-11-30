@@ -4,7 +4,7 @@ import { exitCreator } from './helpers/creator';
 
 test(`creator part details retain authored text, masked thumbnail and hover lifecycle`, async ({
   page,
-}, testInfo) => {
+}) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/');
@@ -68,9 +68,7 @@ test(`creator part details retain authored text, masked thumbnail and hover life
   await expect(tooltip.locator('[data-details-arrow]')).toHaveCSS('opacity', '0.4');
   const arrow = (await tooltip.locator('[data-details-arrow]').boundingBox())!;
   expect(arrow.y - (await row('Seekers').boundingBox())!.y).toBeCloseTo(0, 1);
-  await creator.screenshot({
-    path: testInfo.outputPath(`mock-part-details.png`),
-  });
+  await creator.screenshot();
   const port = page.getByRole('group', { name: 'Parts palette' });
   await port.hover();
   await page.mouse.wheel(0, 100);

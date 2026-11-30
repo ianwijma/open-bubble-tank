@@ -60,7 +60,7 @@ test(`creator text uses the authored fonts, alignment, line spacing and clipped 
   expect(
     await glyphs.nth(1).evaluate((node) => parseFloat((node as HTMLElement).style.left)),
   ).toBeCloseTo(advance('C'), 3);
-  await page.locator('#stage').screenshot({ path: testInfo.outputPath(`mock-creator-text.png`) });
+  await page.locator('#stage').screenshot();
   // Changing fixture must remove the owned React root and its metadata.
   await page.getByLabel('Fixture').selectOption('hotkey-input');
   await expect(page.getByRole('status')).toContainText('Ready');
@@ -129,6 +129,5 @@ test(`creator device-font text retains paragraphs, color and inline advances`, a
   await expect(primitive).toHaveAttribute('font-family', 'Arial, sans-serif');
   await expect(primitive).toHaveAttribute('font-weight', 'normal');
   await expect(primitive).toHaveAttribute('font-style', 'normal');
-  await page.locator('#stage').screenshot({ path: testInfo.outputPath(`mock-device-text.png`) });
   expect(errors).toEqual([]);
 });

@@ -93,9 +93,7 @@ test(`viewer navigation retains route-specific button state and same-tank refres
   );
   await expect(viewer).toContainText('Tank: 1 out of: 1');
   await expect(next).toBeDisabled();
-  await viewer.screenshot({
-    path: `test-results/mock-viewer-navigation.png`,
-  });
+  await viewer.screenshot();
   await page.getByRole('button', { name: 'Return to small view', exact: true }).click();
   await advance();
   await expect(next).toBeDisabled();

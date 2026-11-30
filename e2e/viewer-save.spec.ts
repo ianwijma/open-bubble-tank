@@ -78,9 +78,7 @@ test(`viewer save keeps its button states, suppresses geometry duplicates and pr
   await expect(copyButton(true)).toHaveAttribute('data-viewer-button-frame', '5');
   await saveButton(enemy.name, true).click();
   await expect(saveButton(enemy.name, true)).toHaveAttribute('data-viewer-button-frame', '4');
-  await viewer.screenshot({
-    path: `test-results/mock-viewer-save-duplicate.png`,
-  });
+  await viewer.screenshot();
 
   const first = { ...enemy, id: 'L10000099', name: 'AAA First Saved', sourceCode: undefined };
   await load(first);
@@ -111,9 +109,7 @@ test(`viewer save keeps its button states, suppresses geometry duplicates and pr
     [first.id, first.name],
     [second.id, second.name],
   ]);
-  await viewer.screenshot({
-    path: `test-results/mock-viewer-save-new.png`,
-  });
+  await viewer.screenshot();
 
   // Save scans the full category profile, even when the visible local queue hides this ID.
   await load({ ...second, id: 'L10000101', life: second.life + 1 });

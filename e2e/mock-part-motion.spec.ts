@@ -17,7 +17,7 @@ test(`all31 referenced parts keep their moving timelines`, async ({ page }) => {
     ).toBeGreaterThan(1);
   }
   for (const ratio of proof.opacity) expect(ratio).toBeCloseTo(0.5, 1);
-  await page.locator('#stage canvas').screenshot({ path: `test-results/mock-part-motion.png` });
+  await page.locator('#stage canvas').screenshot();
   const png = await page
     .locator('#stage canvas')
     .evaluate((c) => (c as HTMLCanvasElement).toDataURL('image/png'));

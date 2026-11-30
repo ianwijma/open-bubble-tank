@@ -37,6 +37,5 @@ test(`projectile contact uses the current alpha point before movement and preser
     angle: before.angle,
     velocity: { x: 10, y: 0 },
   });
-  await page.locator('#stage').screenshot({ path: `test-results/mock-projectile-order.png` });
   expect(errors).toEqual([]);
 });

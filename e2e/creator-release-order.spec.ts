@@ -130,9 +130,6 @@ for (const dpr of [1, 2])
           );
           await expect(page.getByText('Selected parts (2)', { exact: true })).toBeVisible();
           expect(numericParts(await savedParts(page))).toEqual(numericParts(expected));
-          await page.screenshot({
-            path: `test-results/mock-marquee-${control}-${outside ? 'outside' : 'inside'}-DPR${dpr}.png`,
-          });
           expect(errors).toEqual([]);
         });
     test(`target mouse-up, stage release, layering click and palette rebind keep the recorded order`, async ({

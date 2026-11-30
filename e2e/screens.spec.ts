@@ -73,7 +73,7 @@ test(`tank information shows class attributes and returns to a frozen pause`, as
       { timeout: 15000 },
     )
     .toBeLessThan(0.05);
-  await page.screenshot({ path: `test-results/mock-tank-information.png` });
+  await page.screenshot();
   await dialog.getByRole('button', { name: 'BACK', exact: true }).click();
   await expect(dialog).toHaveCount(0);
   await expect(page.getByRole('dialog', { name: 'Paused', exact: true })).toBeVisible();
@@ -113,7 +113,7 @@ test(`win screen fades in its controls and omits the parts-pack promotion`, asyn
   const resume = dialog.getByRole('button', { name: 'Continue Your Game', exact: true });
   await expect(resume).toBeEnabled();
   await resume.hover();
-  await page.screenshot({ path: `test-results/mock-win-screen.png` });
+  await page.screenshot();
   await resume.click();
   await expect(page.getByRole('status')).toHaveAttribute('data-win-action', 'continue');
   await expect(dialog).toHaveCount(0);

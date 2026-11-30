@@ -13,7 +13,7 @@ test(`viewer tank layers keep independent poses, scale and clean up`, async ({
   const stage = page.locator('#stage');
   const proof = JSON.parse((await stage.getAttribute('data-viewer-tank-artwork'))!);
   writeFileSync(testInfo.outputPath('artwork.json'), JSON.stringify(proof, null, 2));
-  await stage.screenshot({ path: testInfo.outputPath('artwork.png') });
+  await stage.screenshot();
   expect(proof.first.ink).toBeGreaterThan(0);
   expect(proof.animated.hash).not.toBe(proof.first.hash);
   expect(proof.second).toEqual(proof.first);

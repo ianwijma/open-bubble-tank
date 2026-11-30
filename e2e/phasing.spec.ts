@@ -30,6 +30,5 @@ test(`Phasing paint follows its private fixed-point clock through reset and paus
   expect(proof.samples[4].ink).toBeLessThan(proof.samples[0].ink);
   expect(proof.samples[5].ink).toBe(proof.samples[4].ink);
   expect(proof.paused).toEqual(proof.before);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-phasing-clock.png` });
   expect(errors).toEqual([]);
 });

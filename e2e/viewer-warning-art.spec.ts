@@ -54,8 +54,5 @@ test(`viewer caution artwork preserves its hollow triangle and separate dark mar
   expect(proof.mark[3]).toBeGreaterThan(90);
   expect(proof.dot[3]).toBeGreaterThan(90);
   await expect(warning.locator('path[fill-rule="evenodd"]')).toHaveCount(1);
-  await warning.screenshot({
-    path: `test-results/mock-viewer-warning.png`,
-  });
   expect(errors).toEqual([]);
 });

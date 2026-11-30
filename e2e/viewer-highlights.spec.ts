@@ -80,9 +80,7 @@ test(`whole-card frame hover paints preview glow and locked-design warning`, asy
   await advance(20);
   expect(Number(await warning.getAttribute('data-caution-alpha'))).toBe(240 / 256);
   await expect(warning.locator('path[fill-rule="evenodd"]')).toHaveCount(1);
-  await viewer.screenshot({
-    path: `test-results/mock-viewer-highlights.png`,
-  });
+  await viewer.screenshot();
   await page.mouse.move(0, 0);
   await advance(1);
   expect(Number(await warning.getAttribute('data-caution-alpha'))).toBe(214 / 256);

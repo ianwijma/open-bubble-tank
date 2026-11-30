@@ -73,7 +73,7 @@ test(`authored save dialog preserves names, exports the tank code and isolates u
   await dialog.getByRole('button', { name: 'Copy tank code', exact: true }).click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(code);
   await expect(dialog.getByRole('status')).toHaveText('Tank code copied.');
-  await dialog.screenshot({ path: testInfo.outputPath('saved-code.png') });
+  await dialog.screenshot();
   await page.evaluate(() =>
     Object.defineProperty(navigator.clipboard, 'writeText', {
       configurable: true,

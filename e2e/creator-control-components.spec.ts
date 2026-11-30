@@ -101,8 +101,5 @@ test(`creator controls retain button state, hold boundaries and slider handle ge
   await expect(stage).toHaveAttribute('data-slider-ends', '3');
   await page.mouse.up();
   await expect(stage).toHaveAttribute('data-slider-ends', '3');
-  await stage.screenshot({
-    path: `test-results/mock-creator-control-components.png`,
-  });
   expect(errors).toEqual([]);
 });

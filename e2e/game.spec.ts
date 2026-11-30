@@ -11,7 +11,7 @@ test('smoke path: menu, local enemy creator, settings, exploration and pause', a
   await page.getByRole('button', { name: 'Enemy tank creator' }).click();
   await page.getByRole('button', { name: 'Place Small Bubble', exact: true }).click();
   await dropPreview(page, 5, -10);
-  await page.screenshot({ path: 'test-results/mock-creator.png' });
+  await page.screenshot();
   await saveCreator(page, { name: 'Test Minnow' });
   await waitForMainMenu(page);
   await page.getByRole('button', { name: 'My tanks', exact: true }).click();
@@ -23,7 +23,7 @@ test('smoke path: menu, local enemy creator, settings, exploration and pause', a
     .getByRole('radio', { name: 'Off', exact: true })
     .check();
   await page.getByRole('radio', { name: '35 FPS' }).check();
-  await page.screenshot({ path: 'test-results/mock-settings.png' });
+  await page.screenshot();
   await page.getByRole('button', { name: 'DONE' }).click();
   await page.getByRole('button', { name: 'Play', exact: true }).click();
   await page
@@ -32,13 +32,13 @@ test('smoke path: menu, local enemy creator, settings, exploration and pause', a
     .click();
   await expect(page.locator('.game-canvas canvas')).toBeVisible();
   await page.locator('.game-canvas').focus();
-  await page.screenshot({ path: 'test-results/mock-tutorial.png' });
+  await page.screenshot();
   await page.keyboard.down('KeyD');
   await page.waitForTimeout(4000);
   await page.keyboard.up('KeyD');
   await page.getByRole('button', { name: 'Pause game' }).click();
   await expect(page.getByRole('dialog', { name: 'Paused', exact: true })).toBeVisible();
-  await page.screenshot({ path: 'test-results/mock-paused.png' });
+  await page.screenshot();
   await page.getByRole('button', { name: 'PLAY', exact: true }).click();
   await page.keyboard.press('KeyP');
   await expect(page.getByRole('dialog', { name: 'Paused', exact: true })).toBeVisible();
@@ -57,7 +57,7 @@ test('smoke path: menu, local enemy creator, settings, exploration and pause', a
 test('small viewport keeps the complete stage inside the page', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
-  await page.screenshot({ path: 'test-results/mobile-gate.png' });
+  await page.screenshot();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
   await page.getByRole('button', { name: 'Play' }).click();
   await expect(page.getByRole('button', { name: 'Play', exact: true })).toBeVisible();

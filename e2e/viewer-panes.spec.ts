@@ -30,7 +30,7 @@ test(`viewer reparents the selected preview and retains fading card/detail lifet
     'data-viewer-alpha',
     '0.796875',
   );
-  await page.locator('#stage').screenshot({ path: `test-results/mock-viewer-crossfade.png` });
+  await page.locator('#stage').screenshot();
   await advance(5);
   await expect(cards).toHaveCount(2);
   await advance(1);

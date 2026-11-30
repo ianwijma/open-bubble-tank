@@ -17,6 +17,5 @@ test(`mounted guns retain separate targets and fire the preceding aim on ally-co
   expect(proof.snapshots[0].angles[1]).toBeCloseTo((Math.atan2(-90, 260) * 180) / Math.PI);
   expect(proof.snapshots[1].shotAngles).toEqual(proof.snapshots[0].angles);
   expect(proof.snapshots[2].angles[0]).toBeCloseTo((Math.atan2(-70, 260) * 180) / Math.PI);
-  await page.locator('#stage').screenshot({ path: `test-results/mock-weapon-targets.png` });
   expect(errors).toEqual([]);
 });
