@@ -1,21 +1,21 @@
 # Soap Tank: plan
 
-**Status: plan. Little of it is implemented yet.** Written 2026-11-13 from planning discussions with the maintainer, revised after two reviews, rewritten 2026-11-16 with the maintainer's decisions of that day applied, and brought up to date with the repository on 2026-11-17. No game code was run for this plan. Counts come from reading the source and data files, except the numbers of tests run, which come from test runs; code references may drift.
+**Status: plan. Little of it is implemented yet.** It records the maintainer's decisions. No game code was run for this plan. Counts come from reading the source and data files, except the numbers of tests run, which come from test runs; code references may drift.
 
 ## 1. What Soap Tank is
 
-Soap Tank is a browser arena shooter in which every tank is built from bubbles. It grows out of a faithful recreation of an older Flash game ("classic"), which reproduced that game as it was: a fixed 550×450 stage, desktop keyboard and mouse, and the original rules. Soap Tank keeps the engine and changes whatever makes the game better to play today.
+Soap Tank is a browser arena shooter in which every tank is built from bubbles. It started as a recreation of an older Flash game, and its engine and much of its content still come from that game (`NOTICE.md`). Today it runs on a fixed 550×450 stage with desktop keyboard and mouse. Soap Tank changes whatever makes the game better to play.
 
 Goals, in priority order:
 
 1. The game fills the screen and stays sharp at any size.
 2. It plays well on a phone.
 3. A community forms around it: people build tanks, share them, and fight each other's designs.
-4. Gameplay is improved where the original is awkward. Soap Tank is not bound to reproduce classic.
+4. Gameplay is improved wherever it is awkward. No rule is fixed.
 
-Soap Tank uses its own artwork and sound and never reads the original game file. It is free to break with classic: saves and tank codes do not carry over. It lives in its own repository, `soaptank`, and at its own address, `soaptank.net` (section 3).
+Soap Tank uses its own artwork and sound and never reads another game's files. It does not have to stay compatible with today's saves and tank codes. It lives in its own repository, `soaptank`, and at its own address, `soaptank.net` (section 3).
 
-Out of scope: payments of any kind. The workshop is a free gallery. Original artwork belongs to the original's makers and is never bundled, uploaded or hosted (see `NOTICE.md`).
+Out of scope: payments of any kind. The workshop is a free gallery. Artwork the project does not own is never bundled, uploaded or hosted (see `NOTICE.md`).
 
 ## 2. Decisions
 
@@ -25,23 +25,22 @@ Each entry is marked **decided** (the maintainer confirmed it), **proposed** (re
 
 | Topic | Decision | State |
 | --- | --- | --- |
-| Relation to classic | Classic is a separate project and is not developed here. Soap Tank lives in its own repository (section 3). | Decided |
 | Name | **Soap Tank**, two words, wherever people read it. `soaptank`, one word, wherever a space is not allowed. | Decided |
-| Where Soap Tank lives | `soaptank.net`. What stays at the game's earlier address is decided later. | Decided |
+| Where Soap Tank lives | `soaptank.net`. | Decided |
 | Repository | `soaptank` on the maintainer's personal GitHub account, open source. | Decided |
 | License | `AGPL-3.0-only` for the repository's code, game and backend alike. Chosen so that a hosted copy with changes must publish them. The license cannot cover content kept from the original game, so that content is named in `NOTICE.md` and `README.md` as excluded (section 3). | Decided |
 | Contributor agreement | Outside contributors accept a contributor license agreement once, on their first pull request. They keep ownership of their code and may use it as they like. The maintainer receives a broad, permanent license to it, including the right to publish it under other terms. No copyright is transferred. The text comes from an established template, not written from scratch. | Decided |
 | Contributor agreement bot | CLA Assistant (`cla-assistant.io`): free, open source and maintained as of 2026-11-16. It keeps the signatures on its own service, so the list is exported from time to time. It shows the agreement from a GitHub Gist, so the agreement file in the repository and the Gist must hold the same text. It is active before the repository goes public (section 3). | Decided |
 | itch.io | A project called Soap Tank under the identifier `soaptank`, for a later desktop or embedded web release. | Decided |
 | npm | No package name is reserved. It only matters if a library is published. | Decided |
-| Trademark | None is registered, and the trademark registers are not searched. Soap Tank was named without a search (decided 2026-11-16). | Decided |
-| When Soap Tank work starts | After the repository meets the requirements in section 3, on a date the maintainer chooses. Classic is wrapped up and is not part of this plan. | Decided |
-| Compatibility with classic | None required. Saves do not carry over, and Soap Tank has its own tank code. | Decided |
+| Trademark | None is registered, and the trademark registers are not searched. Soap Tank was named without a search. | Decided |
+| When Soap Tank work starts | After the repository meets the requirements in section 3, on a date the maintainer chooses. | Decided |
+| Compatibility with today's saves and codes | None required. Today's saves do not carry over, and Soap Tank gets its own tank code (workstream D). | Decided |
 | Test safety net | Before Soap Tank changes the game, tests pin what it does today, both in the rules and in the browser. | Decided |
 | Code modernization phase | After the safety net, the code is restructured so it can take the Soap Tank changes. Nothing the player can see changes in this phase, and the tests prove it. | Decided |
-| Rebrand | Soap Tank has its own name, documents and branding images, and no original-file reader or import tools (section 3). The artwork overhaul comes before the public launch. | Decided |
-| What is kept from the original | The built-in tank designs, waves, part names, texts, and menu and editor layouts taken from the original stay, and so do the rules rebuilt from the original's code. The maintainer accepts the remaining risk. | Decided |
-| Game data | The JSON files in `src/game/data` are hand-maintained source, edited directly and guarded by the tests (decided 2026-11-16). | Decided |
+| Name and branding | Soap Tank has its own name, documents and branding images (section 3). The artwork overhaul comes before the public launch. | Decided |
+| What is kept from the original | The built-in tank designs, waves, part names, texts, and menu and editor layouts taken from the original game stay, and so do the rules rebuilt from its code (section 3). The maintainer accepts the risk of keeping this content. | Decided |
+| Game data | The JSON files in `src/game/data` are hand-maintained source, edited directly and guarded by the tests. | Decided |
 | Frontend hosting | Vercel. | Decided |
 | Backend hosting | A small rented VPS, built so it can move to another host later. Not Vercel (cost). | Decided |
 | Phones | Must run well on a mid-range phone. The maintainer's high-end iPhone is the main test device. | Decided |
@@ -51,17 +50,17 @@ Each entry is marked **decided** (the maintainer confirmed it), **proposed** (re
 | Topic | Decision | State |
 | --- | --- | --- |
 | Artwork | Soap Tank uses its own artwork everywhere. The current stand-in artwork stays until the artwork overhaul, before the public launch. | Decided |
-| Original game file | Never read, for anything, music included (decided 2026-11-16). The game has no reader for it. Classic remains the place for the original look and sound. | Decided |
-| Music | Soap Tank gets its own music (decided 2026-11-16). Until it exists, the game plays the placeholder tones it already has. | Decided |
+| Files from other games | Never read, for anything, music included. | Decided |
+| Music | Soap Tank gets its own music. Until it exists, the game plays the placeholder tones it already has. | Decided |
 | Artwork in tests | Tests use Soap Tank's own artwork only. | Decided |
 | Screen | The game fills the window and shows more of the field. No letterboxed box. | Decided |
 | Order | Widescreen before mobile, because phones are wide and need the same view and HUD anchoring. | Decided |
 | Frame rate | The picture is drawn at the screen's refresh rate by default, with a setting to limit it higher or lower. | Decided |
-| Game speed | The rules always advance at the same speed, whatever the frame rate. Classic's 35, 65 and 90 speed options are removed. | Decided |
-| Pause, upgrade and win screens | Panels over the live game view, dimmed behind them, in place of classic's frozen 550×450 picture. | Decided |
+| Game speed | The rules always advance at the same speed, whatever the frame rate. The 35, 65 and 90 speed options are removed. | Decided |
+| Pause, upgrade and win screens | Panels over the live game view, dimmed behind them, in place of today's frozen 550×450 picture. | Decided |
 | Mobile controls | Twin-stick: one side of the screen moves, the other aims. | Decided |
-| Tank facing | The classic rule stays: small tanks face the aim, large tanks turn with their movement. The aim (mouse or aim stick) points the turrets. Turning the hull toward the aim was considered and dropped. | Decided |
-| Diagonal speed | One top speed in every direction, for keys and sticks alike. Keyboard diagonals become slightly slower than in classic. | Decided |
+| Tank facing | Today's rule stays: small tanks face the aim, large tanks turn with their movement. The aim (mouse or aim stick) points the turrets. Turning the hull toward the aim was considered and dropped. | Decided |
+| Diagonal speed | One top speed in every direction, for keys and sticks alike. Keyboard diagonals become slightly slower than today. | Decided |
 | Key bindings | Every action can be rebound, including to mouse buttons. Secondary fire stays on Space by default. | Decided |
 | Aim assist | Touch and gamepad only, with an off switch. | Decided |
 
@@ -81,10 +80,10 @@ Each entry is marked **decided** (the maintainer confirmed it), **proposed** (re
 | Built-in tanks | Recalculated with the same formulas as every other tank. | Decided |
 | Boss stats | Hand-set, for the game's own bosses only. | Decided |
 | Stats in the editor | The editor shows the calculated stats live while building. | Decided |
-| Unlocks in a run | The run's level decides what is available: each level-up unlocks the next tier and more weapons. Tiers 1 to 6 open as in classic. Tiers 7 and 8 open only after the player has beaten the first boss; unlocking them by filling the tier 6 growth bar was considered instead. A small tank may carry a weapon unlocked at a high level. | Decided |
+| Unlocks in a run | The run's level decides what is available: each level-up unlocks the next tier and more weapons. Tiers 1 to 6 open as they do today. Tiers 7 and 8 open only after the player has beaten the first boss; unlocking them by filling the tier 6 growth bar was considered instead. A small tank may carry a weapon unlocked at a high level. | Decided |
 | Run start | Every run starts as the basic tank and works up. Quick play is a one-click start of such a run. | Decided |
 | Upgrade choices | On an upgrade the player chooses from all tanks they can use at that level, including workshop tanks. The upgrade screen is rebuilt to show many tanks. | Decided |
-| Upgrade protection | The new tank starts with full health, which ends classic's near-empty bar after an upgrade. A separate temporary buffer was considered and dropped. The intent is that a fresh tank survives several hits. Whether it does depends on the health formulas and the enemies' weapons, which are tuned later; no guarantee is designed now (workstream K). | Decided |
+| Upgrade protection | The new tank starts with full health, which ends today's near-empty bar after an upgrade. A separate temporary buffer was considered and dropped. The intent is that a fresh tank survives several hits. Whether it does depends on the health formulas and the enemies' weapons, which are tuned later; no guarantee is designed now (workstream K). | Decided |
 | More tiers | Two more, 7 and 8, for very large tanks with larger weapons. Balance is worked out during implementation. | Decided |
 | Endgame | Several bosses and several kinds of special field, such as a wave arena found far from the center. Details are designed later. | Decided |
 | Save and resume | Required. Quitting must not force a restart. | Decided |
@@ -116,7 +115,7 @@ Each entry is marked **decided** (the maintainer confirmed it), **proposed** (re
 | Removal | Only by a moderator, after confirming a report. Nothing is ever erased: a removed tank is hidden from everyone and the owner can restore it. A removed tank also leaves every pack. | Decided |
 | Moderators | One owner account, the maintainer's, appoints and removes moderators and can undo anything a moderator did. | Decided |
 | Account deletion | Supported. The account's personal details are erased and its tanks stay, shown under "deleted user". | Decided |
-| Library | Two kinds of entry. A subscribed workshop tank follows its latest version and cannot be edited. A copy is the player's own tank, editable, with no link back to the original. | Decided |
+| Library | Two kinds of entry. A subscribed workshop tank follows its latest version and cannot be edited. A copy is the player's own tank, editable, with no link back to the tank it was copied from. | Decided |
 | Copies | Copying someone's tank, changing it and publishing it as your own is allowed. Exact copies are not refused. | Decided |
 | Tanks during a run | A run keeps the versions it started with. Nothing changes mid-run. | Decided |
 | Tank code | Deterministic: the same build always produces the same code. Two kinds: a full code holding the whole tank, and a workshop reference pointing to a published tank. A full code is text to copy and paste, never part of a link. | Decided |
@@ -125,9 +124,9 @@ Each entry is marked **decided** (the maintainer confirmed it), **proposed** (re
 | Weekly pack schedule | Built automatically every Friday at 06:00 UTC. Past weeks stay playable, and the current week is advertised in the game. | Decided |
 | Packs and stat changes | Old packs play with the current stat formulas. | Decided |
 
-## 3. Name, license and what comes from the original
+## 3. Name, license and kept content
 
-Decided 2026-11-15. Soap Tank has its own name, repository and address. The repository starts from a single commit and carries no earlier history.
+Soap Tank has its own name, repository and address.
 
 ### Name and places
 
@@ -143,11 +142,9 @@ All rows are decided.
 | Discord server | Soap Tank |
 | Repository | `soaptank` on the maintainer's personal GitHub account |
 | itch.io | Project "Soap Tank", identifier `soaptank` |
-| License | `AGPL-3.0-only` for the code; kept original content is named as excluded |
+| License | `AGPL-3.0-only` for the code; `NOTICE.md` lists the content it does not cover |
 
-The name is a nod to the original without using its name. In prose the name is always two words, never joined.
-
-**Saves.** Soap Tank does not read classic saves. It stores its data under its own name and lives at its own address, so the two never touch.
+In prose the name is always two words, never joined.
 
 ### Store text
 
@@ -159,33 +156,18 @@ For itch.io and the Discord server. itch.io allows 120 characters for the short 
 - **Longer description** (proposed): "Soap Tank is a free, open-source arena shooter where every tank is built from bubbles. Pop enemies, collect what they drop, and grow into something bigger. Design your own tanks in the editor, share them in the workshop, and fight the community's creations. Plays in the browser, on desktop and phone." This describes the finished game. Until the workshop and phone support exist, cut those sentences or mark the game as in development.
 - **Genre.** A top-down arena shooter: a twin-stick shooter with a tank builder. On itch.io: Shooter. Proposed tags: `twin-stick-shooter`, `top-down-shooter`, `arena-shooter`, `tanks`, `level-editor`, `open-source`. Not called a roguelite, because runs are saved and resumed.
 
-### How the repository stands
-
-The maintainer chose the lightest of three levels: the name and the documents. The content and the engine stay; the original-file reader and the import tools do not. All rows are decided.
-
-| Item | How it is |
-| --- | --- |
-| Mentions of the original game | `NOTICE.md` and the exclusion note in `README.md` refer to it without naming it or its makers. Its name remains only in kept part texts. |
-| Identifiers | The environment variable prefix, the profile storage key and the package name use `soaptank` (table above). |
-| Code comments | Each rule is explained in plain terms. Comments do not cite the original's decompiled code. |
-| Branding images | The two icon files in `assets/branding/` and `src/app/icon.svg` are the project's own artwork. New artwork comes with the artwork overhaul. |
-| The original game file | Soap Tank has no reader for it and never reads it, music included (decided 2026-11-16). |
-| Game data | The data in `src/game/data` is hand-maintained source, edited directly and guarded by the tests. No tool imports it from the original. |
-| Test infrastructure in `tools/` | `tools/fixtures/`, `tools/visual-fixtures.ts` and `tools/playthrough/`. |
-| Credit to the original | In `NOTICE.md` and `README.md` only, to "its original creators", who are not named. The game has no credits screen or series menu. |
-
 ### What was kept from the original
 
 | Item | Why it stays |
 | --- | --- |
-| Built-in tank designs, waves, part names and texts | The game is not playable without them. The built-in tanks stay as they are, stored stats included, except that 72 of the 75 show "Unknown author" as their author (Tester, Tester Tiny and Rockets keep "Jason"); converting them to the new format (workstream D) and recalculating their stats (workstream K) come later. The boss keeps hand-set stats. |
-| Imported display data in `src/game/data` | The stand-in artwork and the screens are drawn from it: timelines, layouts, geometry and effect clips. Decompiled class names and source-file hashes are left out wherever no code reads them. |
+| Built-in tank designs, waves, part names and texts | The game is not playable without them. The built-in tanks stay as they are, stored stats included, except that all 75 show "Unknown author" as their author; converting them to the new format (workstream D) and recalculating their stats (workstream K) come later. The boss keeps hand-set stats. |
+| Display data in `src/game/data` | The stand-in artwork and the screens are drawn from it: timelines, layouts, geometry and effect clips. |
 | Menu and editor layouts | Kept for now. They are replaced when those screens are rebuilt (workstreams A and E). |
 | Rules rebuilt from the original's code | They are the engine. The code modernization in section 5 restructures them. |
 
-**A known risk.** A new name and a clean history remove the branding, but the kept rows are content and rules that come from the original game. `NOTICE.md` credits them to their creators, without naming those creators, and lists them as excluded from the license. The maintainer accepts this risk for now. No legal review has been done.
+**A known risk.** The rows above are content and rules that come from the original game, not the project's own work. `NOTICE.md` credits them to that game's creators, without naming them, and lists them as excluded from the license; the game itself has no credits screen. The maintainer accepts this risk for now. No legal review has been done.
 
-**License scope.** `AGPL-3.0-only` covers the code the maintainer and contributors wrote. It cannot grant rights to the kept content from the original game, or to third-party material. The `LICENSE` file is the unmodified license text, which may not be changed. `NOTICE.md` and `README.md` name the excluded content and the third-party licenses. The contributor agreement covers only what a contributor has the right to license. The license does not protect the name.
+**License scope.** `AGPL-3.0-only` covers the code the maintainer and contributors wrote, including the code that implements the kept rules. It cannot grant rights to the original game's rules and content as such, or to third-party material. The `LICENSE` file is the unmodified license text, which may not be changed. `NOTICE.md` and `README.md` name the excluded content and the third-party licenses. The contributor agreement covers only what a contributor has the right to license. The license does not protect the name.
 
 ### License, contributor agreement and publication
 
@@ -197,12 +179,12 @@ All rows are decided.
 | Contributor agreement | The contributor license agreement is part of the repository's first commit, with a short explanation in `README.md` of why it exists. Its template is chosen before that commit (section 9). Neither the agreement nor the explanation is in yet. |
 | CLA Assistant | Collects each contributor's acceptance and is active before the repository goes public. It shows the agreement from a GitHub Gist, so the committed file and the Gist hold the same text. |
 | Default branch | Matches the CI trigger in `.github/workflows/ci.yml`. |
-| Going public | The repository goes public only when all of these hold: a case-insensitive search for the names of the original game and its makers finds them only in the kept data files in `src/game/data`; format, `bun run check` and the full browser suite (`bun run test:e2e`, which includes the bot playthrough) pass on the published commit; and CLA Assistant is active. |
+| Going public | The repository goes public only when all of these hold: format, `bun run check` and the full browser suite (`bun run test:e2e`, which includes the bot playthrough) pass on the published commit; and CLA Assistant is active. |
 
 ### How the tests guard the engine
 
 - **Browser tests.** Each browser test runs once, on Soap Tank's own stand-in artwork.
-- **Rule tests.** They read the data in `src/game/data`. None reads data from outside the repository; `tank-code.test.ts` and `roster-identity.test.ts` check the built-in tanks' codes against the designs stored beside them.
+- **Rule tests.** They read the data in `src/game/data`; `tank-code.test.ts` and `roster-identity.test.ts` check the built-in tanks' codes against the designs stored beside them.
 - **Music.** No test covers own music, which does not exist yet. `e2e/feedback.spec.ts` checks that the placeholder tones play.
 - **The whole game.** The stand-in tests and the bot playthrough. Recorded runs (section 5, phase 3) do not exist yet.
 
@@ -210,7 +192,7 @@ All rows are decided.
 
 ### One app frame
 
-Classic is a single screen-state machine inside `GameShell`. Soap Tank keeps everything inside one game frame that is loaded once and stays loaded. The frame holds the drawing surface, loaded art, audio, the profile and the tank being worked on. The game, the editor, the test arena and the workshop are areas shown inside that frame.
+Today the game is a single screen-state machine inside `GameShell`. Soap Tank keeps everything inside one game frame that is loaded once and stays loaded. The frame holds the drawing surface, loaded art, audio, the profile and the tank being worked on. The game, the editor, the test arena and the workshop are areas shown inside that frame.
 
 Switching between areas never reloads the game. Going from the editor to the arena and back, or from a workshop tank into a run, swaps what the frame shows and nothing else.
 
@@ -252,7 +234,7 @@ What the editor does with each:
 
 The arena drives the named tank. A second value, `enemy=`, names the opponent, which is how "fight it" on a tank page works. Under the role rule (workstream G), `tank=` names a player-role tank and `enemy=` an enemy-role tank.
 
-**No tank codes in addresses.** A link names a tank by its id and never carries the code itself. The code of a large tank is too long for an address: among today's built-in tanks the median classic code is about 1,400 characters and the largest about 32,000, and browsers, servers and chat apps cut off or reject addresses far shorter than that. A tank therefore needs an id before it can be linked, and it gets one by being published.
+**No tank codes in addresses.** A link names a tank by its id and never carries the code itself. The code of a large tank is too long for an address: among today's built-in tanks the median code is about 1,400 characters and the largest about 32,000, and browsers, servers and chat apps cut off or reject addresses far shorter than that. A tank therefore needs an id before it can be linked, and it gets one by being published.
 
 **Enter tank code.** A code comes into the game through a window, not through an address.
 
@@ -278,11 +260,9 @@ The arena drives the named tank. A second value, `enemy=`, names the opponent, w
 - **Tank that is not published.** It exists only in the player's library and has no id, so there is no link to give. The share button offers the tank's code to copy instead, and says that anyone who enters the code gets a copy of the tank. This is not publishing: the tank does not appear in the workshop and gathers no uses. To share it as a link, the player publishes it.
 - **From the arena** the link opens the arena with the same tank, and the same opponent if one was chosen. This works for published tanks. For a tank that is not published, the other player enters its code in the arena.
 
-### Starting without the original file
+### Starting the game
 
-Soap Tank opens straight into the game with its own artwork. There is no file to pick first, which matters most on phones. Classic started every page load at a screen asking for the original game file.
-
-Soap Tank does not read that file at all, music included (decided 2026-11-16). There is no add-on for it in the settings.
+Today the page opens on a short start screen with the Soap Tank wordmark and a Play button. Pressing Play draws the stand-in artwork, with a progress display, and then shows the menu. Nothing has to be picked or uploaded first, which matters most on phones.
 
 ### Frontend
 
@@ -342,7 +322,7 @@ Declarations are counted from the source on 2026-11-17. The numbers of tests run
    - **Shared random numbers.** The background particles draw from the same random-number generator as the rules (`src/components/game-shell.tsx`), so a visual effect changes which enemies appear.
    - **Rules that read the artwork.** In the browser, hits, tank widths, shield sizes and shot outlines come from the loaded artwork through six hooks (`src/components/game-viewport.tsx`), and hit tests also take the zoom setting. Without a browser the engine falls back to rough approximations, so it plays a slightly different game.
    - **Real time and side commands.** Some timers advance on real elapsed time, and choices such as an upgrade pick are sent outside the per-step input record.
-3. **Many tests pin the classic presentation.** About 30 of the 111 browser test files refer to the 550×450 stage or the original-size switch (a text count), and Soap Tank replaces those screens on purpose. A failing test must say clearly whether something broke or something was meant to change.
+3. **Many tests pin the current presentation.** About 30 of the 111 browser test files refer to the 550×450 stage or the actual-size switch (a text count), and Soap Tank replaces those screens on purpose. A failing test must say clearly whether something broke or something was meant to change.
 4. **Nothing covers what Soap Tank adds:** other window shapes, touch, gamepad, save and restore, the new tank code, the backend.
 5. **Coverage is unknown.** Nobody has measured which engine code no test reaches.
 
@@ -355,7 +335,7 @@ Declarations are counted from the source on 2026-11-17. The numbers of tests run
   - Build a tank in the editor, save it and load it.
   - Change settings and key bindings, reload the page and find them kept.
   - Journeys reach the page through shared helpers. When Soap Tank replaces a screen, the helpers change and the journey stays.
-- **Sort the tests.** Mark each test file as **engine** (rules that Soap Tank keeps) or **classic presentation** (exact layouts, pixel comparisons, the 550×450 stage). The mark decides what a failure means later.
+- **Sort the tests.** Mark each test file as **engine** (rules that Soap Tank keeps) or **presentation** (exact layouts, pixel comparisons, the 550×450 stage). The mark decides what a failure means later.
 - **CI.** Add the journeys to the pull-request run.
 - **The bot playthrough stays** as the only whole-run check until recorded runs exist.
 
@@ -398,10 +378,10 @@ The code is restructured so each workstream has a place to attach. Each item kee
 
 **Rules for this phase.**
 
-- **Every test stays green, including the classic presentation tests.** Nothing visible changes, so nothing should fail.
+- **Every test stays green, including the presentation tests.** Nothing visible changes, so nothing should fail.
 - **No recorded run is re-recorded.** A change that needs a re-record alters behavior. It is taken out and handled as a Soap Tank change later.
 - **Bugs found are written down, not fixed in passing.** A fix changes behavior and gets its own change.
-- **Code that Soap Tank replaces is left alone.** The classic editor and tank viewer screens (`tank-creator.tsx`, `tank-viewer.tsx`, about 2,000 lines together) are replaced in workstream E. Their engine-side rules (placement, selection, validation) are kept and covered.
+- **Code that Soap Tank replaces is left alone.** The current editor and tank viewer screens (`tank-creator.tsx`, `tank-viewer.tsx`, about 2,000 lines together) are replaced in workstream E. Their engine-side rules (placement, selection, validation) are kept and covered.
 - **Scope is the table above.** Restructuring for its own sake is out. This phase shows the player nothing, so it must stay short.
 
 **Done when** every item in the table is in place with unchanged defaults, CI is green, and a manual play session finds no difference.
@@ -409,7 +389,7 @@ The code is restructured so each workstream has a place to attach. Each item kee
 ### During the workstreams
 
 - **Engine tests and recorded runs** must stay green unless the change is meant to alter the rules. Then the test or recording is updated in the same change, with the reason stated. Workstream K is the first such change.
-- **Classic presentation tests** are retired when their screen is removed. Each retirement is named in the change that causes it, and the replacement gets a journey or its own tests.
+- **Presentation tests** are retired when their screen is removed. Each retirement is named in the change that causes it, and the replacement gets a journey or its own tests.
 - **The wide view should not need a re-record.** The simulation keeps its 550×450 box, so the same inputs must give the same run. This shows the wide view did not leak into the rules. It does not show that players have the same reach as before (workstream A).
 
 **Tests each workstream adds.**
@@ -447,7 +427,7 @@ The code is restructured so each workstream has a place to attach. Each item kee
 - **HUD anchoring.** Minimap and edit slider top-left, health and growth bars bottom-left, weapon panel top-right, pause bottom-right. On phones the bars move out of the thumb zone.
 - **Radar.** The off-screen test is the 550×450 box (`src/game/core/tactical-hud.ts`) and must use the real visible area.
 - **Backgrounds and effects.** The particle background, flashes, ink and screen effects are built for 550×450 and must cover the full view.
-- **Pause, upgrade and win screens.** In classic each of these freezes a 550×450 picture of the game, blurs it and puts a fixed-size panel on top. Soap Tank keeps the live game view, dims it and centers a panel over it.
+- **Pause, upgrade and win screens.** Today each of these freezes a 550×450 picture of the game, blurs it and puts a fixed-size panel on top. Soap Tank keeps the live game view, dims it and centers a panel over it.
 - **Frame rate and smooth motion.** Today the picture is drawn once per display frame with no smoothing between rule steps (`src/game/services/stage-runtime.ts`), which judders on 60, 120 and 144 Hz screens. Soap Tank draws at the screen's refresh rate, blends between rule steps, and offers a frame-rate limit in the settings.
 - **Memory and load time.** Each texture keeps a canvas, a full pixel copy and its SVG text, and loading processes everything in sequence on the main thread. Drop eager pixel copies, draw editor art lazily, and report progress throughout.
 
@@ -463,7 +443,7 @@ The code is restructured so each workstream has a place to attach. Each item kee
 **Work.**
 
 - **Input layer.** Keyboard, mouse, touch and gamepad become sources feeding one movement vector, one aim point and the fire states. Today `src/game/core/input.ts` reads browser events directly; touch can aim and fire but cannot move, and there is no gamepad support.
-- **Facing.** Unchanged from classic.
+- **Facing.** Unchanged.
 - **Handling values.** Acceleration, braking, top speed and the hull's turn rate are calculated from the tank's build (workstream K) and shown in the editor. The starting values reproduce today's handling, and tuning happens through play in the test arena.
 - **One top speed in every direction.** Required for analog sticks, and applied to the keyboard too so all devices play alike.
 - **Key bindings.** Today six keys can be rebound (four directions, pause and lock). Secondary fire is fixed to Space and primary fire to the left mouse button. Soap Tank makes every action rebindable to a key or a mouse button: movement, primary fire, secondary fire, pause, lock and map. Defaults stay as they are. Binding the right mouse button requires suppressing the browser's context menu over the game. Gamepad buttons are rebound on the same screen, and conflicting bindings are flagged.
@@ -478,7 +458,7 @@ The code is restructured so each workstream has a place to attach. Each item kee
 
 ### C. Save and resume
 
-Classic's "Continue" restores design progression only. Soap Tank must resume the run.
+Today "Continue" restores design progression only. Soap Tank must resume the run.
 
 **Checkpoints.**
 
@@ -501,13 +481,13 @@ Classic's "Continue" restores design progression only. Soap Tank must resume the
 
 **Renderer.**
 
-- **Shared renderer.** One off-screen renderer draws any tank from its data and hands the picture to a card. Browsers limit the number of graphics contexts, so one per card would fail. Parts of this exist in the classic tank viewer.
+- **Shared renderer.** One off-screen renderer draws any tank from its data and hands the picture to a card. Browsers limit the number of graphics contexts, so one per card would fail. Parts of this exist in today's tank viewer.
 - **Lazy and cached.** Cards draw as they scroll into view and are cached by version and size.
 - **Still, then animated.** A still pose first; animation on hover or tap.
 - **Art.** The game's own artwork, so a tank looks the same to everyone.
 - **Runs outside the browser.** The part that turns tank data into shapes has no browser dependency, so a server can use the same code later.
 
-**The classic code, for reference.** `src/game/services/tank-code.ts` holds author, name, player-or-enemy flag, class, life, reward, speed, difficulty, and for each part a name, type, twin link, position, rotation, scale and radius. Among the 75 built-in tanks the median code is about 1,400 characters and the largest, a 227-part boss, about 32,000. Each encoding of the same tank differs, because the code includes random characters used as its key. It is obfuscated, not secret: the key is derived from the code itself and a constant in the source.
+**Today's code, for reference.** `src/game/services/tank-code.ts` holds author, name, player-or-enemy flag, class, life, reward, speed, difficulty, and for each part a name, type, twin link, position, rotation, scale and radius. Among the 75 built-in tanks the median code is about 1,400 characters and the largest, a 227-part boss, about 32,000. Each encoding of the same tank differs, because the code includes random characters used as its key. It is obfuscated, not secret: the key is derived from the code itself and a constant in the source.
 
 **New tank code (the determinism is decided; the format is proposed).**
 
@@ -520,7 +500,7 @@ Classic's "Continue" restores design progression only. Soap Tank must resume the
 - **Part order is kept.** It is the layer order, so it is part of the build.
 - **Plain and compact.** No encryption. A packed, URL-safe encoding with a format version at the front. Compression may be added on top; a build's identity is taken before compression.
 - **Identity.** A hash of the canonical data identifies a build. It tells whether a library entry is unchanged, and it is the key for drawn-picture caches.
-- **Classic codes.** Soap Tank does not write them. The 75 built-in tanks are converted once from their classic codes to the new format and stay built-in tanks. The stats stored in the classic codes are dropped and calculated from the build (workstream K), except for the boss, whose hand-set stats are kept as trusted game data outside the tank code. Imported and published tanks cannot carry such overrides. Reading a classic code that a player pastes is optional and low priority.
+- **Today's codes.** Soap Tank does not write them. The 75 built-in tanks are converted once from their current codes to the new format and stay built-in tanks. The stats stored in those codes are dropped and calculated from the build (workstream K), except for the boss, whose hand-set stats are kept as trusted game data outside the tank code. Imported and published tanks cannot carry such overrides. Reading a code in today's format that a player pastes is optional and low priority.
 
 **Links and codes.** A link names a published tank by its id and opens it with "subscribe", "copy to library", "open in editor" and "try it". A full code is never put in a link, because large tanks make it too long. It is copied as text and pasted into the game's "enter tank code" window, which needs no server. The addresses, the ways a link names a tank, the code window and the share button are set out in section 4.
 
@@ -539,9 +519,9 @@ A new editor at `/editor`, built on the existing editor rule modules (`src/game/
 - **Enter tank code** loads a tank from a pasted code as a draft.
 - **Share** gives a link to the tank when it is published, and its code to copy when it is not.
 - Full-window workspace with zoom and pan.
-- Touch-friendly palette and controls. The classic creator's 20-pixel palette rows are too small for phones.
+- Touch-friendly palette and controls. Today's 20-pixel palette rows are too small for phones.
 - Drafts save automatically.
-- **Live stats.** A panel shows the calculated tier, size and distance to the next tier, health, speed, turn rate, weapon points used and allowed, the level from which the tank can be used, and difficulty, updating as parts are placed (workstream K). The classic sliders for an enemy's life, reward and speed are removed.
+- **Live stats.** A panel shows the calculated tier, size and distance to the next tier, health, speed, turn rate, weapon points used and allowed, the level from which the tank can be used, and difficulty, updating as parts are placed (workstream K). Today's sliders for an enemy's life, reward and speed are removed.
 - **Test** opens the arena with the current tank and returns to the editor exactly as it was, undo history included. Under the role rule (workstream G), a player-role design is driven, and an enemy-role design becomes the opponent of the player's last-used tank (the basic tank if there is none). An unfinished design says what is missing instead of failing.
 - **Only your own tanks can be edited.** A subscribed workshop tank must first be copied to the library.
 - **Publish** sends the tank to the workshop. The button arrives with workstream G.
@@ -605,7 +585,7 @@ The engine already supports the core of this: a world can start with a chosen ta
 **Library.**
 
 - **Subscribed tank.** A reference to a workshop tank. It follows the latest version and cannot be edited.
-- **Copy.** The player's own tank with no link to the original. It can be edited and published as a new tank under the player's name.
+- **Copy.** The player's own tank with no link to the tank it was copied from. It can be edited and published as a new tank under the player's name.
 - **During a run** the versions in play are fixed. An update takes effect from the next run.
 - **Guest.** Without login the library is kept on the device. Clearing the browser's storage clears it.
 - **Account.** With login the library is tied to the account and follows the player to other devices. This arrives with the workshop backend; until then every library is a guest library.
@@ -623,7 +603,7 @@ The engine already supports the core of this: a world can start with a chosen ta
 **Packs.**
 
 - **Weekly top pack.** The most used tanks of the past seven days, 10 per tier with the number adjustable: up to 60 tanks across six tiers and 80 with tiers 7 and 8. One click installs it as an enemy source.
-- **Role rule (decided 2026-11-16).** The pack ranks enemy-role tanks only, because the role flag decides how weapons are registered and the enemy roster skips player tanks (`waves.ts`). The same restriction applies everywhere a role matters: enemy sources and arena opponents take enemy-role tanks; driving, "play now" and upgrade choices take player-role tanks. A tank page offers only the actions its role allows. Using a build in the other role would need its own design, because weapons are registered by side (`src/game/simulation/tank.ts`).
+- **Role rule (decided).** The pack ranks enemy-role tanks only, because the role flag decides how weapons are registered and the enemy roster skips player tanks (`waves.ts`). The same restriction applies everywhere a role matters: enemy sources and arena opponents take enemy-role tanks; driving, "play now" and upgrade choices take player-role tanks. A tank page offers only the actions its role allows. Using a build in the other role would need its own design, because weapons are registered by side (`src/game/simulation/tank.ts`).
 - **Ranking.** By uses in that week where players chose the tank themselves. Uses that came from a pack are left out, or pack tanks would keep their place indefinitely. Ties go to the tank with the higher overall use since publication (decided). If that is also equal, the tank published first gets the place.
 - **Which version.** The latest version of each tank at the moment the pack is built. The pack keeps that version whatever is published later.
 - **Schedule.** A job builds the pack every Friday at 06:00 UTC, so it is ready for the weekend. Nobody curates it by hand.
@@ -656,7 +636,7 @@ The engine already supports the core of this: a world can start with a chosen ta
 
 ### H. Community tanks in a run
 
-**As enemies.** The engine already accepts custom enemy designs per run. A wave asks for an enemy by rule: tier, weapon and body points, difficulty, speed, reward, support role and health (`matchesRule` in `src/game/simulation/waves.ts`). Where a custom tank matches a rule, classic picks it or a built-in one at even odds, behind one switch (`UnitRoster`). Soap Tank replaces the switch with an **enemy sources** screen:
+**As enemies.** The engine already accepts custom enemy designs per run. A wave asks for an enemy by rule: tier, weapon and body points, difficulty, speed, reward, support role and health (`matchesRule` in `src/game/simulation/waves.ts`). Where a custom tank matches a rule, the game today picks it or a built-in one at even odds, behind one switch (`UnitRoster`). Soap Tank replaces the switch with an **enemy sources** screen:
 
 - **Sources.** Toggle the built-in roster, the library, each installed pack and individual subscribed tanks.
 - **Mix.** Built-in only, mixed or community only.
@@ -676,7 +656,7 @@ The direction is decided. The details are designed during implementation.
 
 **Two more tiers (7 and 8).**
 
-- **Very large tanks.** The wide view gives room for tanks far bigger than classic's largest, with larger weapons to match.
+- **Very large tanks.** The wide view gives room for tanks far bigger than today's largest, with larger weapons to match.
 - **Tier follows size**, like tiers 1 to 6, with a balance between tiers.
 - **What it touches.** The size thresholds and the speed, armor and weapon-budget tables in `src/game/core/constants.ts` have six entries today. A run has levels 0 to 6 and must grow to level 8. Tiers 7 and 8 open only after the first boss is beaten (section 2), so the run continues past the boss instead of ending at the win screen. The editor's workspace, the camera zoom and the enemy waves (written for tiers 1 to 6) all need to reach tier 8. Larger weapons are new parts and need new artwork.
 - **Fields.** A field has one fixed size today (`FIELD_RADIUS`). Tier 8 tanks may need larger fields. A wider screen shows more but does not make the field bigger.
@@ -691,7 +671,7 @@ The direction is decided. The details are designed during implementation.
 
 **Endgame.**
 
-- **Several bosses.** Classic has one.
+- **Several bosses.** The game has one today.
 - **Several kinds of special field.** For example a wave arena: a field the player comes across far from the center bubble, where enemies arrive in waves.
 - **New work.** The boss field is the same size as the starting field today, so larger fields and their camera behavior have to be built.
 - **Community material.** Workshop tanks, packs and the higher tiers supply the enemies.
@@ -715,8 +695,6 @@ Soap Tank is built on its own artwork and sound. The current stand-in artwork is
 - **Shapes from numbers.** Artwork is described as shapes and colors in data, not as picture files. It then stays sharp at any size, draws identically in the browser and on a server, and costs nothing to store.
 - **Sound.** Own sound effects, built on the synthesized ones.
 - **Music.** Own music, in place of the placeholder tones. Until it exists the game plays those tones.
-
-**The original game file.** Soap Tank does not read it for anything, music included (decided 2026-11-16), and has no reader for it (section 3).
 
 ### K. Stats from the build
 
@@ -755,20 +733,20 @@ So the existing suggestion is a reasonable starting formula for life and reward,
 - **Built-in tanks follow the formulas.** 34 of the 43 built-in enemies have a life that differs from the editor's suggestion, so the campaign's balance changes at that point and the recorded runs are re-recorded with it.
 - **Bosses.** The game's own bosses keep hand-set stats. Published tanks never can.
 
-**Health and growth.** In classic one bar does two jobs: it is the tank's health, and filling it upgrades the tank. Soap Tank splits them.
+**Health and growth.** Today one bar does two jobs: it is the tank's health, and filling it upgrades the tank. Soap Tank splits them.
 
 - **Health bar.** Its length comes from the tank. Damage removes health and nothing else.
 - **Growth bar.** It fills from collected bubbles. When it is full the tank upgrades. Hits never reduce it. Its length depends on the run's level; the starting values are today's bar lengths (50, 100, 170, 250, 400, 800 and 2,000).
 - **Upgrade.** The new tank starts with full health and an empty growth bar.
 - **Health reaches zero.** The tank is downgraded one level. The earlier tank starts with full health and an empty growth bar.
 - **Boss trigger.** Today the boss appears once the player's health reaches 1,000 at level 5 or above (`src/game/simulation/world.ts`). With health from the build, a small late-game tank might never reach it. K replaces every progression check that reads the old bar, including this one, with level and growth (proposed, section 9). The bot playthrough must still reach the boss and the win screen.
-- **At the lowest level** there is nothing to downgrade to. Classic moves the player to a neighboring field with one point of health. What Soap Tank does there is settled during implementation.
+- **At the lowest level** there is nothing to downgrade to. Today the game moves the player to a neighboring field with one point of health. What Soap Tank does there is settled during implementation.
 
 **How bubbles are shared.** Enemies drop bubbles worth their reward, and each bubble heals by its value today. With two bars there are several ways to use them:
 
 | Scheme | How it works | Effect |
 | --- | --- | --- |
-| Health first (chosen) | Bubbles refill health. Once health is full they fill growth. | Simple and closest to classic. Taking damage slows progress, because bubbles go to repairs first. |
+| Health first (chosen) | Bubbles refill health. Once health is full they fill growth. | Simple and closest to today's game. Taking damage slows progress, because bubbles go to repairs first. |
 | Both at once | Every bubble adds to health and to growth. | Progress never stalls. Getting hit costs less, and runs go faster unless the growth bars are lengthened. |
 | Two kinds of bubble | Healing bubbles and growth bubbles, in different colors. | The player chooses what to go for. Needs new pickup artwork and rules for what enemies drop. |
 | Self-repair | Health slowly returns when the tank has not been hit for a few seconds. All bubbles go to growth. | Retreating becomes a tactic. Changes the feel of combat the most. |
@@ -777,7 +755,7 @@ The first scheme is the starting point. The others can be tried in the test aren
 
 **Versions.** Three things change independently and each carries a version number: the tank code format, the stat formulas and the artwork. A published version fixes the build. Its stats follow the current formulas, which is why a retune can change how an old pack plays. Saved runs record the formula version they started with.
 
-**Tier, level and weapons.** Tier is size alone. What a player may use in a run depends on the run's level, and classic already works this way:
+**Tier, level and weapons.** Tier is size alone. What a player may use in a run depends on the run's level, and the game already works this way:
 
 - **Levels.** A run has levels 0 to 6.
 - **Sizes offered.** On an upgrade the player is offered tanks one tier smaller, the same tier and one tier larger (`upgradeClasses` in `src/game/core/upgrade-offers.ts`). Larger tiers open as the level rises: tier 3 from level 2, tier 4 from level 3, tier 5 from level 4 and tier 6 from level 5.
@@ -791,16 +769,16 @@ So a small tank with late-game weapons is already possible, within its smaller b
 - **Phones.** The target is a mid-range phone. The maintainer's high-end iPhone is the main test device, so iPhone Safari and an installed copy are tested throughout. Frame-time, memory and download-size limits are set once the wide view runs on a phone, and large tanks and large enemy sources are part of that test. Browser emulation is not enough: sound, graphics-context loss and the editor's touch controls are checked on real devices.
 - **Accessibility.** Menus, the editor and the workshop are usable by keyboard with a visible focus. Text has enough contrast. A setting reduces flashes and screen shake.
 - **Works without the backend.** The game, the editor and installed packs keep working when the server is down or the device is offline.
-- **Rebrand and rights.** Soap Tank lives at `soaptank.net` (section 3). The name and the documents are Soap Tank's own. The stand-in artwork still uses part names, texts, layouts and colors taken from the original game (`NOTICE.md`), and those stay for now by decision. Before the public launch come the artwork overhaul and the terms under which players publish tanks. No review of what remains from the original has been done. The contact standing with the original's makers is not recorded in this plan.
+- **Name and rights.** Soap Tank lives at `soaptank.net` (section 3). The name and the documents are Soap Tank's own. The stand-in artwork still uses part names, texts, layouts and colors taken from the original game (`NOTICE.md`), and those stay for now by decision. Before the public launch come the artwork overhaul and the terms under which players publish tanks.
 
 ## 8. Order and dependencies
 
-1. **Name, license and repository** (section 3). Soap Tank has its own name, the `LICENSE` file and the license field, and no original-file reader or import tools. Still to come: claiming the itch.io name, the contributor license agreement in the repository's first commit, and going public once the checks in section 3 pass.
+1. **Name, license and repository** (section 3). Soap Tank has its own name, the `LICENSE` file and the license field. Still to come: claiming the itch.io name, the contributor license agreement in the repository's first commit, and going public once the checks in section 3 pass.
 2. **Safety net** (section 5, phase 1), starting with the baseline.
 3. **Self-contained rules** (phase 2). Small deliberate rule changes; includes the size calculation.
 4. **Recorded runs** (phase 3).
 5. **Code modernization** (phase 4). Nothing visible changes.
-6. **Foundations:** the app frame, opening straight into the game, the new profile, and **K. Stats from the build** with the health and growth bars. K comes early because the editor, the tank code and the workshop all depend on it.
+6. **Foundations:** the app frame, the new profile, and **K. Stats from the build** with the health and growth bars. K comes early because the editor, the tank code and the workshop all depend on it.
 7. **A. Fill the screen, sharp.**
 8. **B. Controls and mobile**, together with **C. Save and resume** and a basic test arena for tuning handling.
 9. **Community track**, which needs no server until its last step and can run in a separate thread alongside steps 7 and 8:
@@ -825,7 +803,6 @@ Delivery follows the five-PR stacks in `docs/delivery.md`.
 
 **Undecided, needed later:**
 
-- What stays at the game's earlier address (section 2).
 - The monthly cost ceiling for the VPS and CDN (section 4).
 - How tiers 7 and 8 open after the first boss: together, or tier 8 at a later level (section 2, workstream I).
 - What happens when health reaches zero at the lowest level (workstream K).
@@ -839,13 +816,9 @@ Delivery follows the five-PR stacks in `docs/delivery.md`.
 - The new tank code format; its determinism is decided (workstream D).
 - The boss trigger moves from the old health bar to level and growth, with K.
 
-Decided on 2026-11-16, after the plan was written: Soap Tank never reads the original game file, music included, and gets its own music; it has no tools that import, capture or probe the original game, and the data in `src/game/data` is hand-maintained source, while the test infrastructure in `tools/` stays; code comments do not cite the original's decompiled code; decompiled class names and source-file hashes are left out of the data where no code reads them; the game has no credits screen or series menu; the license is `AGPL-3.0-only`.
+Also decided, and recorded in the sections above: Soap Tank never reads another game's files, music included, and gets its own music; the data in `src/game/data` is hand-maintained source; a use counts once per run, with no daily cap per device; the role rule (workstream G); the license is `AGPL-3.0-only`; full health after an upgrade, with survival of several hits tuned later rather than guaranteed now; tiers 7 and 8 open only after the first boss; the built-in tanks are converted to the new format (workstreams D and K); no trademark search for the name.
 
-Also decided on 2026-11-16: a use counts once per run, with no daily cap per device; the role rule (workstream G); the license is AGPL-3.0, with the kept original content named as excluded; full health after an upgrade, with survival of several hits tuned later rather than guaranteed now; tiers 7 and 8 open only after the first boss; no trademark search for the name.
-
-Settled on 2026-11-15: the built-in tanks are converted to the new format (workstreams D and K).
-
-The smaller proposals were all confirmed on 2026-11-14: the 30-day recent window, the aim-reach limit, names with a per-version change log, and weekly-pack ties going to the tank with the higher overall use.
+The smaller proposals were all confirmed: the 30-day recent window, the aim-reach limit, names with a per-version change log, and weekly-pack ties going to the tank with the higher overall use.
 
 Left for the implementation phase, by decision: the balance between tiers, the size and weapons of tiers 7 and 8, the design of the bosses and special fields, and how the report queue works.
 
