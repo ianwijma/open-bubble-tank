@@ -74,7 +74,7 @@ export async function showLowerEffectPaint(pack: AssetPack, host: HTMLElement) {
   }
 }
 
-/** Real engine CreateEffect/reparenting through GameRenderer, with a deliberately absent-mask control. */
+/** Real engine effect creation and reparenting through GameRenderer, with a deliberately absent-mask control. */
 async function gameControl(pack: AssetPack, host: HTMLElement) {
   const world = new World([], [], 114),
     renderer = new GameRenderer(pack, true);

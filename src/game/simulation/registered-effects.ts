@@ -121,7 +121,7 @@ export class RegisteredEffects {
   *owned(layer: EffectLayer): IterableIterator<EffectClip> {
     yield* this.members.get(layer) ?? [];
   }
-  /** Creating the effect writes the captured numeric arguments onto the first display object. */
+  /** The request's captured coordinates are applied to its clip before registration. */
   createRequest(request: EffectRequest, context: Field, random: () => number) {
     const { clip, x, y, name, randomRotation, callback } = request;
     if (randomRotation) clip.rotation = Math.round(random() * 360);

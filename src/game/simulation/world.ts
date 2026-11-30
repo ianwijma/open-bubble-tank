@@ -941,7 +941,7 @@ export class World {
     this.runtimeFor(this.currentField).queueEffect(this.carrierRequest(carrier));
     return carrier;
   }
-  /** Explicit CreateEffect adapter for host controls; gameplay uses the field queue. */
+  /** Immediate effect registration for host controls; gameplay uses the field queue. */
   registerEffectCallback(carrier: PendingEffect) {
     this.registerEffectRequest(this.carrierRequest(carrier));
     return carrier;

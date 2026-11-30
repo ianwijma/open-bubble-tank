@@ -333,7 +333,7 @@ describe('root/loading state is independent of retained motion', () => {
     expect(motion.child).toBe('creator');
   });
 
-  test('LoadingAnimation_199 frame25 jumps to3 even on a stopped/offstage root, without finishing loads', () => {
+  test('loading animation loops from frame 25 to frame 3 even on a stopped/offstage root, without finishing loads', () => {
     const menu = model();
     menu.requestLiveClassOffers(3);
     for (let tick = 0; tick < 23; ++tick) menu.advanceLoadingAnimation();
