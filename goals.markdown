@@ -1,15 +1,15 @@
 # Goal: build Soap Tank
 
-Soap Tank is a browser arena shooter in which every tank is built from bubbles. It grows out of a faithful recreation of an older Flash game ("classic"). It keeps that engine and changes whatever makes the game better to play today.
+Soap Tank is a browser arena shooter in which every tank is built from bubbles. It changes whatever makes the game better to play.
 
 Goals, in priority order:
 
 1. The game fills the screen and stays sharp at any size.
 2. It plays well on a phone.
 3. A community forms around it: people build tanks, share them, and fight each other's designs.
-4. Gameplay is improved where the original is awkward. Soap Tank is not bound to reproduce classic.
+4. Gameplay is improved wherever it is awkward. No rule is fixed.
 
-Soap Tank uses its own artwork and sound, and never reads the original game file. It is free to break with classic: saves and tank codes do not carry over. Until the new tank code exists, the game still reads the current code format. It lives at `soaptank.net`.
+Soap Tank uses its own artwork and sound, and never reads another game's files. It does not have to stay compatible with today's saves and tank codes; until the new tank code exists, the game still reads the current code format. It lives at `soaptank.net`.
 
 Out of scope: payments of any kind. The workshop is a free gallery.
 
