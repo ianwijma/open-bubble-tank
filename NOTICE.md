@@ -2,24 +2,33 @@
 
 ## The original game
 
-Soap Tank grows out of a faithful recreation of an older Flash game. The content below is kept from that game and credited to its original creators. It is not covered by the license of this repository (`AGPL-3.0-only`), which applies only to the code written for this project by its author and contributors.
+Soap Tank started as a recreation of an older Flash game. The content below is kept from that game and credited to its original creators. It is not covered by the license of this repository (`AGPL-3.0-only`), which applies only to the code written for this project by its author and contributors.
 
 Content kept from the original game and excluded from the license:
 
-- The built-in tank designs and their stored stats (`src/game/data/tanks.json`). The game shows the author of 72 of the 75 tanks as "Unknown author"; Tester, Tester Tiny and Rockets keep the author name "Jason". All the designs remain the work of the original game's creators.
+- The built-in tank designs and their stored stats (`src/game/data/tanks.json`) and the two ally designs (`src/game/data/allies.json`). The game shows their author as "Unknown author"; the designs remain the work of the original game's creators.
 - The waves and enemy roster (`src/game/data/waves.json`, `src/game/data/roster.json`).
 - The part names, costs and texts, including flavor text (`src/game/data/parts.json`), and the other game texts shown on screen.
 - The menu and editor layouts.
-- The imported display data in `src/game/data`: timelines, layouts, geometry and effect clips that the stand-in artwork and screens are drawn from.
-- The game rules rebuilt from the original's code, as implemented in `src/game/simulation` and `src/game/core`.
+- The display data in `src/game/data`: timelines, layouts, geometry, colors and effect clips that the stand-in artwork and screens are drawn from.
+- The original game's rules as such. The code in `src/game/simulation` and `src/game/core` that implements them was written for this project and is covered by the license like the rest of the code; the license cannot grant rights to the rules themselves.
 
-No original artwork, music or sound is bundled. Soap Tank draws its own stand-in artwork, synthesizes its sound effects and placeholder music, and does not read the original game file.
+No image, music or sound file from the original game is bundled. Soap Tank draws its own stand-in artwork from the layout, geometry and animation data listed above, synthesizes its sound effects and placeholder music, and never reads another game's files.
 
 ## Third-party software
 
-Runtime dependencies keep their own licenses, found in their packages:
+Dependencies keep their own licenses, found in their packages. Their own dependencies, some of which are bundled into the game, do the same.
+
+Runtime dependencies:
 
 - Next.js, MIT License
 - React and React DOM, MIT License
-- Tailwind CSS, MIT License
 - PixiJS, MIT License
+
+Development dependencies, used to build, check and test the game:
+
+- Tailwind CSS and its PostCSS plugin, MIT License. The stylesheet it generates is part of the built game.
+- TypeScript, Apache License 2.0
+- Playwright Test, Apache License 2.0
+- Prettier, MIT License
+- Type definitions for Bun, Node.js, React and React DOM, MIT License
