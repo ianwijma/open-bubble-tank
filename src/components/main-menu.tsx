@@ -81,8 +81,7 @@ export function MainMenu({
       enabled: () => !motion.parked && !isCovered.current,
       pick: (point) => mockMenuTarget(point),
       hover: (target) => {
-        const label =
-          target?.kind === 'control' ? controls.find((c) => c.name === target.name)?.hint : '';
+        const label = target ? controls.find((c) => c.name === target.name)?.hint : '';
         setMessage(label ?? '');
       },
       release: activate,
@@ -103,9 +102,7 @@ export function MainMenu({
         node.style.left = `${(motion.parked ? -100 : m.tx / 20) + piece.bounds.x * m.a}px`;
         node.style.top = `${(motion.parked ? -100 : m.ty / 20) + piece.bounds.y * m.d}px`;
         node.style.opacity = String(Math.max(0, Math.min(1, motion.controlAlpha)));
-        node.dataset.menuHovered = String(
-          input.target?.kind === 'control' && input.target.name === piece.name,
-        );
+        node.dataset.menuHovered = String(input.target?.name === piece.name);
       }
       if (title.current)
         title.current.style.opacity = String(Math.max(0, Math.min(1, motion.titleAlpha)));
@@ -175,11 +172,11 @@ export function MainMenu({
               }}
               onFocus={(event) => {
                 if (event.currentTarget.matches(':focus-visible'))
-                  pointer.current?.focus({ kind: 'control', name: control.name });
+                  pointer.current?.focus({ name: control.name });
               }}
               onBlur={() => pointer.current?.blur()}
               onClick={(event) => {
-                if (event.detail === 0) activate({ kind: 'control', name: control.name });
+                if (event.detail === 0) activate({ name: control.name });
               }}
             >
               <Icon name={control.icon} size={control.size} />
