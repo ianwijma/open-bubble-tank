@@ -41,7 +41,7 @@ for (const [index, control] of fixture.cases.entries()) {
   });
 }
 
-test('all eight independently measured field scale widths retain leaf-before-union rounding', () => {
+test('all eight independently recorded field scale widths retain leaf-before-union rounding', () => {
   const geometry: ScriptBoundsSource = {
     leafBounds: (id) => (id === 1541 ? leaf : undefined),
     displayList: () => [],

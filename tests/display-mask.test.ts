@@ -22,7 +22,7 @@ const sample = (label: string, phase: string, role: string) => {
   const found = fixture.samples.find(
     (s) => s.case === label && s.phase === phase && s.role === role,
   );
-  if (!found) throw new Error(`Missing measured sample ${label}/${phase}/${role}`);
+  if (!found) throw new Error(`Missing fixture sample ${label}/${phase}/${role}`);
   return found;
 };
 
@@ -90,7 +90,7 @@ test('depth-latch traversal matches the independent overlap/end/nested controls 
   }
 });
 
-test('authored visibility follows the measured hidden-mask versus hidden-target controls', () => {
+test('authored visibility follows the recorded hidden-mask versus hidden-target controls', () => {
   const wrapper = fixture.wrappers.find((w) => w.label === 'visibility')!;
   for (const phase of [
     'baseline',
@@ -112,7 +112,7 @@ test('authored visibility follows the measured hidden-mask versus hidden-target 
   }
 });
 
-test('runtime reference masks reproduce every measured assignment/reparent/removal phase', () => {
+test('runtime reference masks reproduce every recorded assignment/reparent/removal phase', () => {
   const phases = [
     ...new Set(fixture.samples.filter((s) => s.case === 'runtime').map((s) => s.phase)),
   ];

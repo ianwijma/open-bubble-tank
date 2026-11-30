@@ -98,7 +98,7 @@ export interface GunState {
   targeting?: BehaviorTargetState;
   wallFlower?: WallFlowerState;
   beamId?: number;
-  /** EBehaviorHealer retains beam_mc directly, independently of a wrapper's array. */
+  /** A healer behavior retains its beam_mc directly, independently of a wrapper's array. */
   beamRef?: Projectile;
   /** The sapper keeps its shot even when the parented projectile outlives a cached wrapper. */
   sapperRef?: Projectile;
@@ -170,7 +170,7 @@ export interface Tank extends Vec {
   forcefieldCounter: number;
   forcefieldFrame: number;
   forcefieldAngle: number;
-  /** APassiveForcefield wrapper identity and its independent stage-clock origin. */
+  /** Forcefield wrapper identity and its independent stage-clock origin. */
   forcefieldAttached: boolean;
   forcefieldGeneration: number;
   forcefieldStartedAt: number;

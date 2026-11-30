@@ -4,7 +4,7 @@ import { EditSliderState } from '../src/game/core/edit-slider';
 import { World, emptyInput } from '../src/game/simulation/world';
 import { STARTER } from '../src/game/data/catalog';
 
-test('native edit variants use compact, large and hidden map geometry', () => {
+test('edit variants use compact, large and hidden map geometry', () => {
   const state = new EditSliderState();
   expect(state.x).toBe(-504.05);
   state.trigger(0, 1);

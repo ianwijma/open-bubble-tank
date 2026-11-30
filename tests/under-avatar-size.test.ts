@@ -26,7 +26,7 @@ function sample(pose: RetainedTransform, requested: number) {
   ].map(words);
 }
 
-test('all 29 measured setter phases match exact binary getters and effective matrix words', () => {
+test('all 29 recorded setter phases match exact binary getters and effective matrix words', () => {
   expect(bounds).toEqual(fixture.leafTwips);
   let count = 0;
   for (const [index, control] of fixture.cases.entries()) {

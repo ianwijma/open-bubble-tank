@@ -73,7 +73,7 @@ export class CombatEffectsView {
       const progress = age / Math.max(1, duration - 1);
       const screenClip = Object.values(screenArt).find((clip) => clip.symbol === effect.symbol);
       if (effect.symbol === screenArt.collapse.symbol) {
-        // Procedural substitute for the authored isolated erase/glow animation.
+        // Procedural substitute for the isolated erase/glow animation artwork.
         const radius = 423.75 * (0.35 + progress);
         graphics.circle(0, 0, radius).stroke({
           color: 0xe3fcff,

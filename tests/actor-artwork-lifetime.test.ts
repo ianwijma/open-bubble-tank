@@ -137,7 +137,7 @@ test('raw array replacements and physical reattachment are neither constructor n
   expect(pose(tank)).toBe(clip);
 });
 
-test('before-ENTER and inside-ENTER construction preserve the measured 1/2/3 and 1/1/2 cohorts', () => {
+test('before-ENTER and inside-ENTER construction preserve the recorded 1/2/3 and 1/1/2 cohorts', () => {
   const { world, make, pose } = setup(),
     before = make();
   world.attachActor(before, world.field);

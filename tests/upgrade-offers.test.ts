@@ -55,7 +55,7 @@ test('default lookup does not add current unlock or class caps absent from the c
   expect(defaultUpgradeTank([levelZero], 1, 0)).toBe(levelZero);
 });
 
-test('GetDefaultTank takes the last exact local avatar, never under-budget or mismatched-tier substitutes', () => {
+test('default-tank lookup takes the last exact local avatar, never under-budget or mismatched-tier substitutes', () => {
   const builtin = AVATARS.find((tank) => tank.name === 'Infiltrator')!;
   const first = { ...builtin, id: 'L-first', name: 'First saved match', sourceCode: undefined };
   const newest = { ...first, id: 'L-newest', name: 'Newest saved match' };

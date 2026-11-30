@@ -85,7 +85,7 @@ export function navigateViewer(
       state.next = length > 4;
       if (state.offset <= 0) state.first = state.previous = false;
     } else {
-      // The authored partial-page branch is kept rather than clamping to a last index.
+      // A partial final page is intentional: navigation does not clamp to a last index.
       if (state.offset + 4 <= length - 4) {
         state.offset += 4;
         state.page++;

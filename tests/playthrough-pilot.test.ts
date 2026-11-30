@@ -12,7 +12,7 @@ function collecting() {
   ];
   const world = new World([], history, 17),
     pilot = new PlaythroughPilot();
-  // Observed pre-crossing state at frame13450. The reward location is an
+  // Recorded pre-crossing state at frame13450. The reward location is an
   // explicit controlled fixture, not a position from that trace.
   world.player.x = -118.5;
   world.player.y = 326.55;

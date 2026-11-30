@@ -44,7 +44,7 @@ test('SpawnLifeBubbles attaches the spawned objects before Setup and Run append,
   }
 });
 
-test('construction preserves speed/rotation RNG and UID streams without borrowing native frame-script entropy', () => {
+test('construction preserves speed/rotation RNG and UID streams without borrowing entropy from frame scripts', () => {
   const world = new World([], [], 31),
     control = new Random(1);
   control.state = world.rng.state;

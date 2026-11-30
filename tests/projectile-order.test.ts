@@ -274,7 +274,7 @@ test('friendly seekers/infection ignore shots, Sappers ignore enemy shots, and a
   expect(queue(world).map((e) => e.symbol)).toEqual([1834, 1723]);
 });
 
-test('the shipped infection acquisition bug expires at setup and first Run rather than inventing a nearest target', () => {
+test('infection acquisition intentionally finds no target, expiring at setup and first Run rather than inventing a nearest target', () => {
   const { world, target } = setup();
   world.hitTest = () => false;
   world.player = createTank(

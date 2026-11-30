@@ -72,7 +72,7 @@ test('plain root constructors do not erase the descendant stop action', () => {
   expect(descendants.some((r) => r.random)).toBe(false);
 });
 
-test('production retained impact matches measured pre-registration and removed root clocks', () => {
+test('production retained impact matches recorded pre-registration and removed root clocks', () => {
   const engine = new RegisteredEffects();
   const owner = {
     col: 0,

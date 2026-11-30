@@ -20,9 +20,9 @@ const parts = (values: TankPart[]) =>
     radius,
   }));
 for (const dpr of [1, 2])
-  test.describe(`creator transform reference DPR${dpr}`, () => {
+  test.describe(`creator transform DPR${dpr}`, () => {
     test.use({ deviceScaleFactor: dpr, viewport: { width: 1100, height: 1000 } });
-    test(`slider gestures and saved codes match eight measured exports`, async ({ page }) => {
+    test(`slider gestures and saved codes match eight recorded exports`, async ({ page }) => {
       test.setTimeout(180000);
       const errors: string[] = [];
       page.on('pageerror', (error) => errors.push(error.message));
@@ -95,7 +95,7 @@ for (const dpr of [1, 2])
     });
   });
 
-test(`imported transform getters copy on a no-move release and cancel restores clips`, async ({
+test(`transform getters copy on a no-move release and cancel restores clips`, async ({
   page,
 }) => {
   const imported = {
@@ -166,7 +166,7 @@ test(`imported transform getters copy on a no-move release and cancel restores c
   await page.mouse.move(stage.x + 239.5, stage.y + 432.25);
   await page.mouse.down();
   // The imported fractional handle has its own Point roundtrip. Clamp it past
-  // the right edge first, then use the measured endpoint→midpoint gesture.
+  // the right edge first, then use the recorded endpoint→midpoint gesture.
   await page.mouse.move(stage.x + 269, stage.y + 432.25);
   await page.mouse.up();
   expect((await saved()).rotation).toBe(0);

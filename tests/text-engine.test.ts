@@ -10,7 +10,7 @@ const row = (phase: string, point: string, role = 'target', caseName = 'authored
   const s = fixture.samples.find(
     (s) => s.case === caseName && s.phase === phase && s.point === point && s.role === role,
   );
-  if (!s) throw new Error('Missing measured control');
+  if (!s) throw new Error('Missing recorded control');
   return observedValues(fixture, s);
 };
 
@@ -30,7 +30,7 @@ test('distinct Engine controls preserve every earlier frozen Number and control 
   }
 });
 
-test('the measured matrix schema is frozen', () => {
+test('the recorded matrix schema is frozen', () => {
   expect(fixture.textInventory).toEqual(previous.textInventory);
   expect(fixture.fields.slice(42)).toEqual(
     ['targetOwn', 'wrapperOwn', 'targetConcatenated', 'wrapperConcatenated'].flatMap((p) =>
@@ -51,7 +51,7 @@ test('the measured matrix schema is frozen', () => {
   }
 });
 
-test('declared bounds plus measured own ancestry match genuine Engine hits and matrix getters', () => {
+test('declared bounds plus recorded own ancestry match Engine hits and matrix getters', () => {
   expect(report.advancedContacts).toBe(1890);
   expect(report.matrixChecks).toBe(5102);
   expect(report.skippedDetachedMatrixChecks).toBe(6);

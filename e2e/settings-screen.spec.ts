@@ -73,7 +73,7 @@ test(`paused settings retain row identities and gate hotkeys on the shared stage
   page,
 }) => {
   // CI records 15–19s pointer/presentation waits across these Settings/Info visits.
-  // Keep the complete shared-clock and focus proof within one measured budget.
+  // Keep the complete shared-clock and focus proof within one time budget.
   test.setTimeout(150000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

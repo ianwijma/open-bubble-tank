@@ -8,7 +8,7 @@ import {
 } from './support/world-motion-compare';
 
 for (const phase of directions)
-  test(`public World ${phase} movement and receiver bridge match measured camera calls`, () => {
+  test(`public World ${phase} movement and receiver bridge match recorded camera calls`, () => {
     for (const snapshot of publicSequence(phase)) {
       const root = measured(snapshot.phase, snapshot.age, 'root');
       for (const role of ['root', 'avatarUnder', 'avatar', 'top', 'bullet', 'highlight'] as const)
@@ -26,14 +26,14 @@ for (const phase of directions)
     }
   });
 
-test('attached Point arithmetic matches all400 measured camera receiver rows, including masks and fractional Main', () => {
+test('attached Point arithmetic matches all400 recorded camera receiver rows, including masks and fractional Main', () => {
   for (const row of fixture.samples) {
     const result = pointComparison(row);
     expect(result.candidate, `${row.phase}/${row.age}/${row.role}`).toEqual(result.actual);
   }
 });
 
-test('measured camera outcome distinguishes the physical bridge from independent scalar accumulation', () => {
+test('recorded camera outcome distinguishes the physical bridge from independent scalar accumulation', () => {
   const root = measured('both', 40, 'root');
   expect(root['local.x']).toBe(170.55);
   expect(root['local.y']).toBe(170.55);

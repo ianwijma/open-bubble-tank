@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { WIN_SCREEN, WinScreenState } from '../src/game/core/win-screen';
 
-test('win preparation takes forty frames and nineteen blur passes before the native fade', () => {
+test('win preparation takes forty frames and nineteen blur passes before the fade', () => {
   const state = new WinScreenState();
   expect([state.contentFrame, state.alpha, state.blurPasses]).toEqual([1, 0, 0]);
   for (let i = 0; i < 39; i++) state.advance();
@@ -18,7 +18,7 @@ test('win preparation takes forty frames and nineteen blur passes before the nat
   expect(state.age).toBe(63);
 });
 
-test('win retains the authored active controls and static title while omitting retired promotion', () => {
+test('win retains the authored active controls and static title while omitting the parts-pack promotion', () => {
   expect(WIN_SCREEN.pieces.filter((p) => p.name).map((p) => [p.symbol, p.x, p.y])).toEqual([
     [2260, 275, 191.2],
     [2263, 275.05, 393.75],

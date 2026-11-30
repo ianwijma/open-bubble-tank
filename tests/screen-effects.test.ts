@@ -130,7 +130,7 @@ test('pause can pass the final frame and loop; resume only removes a clip observ
   frames(w, 1);
   expect(w.effects).toEqual([effect]);
   expect(w.player.status.ink).toBe(timer - 1);
-  effect.age = 99; // Compatibility telemetry is independent of the native timeline.
+  effect.age = 99; // Compatibility telemetry is independent of the clip timeline.
   effect.playback!.pose.gotoAndPlay(99);
   w.pause();
   frames(w, 100);
@@ -192,7 +192,7 @@ test('collapse completion starts escape before creating its immediate screen fla
   });
 });
 
-test('imported screen metadata retains independent lifetimes and authored fading opacity', () => {
+test('screen metadata retains independent lifetimes and authored fading opacity', () => {
   expect([
     art.ink.symbol,
     art.ink.frames,

@@ -499,7 +499,7 @@ export class AssetPack {
   statusClip(tank: Tank, index: number) {
     return this.statuses.clip(tank, index);
   }
-  /** Nine independently initialized infectedbubblepop_398 clips share paint/contact identity. */
+  /** Nine independently initialized infection-pop clips share paint/contact identity. */
   infectionClip(tank: Tank) {
     const age = tank.artAge - tank.infectStartedAt + 1;
     let state = this.infections.get(tank);

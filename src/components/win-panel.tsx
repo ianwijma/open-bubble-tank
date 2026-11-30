@@ -5,7 +5,7 @@ import type { WinScreen } from '@/game/services/win-screen';
 import { Dialog } from './ui';
 import { cssFontFamily } from './font-family';
 
-/** Authored win art, with the retired Parts Pack Manager promotion intentionally omitted. */
+/** Win-screen art; there is deliberately no parts-pack promotion. */
 export function WinPanel({ screen }: { screen: WinScreen }) {
   const [hovered, setHovered] = useState('');
   const backdrop = useRef<HTMLCanvasElement>(null),

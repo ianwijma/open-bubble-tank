@@ -76,7 +76,7 @@ export class WorldDisplays {
     layers.highlight.pose.x = root.x;
     layers.highlight.pose.y = root.y;
     if (!first) {
-      // Chained assignment sets Y, then X; it replaces the authored scale.
+      // Chained assignment sets Y, then X; it replaces the placed scale.
       layers.highlight.pose.scaleY = field.scale;
       layers.highlight.pose.scaleX = field.scale;
     }

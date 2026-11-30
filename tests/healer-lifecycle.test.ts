@@ -355,8 +355,8 @@ test('a host collision failure still escapes the scoped listener boundary', () =
     }),
   );
   world.hitTest = () => {
-    throw new Error('unrelated native collision fault');
+    throw new Error('unrelated collision fault');
   };
-  expect(() => world.step(emptyInput())).toThrow('unrelated native collision fault');
+  expect(() => world.step(emptyInput())).toThrow('unrelated collision fault');
   expect(patient.life).toBe(50);
 });

@@ -67,7 +67,7 @@ test('asynchronous read/cancel releases old pending previews before rebuilding, 
   expect(panes.getSnapshot().cards[0]!.instance).toBe(rebuilt);
   expect(panes.getSnapshot().cards[0]!.tank).toBe(ENEMIES[0]);
 });
-test('direct Back keeps the delete-on-requeue quirk during an unfinished outgoing fade', () => {
+test('direct Back intentionally deletes on requeue during an unfinished outgoing fade', () => {
   const flow = new ViewerCodeFlow(false);
   flow.panes.setup(ENEMIES.slice(4, 8));
   flow.open(false);

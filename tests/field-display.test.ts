@@ -94,7 +94,7 @@ test('first wrapper retains every authored slot, root tutorial, mask range and l
   expect(read.bottom.symbol).toBe(117);
   expect(read.bottom.parent).toBe(read.slots.underEffects.id);
   expect(read.bottom.id).not.toBe(read.slots.underEffects.id);
-  expect(measuredMaskWidth(read.slots.exteriorMask.pose.matrix)).toBe(1381.4); // measured control
+  expect(measuredMaskWidth(read.slots.exteriorMask.pose.matrix)).toBe(1381.4); // recorded control
 });
 
 test('four child writes replace authored scale in order, leaving root and other slots alone', () => {
@@ -126,7 +126,7 @@ test('four child writes replace authored scale in order, leaving root and other 
   expect(read.slots.exteriorMask.pose.matrix).toMatchObject({ tx: -1, ty: -1 });
 });
 
-test('retained setter matrices reproduce the measured child/root width controls without rounded-width multiplication', () => {
+test('retained setter matrices reproduce the recorded child/root width controls without rounded-width multiplication', () => {
   for (const [scale, width] of [
     [0.5, 696],
     [1, 1391.9],
@@ -313,7 +313,7 @@ test('transit sizes the captured old under-bubble and latest next, then promotio
 
 test('the resolved sizing seam executes synchronously and height observes the width result without measuring a changed avatar', () => {
   const operations: UnderAvatarSizeOperation[] = [];
-  // Synthetic identity/setter-order control ONLY; this callback is not shipped geometry.
+  // Synthetic identity/setter-order control ONLY; this callback is not real geometry.
   const world = new World([], [], 5, undefined, undefined, undefined, (operation) => {
     operations.push(operation);
     return {

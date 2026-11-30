@@ -207,7 +207,7 @@ export class SettingsMotion {
         ['Title_mc', 'Up_mc', 'Down_mc', 'Left_mc', 'Right_mc', 'Paused_mc'],
         400,
       );
-      // Back and the retired lock row share Pause's gate; neither gates the other.
+      // Back and the inactive lock row share Pause's gate; neither gates the other.
       if (this.hotkeys.Paused_mc.y < 400)
         for (const name of ['btnBack_mc', 'Locked_mc']) {
           const p = this.hotkeys[name],

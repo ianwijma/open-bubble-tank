@@ -64,7 +64,7 @@ export class UpgradeMenu {
   /** Offline requests have already used World's exact lookup and preference draws. */
   setupOffers(liveAvatarClass: number, offers: readonly TankDesign[]) {
     this.loading.setRootFrame(1);
-    for (const request of this.loading.secondSetup(liveAvatarClass)) {
+    for (const request of this.loading.requestLiveClassOffers(liveAvatarClass)) {
       const receipt = this.loading.receiveTank(
         request.slotId,
         offers.find((tank) => tank.classId === request.classId) ?? null,

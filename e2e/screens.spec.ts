@@ -40,7 +40,7 @@ test('Info exit keeps the immediate pause key on the returned dialog', async ({ 
   await expect(page.locator('body')).toHaveAttribute('data-info-return-focus', 'Paused');
 });
 
-test(`tank information shows native class attributes and returns to a frozen pause`, async ({
+test(`tank information shows class attributes and returns to a frozen pause`, async ({
   page,
 }) => {
   const errors: string[] = [];
@@ -88,7 +88,7 @@ test(`tank information shows native class attributes and returns to a frozen pau
   expect(errors).toEqual([]);
 });
 
-test(`win screen fades in its authored controls and omits retired promotion`, async ({ page }) => {
+test(`win screen fades in its controls and omits the parts-pack promotion`, async ({ page }) => {
   // The fixture mounts the production component; no test hooks enter the game.
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

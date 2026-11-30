@@ -100,7 +100,7 @@ export class UpgradeLoadingState<T extends UpgradeLoadingTank = UpgradeLoadingTa
   }
 
   /** The second setup counts using the constructor cache; its requests read the LIVE avatar class. */
-  secondSetup(liveAvatarClass: number): UpgradeLoadRequest[] {
+  requestLiveClassOffers(liveAvatarClass: number): UpgradeLoadRequest[] {
     this.pending = this.cachedAvatarClass === 1 || this.cachedAvatarClass === 6 ? 2 : 3;
     if (this.initialized) {
       this.pending = 0;
@@ -205,7 +205,7 @@ export class UpgradeLoadingState<T extends UpgradeLoadingTank = UpgradeLoadingTa
    */
   returnFromUnsavedCreator(liveAvatarClass: number) {
     this.rootFrame = 1;
-    return this.secondSetup(liveAvatarClass);
+    return this.requestLiveClassOffers(liveAvatarClass);
   }
 
   /** Root frame3/4 retain named cards and their children; no loading reset or motion. */

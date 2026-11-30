@@ -221,7 +221,7 @@ export class FieldDisplays {
     });
     this.revision++;
   }
-  /** Explicit bfStartDisplay.gotoAndStop selection; map metadata is not this retained clip. */
+  /** Explicit start-display frame selection; map metadata is not this retained clip. */
   selectTutorial(field: Field, stage: TutorialStage) {
     const state = this.wrapper(field);
     state.tutorialStage = stage;
@@ -337,7 +337,7 @@ export class FieldDisplays {
       }
     }
   }
-  /** AdjustBubblefieldObjects / movement branch: each compound setter reads back its own pose. */
+  /** Field-shift movement branch: each compound setter reads back its own pose. */
   moveCurrent(current: Field, delta: Vec) {
     const state = this.wrapper(current);
     state.root.pose.x = state.root.pose.x - delta.x;
@@ -429,7 +429,7 @@ export class FieldDisplays {
   finishCollapse(field: Field, current = field) {
     const state = this.wrapper(field);
     if (state.collapse) state.collapse.active = false;
-    // DeathAnimPart3 assigns Y then X (chained assignment), then X and Y position.
+    // The third death-animation part assigns Y then X (chained assignment), then X and Y position.
     this.avatar.pose.scaleY = 1;
     this.avatar.pose.scaleX = 1;
     this.avatar.pose.x = 0;

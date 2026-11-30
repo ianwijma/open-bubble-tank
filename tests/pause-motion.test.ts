@@ -24,7 +24,7 @@ test('display property assignment agrees with the recorded numeric samples', () 
   expect(motion.playAlpha).toBe(0.4765625);
 });
 
-test('pause imports the authored button registrations, scale and native symbols', () => {
+test('pause imports the authored button registrations, scale and symbols', () => {
   expect(PAUSE.pieces.find((p) => p.name === 'btnPlay_mc')).toMatchObject({
     symbol: 1626,
     x: 275,

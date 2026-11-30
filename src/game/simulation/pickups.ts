@@ -4,7 +4,7 @@ import type { Field, Pickup, Vec } from '../core/types';
 import { healTank } from './tank';
 import type { World } from './world';
 
-/** Life bubble spawning, including its shipped denomination quirks. */
+/** Life bubble spawning, including its denomination rules, which are intentionally uneven. */
 export function pickupValues(amount: number) {
   amount |= 0;
   const values: number[] = [];
@@ -24,7 +24,8 @@ export function pickupValues(amount: number) {
     add(Math.floor(amount / 50), 50);
     const fives = Math.floor((amount % 50) / 5);
     add(fives, 5);
-    // Bytecode uses the five-count % 5, rather than the remaining value % 5.
+    // The one-value count is the five-count % 5 rather than the remaining value % 5; the
+    // visible result is that some amounts spawn extra one-value bubbles. Intentional.
     add(fives % 5, 1);
   }
   return values;

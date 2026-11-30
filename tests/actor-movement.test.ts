@@ -73,7 +73,7 @@ test('safety turns use radial history and reversed rolls without rotating on the
   expect(crossing.movement.rate).toBe(-3);
 });
 
-test('Skittish keeps the halved fractional counter and negative countdown quirk', () => {
+test('Skittish intentionally keeps the halved fractional counter and negative countdown', () => {
   const tank = actor(),
     rng = quietRandom();
   tank.x = 390;
@@ -157,7 +157,7 @@ test('opposite-direction planning keeps signed 180-degree ties', () => {
   expect(negative.movement).toMatchObject({ frames: 60, rate: -3 });
 });
 
-test('the shipped GetLength property read keeps outer-ring wandering unbiased', () => {
+test('the length read of an outer-ring wanderer keeps its wandering unbiased', () => {
   const tank = actor(),
     rng = quietRandom(),
     draws = [0, 0.999];

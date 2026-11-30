@@ -48,7 +48,7 @@ export class UpgradeMenuMotion {
     return true;
   }
 
-  /** SecondSetup reuses initialized offers and does not restart this presentation. */
+  /** A repeat live-class request reuses initialized offers and does not restart this presentation. */
   returnToOffers() {
     if (this.finished) return false;
     this.child = null;

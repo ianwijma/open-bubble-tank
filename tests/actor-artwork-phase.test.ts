@@ -170,7 +170,7 @@ test('stage-owned roots ignore compatibility age edits and preserve mounted iden
   world.advanceArtwork();
   const child = roots[2].children.get(1)!;
   expect(frames(roots)).toEqual([1, 51, 1]);
-  tank.artAge = 1000; // Telemetry cannot seek/reset a constructed native tree.
+  tank.artAge = 1000; // Telemetry cannot seek/reset a constructed art tree.
   expect(clips(tank).every((clip, i) => clip === roots[i])).toBe(true);
   expect(frames(roots)).toEqual([1, 51, 1]);
   world.advanceArtwork();

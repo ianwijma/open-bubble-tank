@@ -67,7 +67,7 @@ for (const root of fixture.clips.roots)
             expect(actual).toEqual(expected);
             totals.currentMatrixComparisons++;
           }
-          // Native Shape wrappers can change their symbol without changing identity.
+          // Shape wrappers can change their symbol without changing identity.
           // ArtClip leaf placeholders model geometry, not that untested wrapper reuse.
           if (row.total === 0) continue;
           // Transient wrapper holes are neither synthesized nor read here.
@@ -244,7 +244,7 @@ test('unknown clip and procedural effects expose their playback path explicitly'
   expect(() => new RegisteredEffects().artwork.construct(unknown)).toThrow('Unknown effect clip');
 });
 
-test('completion uses authoritative native frame/count while compatibility ages and durations can no longer fake readiness', () => {
+test('completion uses authoritative clip frame/count while compatibility ages and durations can no longer fake readiness', () => {
   const engine = new RegisteredEffects(),
     owner = field();
   engine.createFieldLayers(owner);

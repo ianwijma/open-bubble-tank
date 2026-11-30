@@ -12,7 +12,7 @@ export function detachForcefield(tank: Tank) {
 /** Run recreates the wrapper through Setup; damage/replenish counters survive. */
 export function refreshForcefield(tank: Tank) {
   if (tank.forcefieldAttached) {
-    // Run49–56 re-adds the existing wrapper, without Setup or a recharge animation.
+    // A refresh re-adds the existing wrapper, without Setup or a recharge animation.
     if (tank.displayChildren.at(-1) !== 'forcefield') {
       addTankChild(tank, 'forcefield');
       tank.forcefieldReady = true;

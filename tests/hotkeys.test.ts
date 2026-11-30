@@ -27,7 +27,7 @@ test('legacy key codes preserve punctuation, duplicate bindings and left/right m
   expect(hotkeyLabel('ShiftRight')).toBe('SHIFT');
   expect(hotkeyLabel('Semicolon')).toBe(';');
   expect(hotkeyLabel('Numpad3')).toBe('NUMPAD 3');
-  expect(hotkeyLabel('F1')).toBe('p'); // The unassigned toUpperCase return preserves this quirk.
+  expect(hotkeyLabel('F1')).toBe('p'); // Intentional: an unassigned key label is the lower-case letter that toUpperCase leaves unchanged.
   const settings = validateSettings({
     ...DEFAULT_SETTINGS,
     h1: 'ShiftRight',

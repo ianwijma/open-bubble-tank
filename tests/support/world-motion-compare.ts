@@ -22,7 +22,7 @@ export function values(row: Row): Record<string, number> {
 }
 export function measured(phase: string, age: number, role: string) {
   const row = fixture.samples.find((s) => s.phase === phase && s.age === age && s.role === role);
-  if (!row) throw new Error(`Missing measured sample ${phase}/${age}/${role}`);
+  if (!row) throw new Error(`Missing fixture sample ${phase}/${age}/${role}`);
   return values(row);
 }
 const own = (v: Record<string, number>): DisplayMatrix => ({
@@ -124,7 +124,7 @@ export function publicSequence(phase: (typeof directions)[number]) {
   snapshot(phase + '-fraction', 40);
   if (phase === 'both') {
     const origin = world.actorParents.point(world.player, field)!;
-    world.adjustBubblefieldObjects({ x: 250.079 - origin.x, y: -100.149 - origin.y });
+    world.shiftFieldObjects({ x: 250.079 - origin.x, y: -100.149 - origin.y });
     snapshot('teleport', 41);
   }
   return snapshots;
