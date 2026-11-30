@@ -13,7 +13,7 @@ Method: `scripts/crawl.py` walked every JSON file and listed every distinct key 
 | allies.json | `author` (`swarm`, `mine`) | 2 | known |
 | upgrade-screen.json | `widgets[4].fields[1].initialText`, `widgets[5].fields[1].initialText` = `"by Hero Interactive"` (`creator_dt`) | 2 | known |
 | parts.json | 4006 flavor: "It took 7 Hero Interactive interns to decide that gluing 5 basic cannons side by side was going to be awesome." | 1 | known |
-| **tanks.json `sourceCode`** | **The encrypted header of every code embeds the author: 72 × `Hero Interactive`, 3 × `Jason`. Example: `Hero Interactive,Basic Tank,1,1,1,1,1,1,0,A10000063,0`** | 75 | **NEW. Renaming `author` does not remove the name, because the ciphertext still carries it, and "Copy Code" or roster identity hand that ciphertext back out unchanged.** |
+| **tanks.json `sourceCode`** | **The encrypted header of every code embeds the author: 72 × `Hero Interactive`, 3 × `Jason`. Example: `Hero Interactive,Basic Tank,1,1,1,1,1,1,0,A10000063,0`** | 75 | **NEW. Renaming `author` does not remove the name, because the ciphertext still carries it, and roster identity uses that ciphertext. ("Copy Code" does not: it encodes a fresh code from the plain fields.)** |
 
 Code effect: `author` is READ and shown to the player. See `src/components/upgrade-panel.tsx:263` `` `by ${tank.author}` `` and `src/components/tank-viewer.tsx:557` `` `By ${selected.author}` ``. The value is also part of `tankRosterIdentity`. No test or e2e spec asserts the literal "Hero Interactive".
 
@@ -71,7 +71,7 @@ tanks.json names that match well-known IP or titles:
 - "Moebus" (likely Möbius)
 - "Battle-Bubble II"
 
-Single generic words are not trademarks in this sense, so the only real trademark exposure is "Blade Runner" and "Punisher".
+"Blade Runner" and "Punisher" match the titles of existing works. Whether any of these names is a legal problem was not assessed.
 
 ---
 
@@ -124,7 +124,7 @@ Assessment: the creative writing is the parts.json flavor text (81 distinct), th
 | `remove`, `mult`, `add`, `frame`, `frameCount`, `placements`, `sprites` | thousands | READ | STRUCTURAL (SWF display-list model) |
 | `symbol` (numeric SWF character IDs) | 1,214 across 23 files, plus symbols.json, weapons.ts (1721/1717/1792/2178), status-art.ts | READ (138 files). The asset gate keys artwork by these IDs. | STRUCTURAL (renaming means remapping the asset gate) |
 | `fontId` | 164 | READ (creator-palette.ts) | READ |
-| `font` values `Accidental Presidency` (40), `GoldyRound_8pt_st` (75), `GoldyRound` (1), `Billo` (6), `_sans` (34), `Arial` (many) | hud, settings, upgrade, win, creator-*, tank-viewer, main-menu | READ: `pause-panel.tsx:183` and `win-panel.tsx:83` pass the name straight to CSS `fontFamily`, and `upgrade-panel.tsx:36` compares `'Billo'`. Others map to Arial or monospace. | READ (known) |
+| `font` values `Accidental Presidency` (40), `GoldyRound_8pt_st` (75), `GoldyRound` (1), `Billo` (7), `_sans` (34), `Arial` (many) | hud, settings, upgrade, win, creator-*, tank-viewer, main-menu | READ: `pause-panel.tsx:183` and `win-panel.tsx:83` pass the name straight to CSS `fontFamily`, and `upgrade-panel.tsx:36` compares `'Billo'`. Others map to Arial or monospace. | READ (known) |
 | `advances` (glyph advance-width tables per field) | 85 (creator-dialogs 36, tank-viewer 37, upgrade-screen 12) | READ (creator-palette.ts) | READ |
 | `fonts` (4 tables × 114 glyph advances, IDs 131, 142, 369, 741) | creator-palette | READ | READ (see D) |
 | `ascent` (e.g. 927), `lineHeight`, `spacing`, `wordWrap`, `deviceFont`, `align`, `maxLength`, `bold`, `italic` | about 190 each | READ | STRUCTURAL (SWF EditText record) |

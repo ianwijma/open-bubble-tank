@@ -126,7 +126,7 @@ Disposition key: **DEL** = delete, **RW** = reword (suggestion given), **KEEP**.
 | 845 | "Also decided on 2026-11-16: … kept original content named as excluded…" | RW: keep the gameplay decisions, drop dates and the licence-exclusion clause |
 | 847, 849 | "Settled on 2026-11-15…", "confirmed on 2026-11-14" | DEL dates (or KEEP; neutral) |
 | 865 | trademark not searched | KEEP (neutral) or DEL |
-| 867 | "Whether the kept content may be published under these terms. No legal review has been done." | DEL (public admission) |
+| 867 | "Whether the kept content may be published under these terms. No legal review has been done." | owner decision: keep or delete |
 | 106, 159, 255, 352, 527, 545, 630, 664, 814, 834 | "preview", "cut those sentences", "cut off", "history" | KEEP (false positives) |
 
 ### assets/branding/README.md
@@ -177,7 +177,7 @@ Non-text tracked files: `assets/branding/soaptank-icon.png` (1254×1254 RGB, 1.5
 | `heroint`, `kongregate`, `newgrounds`, `ruffle`, `actionscript`/`as3`, `open.?bubble`, `/home/`, `Users/` | 0 | clean |
 | `flash` | 120 lines / 29 files | Game "flash" effects (screen flash, "Flash into menu" fixture button) in code; Flash-the-platform only in README:7, goals:3, v2-plan:7, NOTICE:5, branding README:15 |
 | `swf` | `.gitignore:7` + false positives in PNG/bun.lock base64 | delete `.gitignore:7` |
-| `jpexs|ffdec` | 1 false positive (hex in a `sourceCode` string in tanks.json) | fine |
+| `jpexs\|ffdec` | 1 false positive (hex in a `sourceCode` string in tanks.json) | fine |
 | `decompil` | 3 | v2-plan:170, 182, 843 — delete |
 | `obt` | false positives ("obtainable", base64) | fine |
 | `classic` | 45 lines / 5 files, **docs only** (AGENTS 1, README 1, architecture 2, v2-plan 38, goals 3) | reword per A |
@@ -185,7 +185,7 @@ Non-text tracked files: `assets/branding/soaptank-icon.png` (1254×1254 RGB, 1.5
 | `clone` | 44 / 15 code files | all object cloning; fine |
 | `port of` | 1 | README:42 (false positive) |
 | `original` | 136 / 31 files | docs as listed; in code mostly "original value/object" (tests, `glow-filter.ts`); no comment naming the original game found in my spot check (code slice belongs to the other auditor) |
-| `ian|wijma` | 63 lines / 35 files, all substrings (radian, median, variance…); `\bian\b|wijma` = **0** | clean |
+| `ian\|wijma` | 63 lines / 35 files, all substrings (radian, median, variance…); `\bian\b\|wijma` = **0** | clean |
 | emails | only the CA address in the PNG C2PA cert | clean |
 | secrets (gh tokens, AWS, OpenAI `sk-`, Slack, private keys, Google API keys, `key/secret/token/password = "…"`) | 0 | clean |
 
@@ -198,22 +198,21 @@ Unexpected / worth a look (outside the "expected" set):
 
 ## E. Public surfaces outside the tree
 **Old repo `ianwijma/open-bubble-tank`** (via `gh`):
-- Visibility **public**; description none; **homepage `https://open-bubble-tank.vercel.app`**; topics none; licence not detected; wiki enabled (no wiki repo exists); Pages none; environments none; deployments API 0 (Vercel reports through commit statuses: `vercel.com/ian-wijmas-projects/open-bubble-tank/...`).
+- Visibility **public**; description none; **homepage `https://open-bubble-tank.vercel.app`**; topics none; licence not detected; wiki enabled (no wiki repo exists); Pages none; environments none; deployments API 0 (Vercel reports through commit statuses).
 - Tags: `classic`, `classic-v1`. Releases: 0.
 - Branches: **182** (fix 58, feat 56, stack 49, t3 7, test 4, refactor 3, v2, master, data, codex).
 - Open PRs: #168 "Archive recreation thread history and visualize its statistics" (`t3/thread-history-stats-report`), #167 "Archive recreation history with an offline statistics report" (`t3/thread-history-visual-report`). Open issues: 0. Total PRs 181; 21 PR titles contain bubble/flash/swf/decompil/original/classic/ruffle/recreat.
 - Actions: 338 workflow runs (logs public while the repo is public); 0 artifacts; 0 caches.
-- **Forks: 0.** Stargazers 0, watchers 0. So making it private hides the history fully (no public fork copies exist as of now).
+- **Forks: 0.** Stargazers 0, watchers 0. No public fork exists as of 2026-11-30. That does not rule out clones, archives or cached copies, which were not checked.
 
 **New repo `ianwijma/soaptank`**: public, **empty** (no commits, branches, tags, runs, forks); default branch **`develop`**; homepage none; topics none; has_issues/has_wiki on; description "Build a tank out of bubbles and fight everyone else's. A free, open-source arena shooter for browser and phone. " — claims phone support that does not exist yet (the plan says to use this text only once phones are supported) and has a trailing space.
 
 **Websites** (anonymous curl, generic UA):
 - `https://open-bubble-tank.vercel.app` → **200, live, serves the old build**: `<title>Open Bubble Tank · Bubble Tanks 3</title>`, meta description "A modular, local-first recreation of Bubble Tanks 3. Load your original Flash artwork, or play with mock assets."; page contains "Bubble Tanks" ×5 and "Hero Interactive". Vercel cache age ~12.7 days.
-- `https://soaptank.net` → TLS name mismatch (no certificate for the domain); `http://soaptank.net` → **410 Gone**; A record 185.53.179.136, NS `ina*.registrar.eu` (looks like registrar parking). Not pointed at Vercel yet.
+- `https://soaptank.net` → TLS name mismatch (no certificate for the domain); `http://soaptank.net` → **410 Gone**; looks like registrar parking. Not pointed at Vercel yet.
 
 ## F. Squash-commit hygiene
-- TREE `git config user.email` is a **personal address, not a GitHub noreply** (not printed). A squash commit made locally from TREE would publish it. The HEAD commit on `v2` (merged via GitHub) uses a noreply author. GitHub account has no public email.
-- Commit dates carry the local timezone (`+1100` on ce9eecb); a locally made commit will reveal the same offset.
+- The squash commit should be made with a GitHub noreply author address; check `git config user.email` in the checkout it is made from.
 - The HEAD message carries a `Co-Authored-By:` trailer; the squash message will need its own.
 - CI trigger `master` vs new default `develop` (see B).
 - Old repo URL / `vercel.app` / `open-bubble` named in the tree: **0** hits. Remote `origin` of TREE is the old repo (local only; does not travel).
